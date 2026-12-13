@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { edgePath } from "../data/standalone";
+import { useInteractive } from "./UI";
 import type { BoardNode, StandaloneProject } from "../data/standalone";
 
 const tones = {
@@ -23,6 +24,7 @@ export default function ArchitectureBoard({
   project: StandaloneProject;
 }) {
   const id = useId().replaceAll(":", "");
+  const ready = useInteractive();
   const [flowIndex, setFlowIndex] = useState(0);
   const [step, setStep] = useState(0);
   const [reduced, setReduced] = useState(false);
@@ -102,7 +104,11 @@ export default function ArchitectureBoard({
           </span>
         </div>
         <div className="board-toolbar-actions">
-          <button onClick={() => setFit((v) => !v)} aria-pressed={fit}>
+          <button
+            disabled={!ready}
+            onClick={() => setFit((v) => !v)}
+            aria-pressed={fit}
+          >
             {fit ? <Maximize2 size={14} /> : <Expand size={14} />}{" "}
             {fit ? "Detail view" : "Fit board"}
           </button>
@@ -117,6 +123,7 @@ export default function ArchitectureBoard({
         {project.board.flows.map((f, i) => (
           <button
             key={f.id}
+            disabled={!ready}
             onClick={() => {
               setFlowIndex(i);
               setStep(0);
@@ -237,7 +244,8 @@ export default function ArchitectureBoard({
                 key={n.id}
                 className={`board-node board-node-${n.kind}${active ? " is-active" : ""}${selectedNode?.id === n.id ? " is-selected" : ""}`}
                 role="button"
-                tabIndex={0}
+                tabIndex={ready ? 0 : -1}
+                aria-disabled={!ready}
                 aria-label={`Inspect ${n.title} ${n.subtitle}`}
                 aria-pressed={selectedNode?.id === n.id}
                 onClick={() => {
@@ -322,11 +330,9 @@ export default function ArchitectureBoard({
           <button
             className="board-play"
             onClick={toggle}
-            disabled={reduced}
+            disabled={!ready || reduced}
             aria-label={
-              playing
-                ? "Pause architecture animation"
-                : "Play flow animation"
+              playing ? "Pause architecture animation" : "Play flow animation"
             }
           >
             {playing && !reduced ? <Pause size={15} /> : <Play size={15} />}{" "}
@@ -336,13 +342,14 @@ export default function ArchitectureBoard({
             onClick={() =>
               chooseStep(Math.min(step + 1, flow.steps.length - 1))
             }
-            disabled={step === flow.steps.length - 1}
+            disabled={!ready || step === flow.steps.length - 1}
           >
             <SkipForward size={14} />
             Next step
           </button>
           <button
             aria-label="Restart architecture flow"
+            disabled={!ready}
             onClick={() => chooseStep(0)}
           >
             <RotateCcw size={14} />
@@ -384,6 +391,7 @@ export default function ArchitectureBoard({
             <li key={i}>
               <button
                 onClick={() => chooseStep(i)}
+                disabled={!ready}
                 aria-current={i === step ? "step" : undefined}
               >
                 <span>{String(i + 1).padStart(2, "0")}</span>

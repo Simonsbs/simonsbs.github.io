@@ -14,7 +14,6 @@ import { PageMeta } from "../components/UI";
 import { Github } from "../components/BrandIcons";
 import ArchitectureBoard from "../components/ArchitectureBoard";
 import { projectPath, standaloneProjects } from "../data/standalone";
-import "../projects.css";
 
 export default function Project() {
   const { projectId } = useParams();

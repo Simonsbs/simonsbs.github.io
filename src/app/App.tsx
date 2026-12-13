@@ -6,12 +6,12 @@ import Home from "./pages/Home";
 import Work from "./pages/Work";
 import Journal from "./pages/Journal";
 import Certificates from "./pages/Certificates";
+import Project from "./pages/Project";
 import { PageMeta } from "./components/UI";
 
 const Apps = lazy(() => import("./pages/Apps"));
 const Article = lazy(() => import("./pages/Article"));
 const Legal = lazy(() => import("./pages/Legal"));
-const Project = lazy(() => import("./pages/Project"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy"));
 
 function NotFound() {

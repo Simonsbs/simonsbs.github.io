@@ -4,6 +4,7 @@ import { Github, Linkedin } from "./BrandIcons";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { profile } from "../data/portfolio";
 import AnalyticsConsent from "./AnalyticsConsent";
+import { useInteractive } from "./UI";
 
 const navigation = [
   { to: "/", label: "Home" },
@@ -15,6 +16,7 @@ const navigation = [
 ];
 
 export default function Layout() {
+  const ready = useInteractive();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { pathname, hash } = useLocation();
@@ -110,6 +112,7 @@ export default function Layout() {
           </Link>
           <button
             ref={menuButton}
+            disabled={!ready}
             className="menu-toggle"
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}

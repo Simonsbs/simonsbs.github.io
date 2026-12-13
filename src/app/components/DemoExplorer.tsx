@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projectPath, standaloneProjects } from "../data/standalone";
 import { Github } from "./BrandIcons";
+import { useInteractive } from "./UI";
 
 const order = [
   "integration-lab",
@@ -16,6 +17,7 @@ const demos = order.map((id) =>
 );
 
 export default function DemoExplorer() {
+  const ready = useInteractive();
   const [current, setCurrent] = useState(demos[0]);
   return (
     <section
@@ -35,6 +37,7 @@ export default function DemoExplorer() {
               key={project.id}
               type="button"
               aria-controls="demo-preview"
+              disabled={!ready}
               aria-pressed={current.id === project.id}
               onClick={() => setCurrent(project)}
             >

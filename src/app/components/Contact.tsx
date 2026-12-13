@@ -13,6 +13,7 @@ import {
 import { Github, Linkedin } from "./BrandIcons";
 import { profile } from "../data/portfolio";
 import { trackEvent } from "../analytics";
+import { useInteractive } from "./UI";
 
 type Recaptcha = {
   ready: (callback: () => void) => void;
@@ -58,6 +59,7 @@ function loadRecaptcha(key: string) {
 }
 
 export default function Contact() {
+  const ready = useInteractive();
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -234,7 +236,7 @@ export default function Contact() {
           <button
             className="button button-primary"
             type="submit"
-            disabled={status === "sending"}
+              disabled={!ready || status === "sending"}
           >
             {status === "sending" ? (
               <>

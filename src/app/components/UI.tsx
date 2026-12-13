@@ -54,6 +54,13 @@ export function PageMeta({
   return null;
 }
 
+// Pre-rendered controls should only accept input once their handlers are attached.
+export function useInteractive() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return ready;
+}
+
 export function FilterButtons({
   label,
   options,
@@ -65,9 +72,7 @@ export function FilterButtons({
   value: string;
   onChange: (option: string) => void;
 }) {
-  // The static HTML can be visible before React attaches click handlers.
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  const ready = useInteractive();
   return (
     <div className="filter-buttons" role="group" aria-label={label}>
       {options.map((option) => (

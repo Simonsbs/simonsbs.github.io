@@ -9,7 +9,7 @@ import {
   GraduationCap,
   Layers,
   MapPin,
-  MessagesSquare,
+  Users,
   Network,
   Timer,
   Workflow,
@@ -22,7 +22,6 @@ import {
   experience,
   expertise,
   featuredCases,
-  formatDate,
   profile,
 } from "../data/portfolio";
 import { PageMeta } from "../components/UI";
@@ -64,16 +63,15 @@ function Introduction() {
         </picture>
         <div className="intro-copy">
           <Link to="/contact/" className="availability">
-            Open to full-time roles
+            Open to full-time UK roles
           </Link>
           <h1 id="hero-title">
-            Lead Solution{" "}
-            <br />
+            Lead Solution <br />
             <span>Architect</span>
           </h1>
           <p>
-            I modernise .NET applications, integrate enterprise systems and lead
-            engineering teams from design to production.
+            I lead architecture reviews, modernise .NET systems and write C# for
+            production integrations on Azure and AWS.
           </p>
           <div className="intro-actions">
             <Link to="/work/" className="button button-primary">
@@ -86,7 +84,7 @@ function Introduction() {
           <div className="intro-details">
             <MapPin size={16} />
             <span>
-              UK citizen <b>·</b> Open to relocation
+              UK citizen <b>·</b> Four weeks’ notice
             </span>
             <a
               href={profile.linkedin}
@@ -119,10 +117,10 @@ const highlights = [
     to: "/resume/",
   },
   {
-    icon: MessagesSquare,
-    value: "~25k",
-    label: "Support tickets migrated",
-    to: "/case-studies/service-desk-migration/",
+    icon: Users,
+    value: "~25",
+    label: "People managed directly",
+    to: "/resume/",
   },
   {
     icon: Timer,
@@ -132,9 +130,9 @@ const highlights = [
   },
   {
     icon: CodeXml,
-    value: "5",
-    label: "Live engineering demos",
-    to: "/projects/#demos",
+    value: "5 sites",
+    label: ".NET service on AWS",
+    to: "/case-studies/inspection-ai/",
   },
 ];
 
@@ -175,16 +173,98 @@ export default function Home() {
         </div>
       </div>
 
+      <div id="analytics-slot" />
+      <section
+        id="experience"
+        tabIndex={-1}
+        className="shell portfolio-section career"
+      >
+        <div id="about" tabIndex={-1}>
+          <div className="overline">Career</div>
+          <h2>Experience</h2>
+          <p>
+            I started as a developer and systems analyst, went on to lead R&D
+            and helped build a software company. I’m looking for a full-time
+            architecture role where I can lead design decisions and still write
+            code.
+          </p>
+          <p>
+            I’ll leave my roles at Flame-Ware and Brama and finish teaching when
+            I join, so I can focus fully on my new team.
+          </p>
+          <div className="career-availability">
+            <strong>UK availability</strong>
+            <p>
+              {profile.workRights} {profile.relocation}
+            </p>
+          </div>
+          <div className="degree">
+            <GraduationCap size={23} />
+            <span>
+              BSc Computer Science<small>University of the People, 2026</small>
+            </span>
+          </div>
+          <Link to="/certificates/" className="more-link">
+            Courses & certificates <ArrowUpRight size={16} />
+          </Link>
+          <a className="button button-secondary" href={profile.cv} download>
+            Download CV <Download size={17} />
+          </a>
+        </div>
+        <div className="roles">
+          {experience
+            .slice(0, 2)
+            .map(({ period, company, role, description, detail }) => (
+              <article key={company}>
+                <span>{period}</span>
+                <h3>{role}</h3>
+                <strong>{company}</strong>
+                <p>{description}</p>
+                {detail && <p>{detail}</p>}
+              </article>
+            ))}
+          <details className="earlier-roles">
+            <summary>Teaching & earlier roles</summary>
+            {experience
+              .slice(2)
+              .map(({ period, company, role, description }) => (
+                <article key={company}>
+                  <span>{period}</span>
+                  <h3>{role}</h3>
+                  <strong>{company}</strong>
+                  <p>{description}</p>
+                </article>
+              ))}
+          </details>
+          <div className="career-cloud">
+            <h3>Cloud delivery</h3>
+            <p>
+              I’ve worked with <strong>Azure since 2019</strong> and{" "}
+              <strong>AWS since 2022</strong>, building applications, managing
+              infrastructure and supporting live services.
+            </p>
+            <Link to="/case-studies/inspection-ai/" className="more-link">
+              How I built a .NET service on AWS in 2026{" "}
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="shell portfolio-section" id="work" tabIndex={-1}>
         <div className="section-top">
           <div>
             <div className="overline">Case studies</div>
-            <h2>Selected work</h2>
+            <h2>Production systems</h2>
           </div>
           <Link className="more-link" to="/projects/">
             All projects <ArrowRight size={18} />
           </Link>
         </div>
+        <p className="work-context">
+          I’ve anonymised the customer work and redrawn the architecture to
+          protect confidential details.
+        </p>
         <div className="case-gallery">
           {featuredCases.map((study) => (
             <CaseStudyCard key={study.id} study={study} />
@@ -221,64 +301,27 @@ export default function Home() {
 
       <DemoExplorer />
 
-      <section className="band" id="experience" tabIndex={-1}>
-        <div className="shell portfolio-section career">
-          <div id="about" tabIndex={-1}>
-            <div className="overline">About me</div>
-            <h2>Experience</h2>
-            <p>
-              I’m Simon Stirling. I lead architecture and delivery, write C# and
-              review code with my teams. I also teach developers how to design
-              APIs and work with databases.
-            </p>
-            <p>
-              {profile.workRights} {profile.relocation}
-            </p>
-            <div className="degree">
-              <GraduationCap size={23} />
-              <span>
-                BSc Computer Science<small>University of the People</small>
-              </span>
-            </div>
-            <Link to="/certificates/" className="more-link">
-              Courses & certificates <ArrowUpRight size={16} />
-            </Link>
-            <a className="button button-secondary" href={profile.cv} download>
-              Download CV <Download size={17} />
-            </a>
-          </div>
-          <div className="roles">
-            {experience.map(({ period, company, role, description }) => (
-              <article key={company}>
-                <span>{period}</span>
-                <h3>{role}</h3>
-                <strong>{company}</strong>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="shell portfolio-section" id="journal" tabIndex={-1}>
         <div className="section-top">
           <div>
             <div className="overline">Writing</div>
-            <h2>Latest articles</h2>
+            <h2>Selected writing</h2>
           </div>
           <Link className="more-link" to="/blog/">
             All articles <ArrowRight size={18} />
           </Link>
         </div>
         <div className="articles-list">
-          {articles.slice(0, 3).map((article) => (
-            <Link key={article.id} to={articlePath(article)}>
-              <time dateTime={article.date}>{formatDate(article.date)}</time>
-              <h3>{article.title}</h3>
-              <span>{article.readingMinutes} min read</span>
-              <ArrowUpRight size={21} />
-            </Link>
-          ))}
+          {articles
+            .filter((article) => [39, 37, 32].includes(article.id))
+            .map((article) => (
+              <Link key={article.id} to={articlePath(article)}>
+                <span>{article.category}</span>
+                <h3>{article.title}</h3>
+                <span>{article.readingMinutes} min read</span>
+                <ArrowUpRight size={21} />
+              </Link>
+            ))}
         </div>
       </section>
       <section id="contact" className="contact-section" tabIndex={-1}>

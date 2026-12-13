@@ -1,15 +1,15 @@
 {
   "inspection-platform": {
-    "problem": "Two systems handled vehicle inspections. Each had its own SQL Server database, business rules and interfaces. The team had to maintain overlapping features, and sites followed different processes.",
+    "problem": "Two independently developed systems handled vehicle inspections. Both used SQL Server, but each had its own business rules, interfaces and workflows. Staff followed different processes and developers maintained overlapping features.",
     "constraints": [
       "Inspection sites had to keep using their existing workflows during the transition.",
-      "Both systems held records that needed to fit the shared data model.",
+      "Moving records alone would leave the two sets of business rules and interfaces in place.",
       "Developers and support staff had to coordinate changes with people working at different sites."
     ],
     "architecture": [
       {
         "title": "Define shared records",
-        "description": "I designed a common data model for the records held in the two SQL Server databases."
+        "description": "I defined how one data model would represent records from both SQL Server databases."
       },
       {
         "title": "Agree the interfaces",
@@ -22,20 +22,134 @@
     ],
     "decisions": [
       {
-        "title": "Preserve compatibility",
-        "description": "A staged rollout let sites continue using existing processes while the team moved each part of the system."
+        "title": "Keep each stage usable",
+        "description": "A phased migration meant supporting existing workflows during the transition. That extra compatibility work let us move the sites in manageable steps."
       },
       {
-        "title": "Share common functionality",
-        "description": "We consolidated overlapping functions behind shared interfaces so future changes would involve less duplicate work."
+        "title": "Consolidate the rules too",
+        "description": "A shared database alone would still leave two versions of the same feature. I used common service interfaces to bring overlapping functions together."
       },
       {
-        "title": "Plan with site teams",
-        "description": "I involved operations and support staff in planning each stage to limit disruption at inspection sites."
+        "title": "Plan around site operations",
+        "description": "I worked with operations and support staff to plan how each change would affect the people carrying out inspections."
       }
     ],
-    "scope": "I led the architecture, migration and production rollout for two independently developed vehicle inspection systems.",
+    "scope": "The migration covered the data, business logic, interfaces and operational workflows of both live systems.",
     "relatedProject": "integration-lab"
+  },
+  "production-webhooks": {
+    "problem": "An inspection platform repeatedly checked external services for updates. Webhooks could cut those checks, but deliveries sometimes failed, arrived twice or reached the platform in the wrong order.",
+    "constraints": [
+      "The application had to authenticate incoming notifications and check their signatures.",
+      "An external service could send the same event more than once.",
+      "A missed update could stem from a delivery failure, a difference in the JSON format or the order of events."
+    ],
+    "architecture": [
+      {
+        "title": "Verify the request",
+        "description": "I built ASP.NET Core endpoints that authenticated requests and checked HMAC signatures on incoming callbacks."
+      },
+      {
+        "title": "Process the event",
+        "description": "I wrote the .NET logic to read the JSON, check for duplicates and process updates asynchronously against SQL Server."
+      },
+      {
+        "title": "Trace failures",
+        "description": "I added retry handling, structured logs and error monitoring to help trace failed deliveries in production."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Pair retries with duplicate checks",
+        "description": "A retry can repeat an update that already succeeded. I added idempotency checks so the service could recognise an event it had processed before."
+      },
+      {
+        "title": "Check more than the signature",
+        "description": "A valid signature tells us little about the shape of the data. I investigated inconsistent JSON separately from authentication failures."
+      },
+      {
+        "title": "Look at event order",
+        "description": "A late notification can make an earlier status look current. When updates disagreed, I checked their order as well as looking for missing deliveries."
+      }
+    ],
+    "scope": "I designed, implemented and supported callbacks for transaction status changes, completed document processing and operational record updates.",
+    "relatedProject": "integration-lab"
+  },
+  "azure-inspection": {
+    "problem": "Workstations, testing equipment and transport systems each held part of an inspection record. Staff needed live updates at the centres and central access to the results, certificates and reports.",
+    "constraints": [
+      "The centres needed to exchange updates while inspections were in progress.",
+      "Central reporting also needed batches of records from multiple sources.",
+      "An external customer management system relied on the existing vehicle data fields."
+    ],
+    "architecture": [
+      {
+        "title": "Connect the centres",
+        "description": "I integrated inspection systems with central services using REST APIs and Azure SignalR for live communication."
+      },
+      {
+        "title": "Synchronise records",
+        "description": "I used SQL Server and batch processing to synchronise operational records. Batches let the reporting service receive groups of records together."
+      },
+      {
+        "title": "Support central reporting",
+        "description": "The shared Azure environment hosted the reporting API on App Service and used Azure SQL Database for operational and reporting data."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Match delivery to the task",
+        "description": "I used SignalR for live communication during inspections and batches for moving sets of records. Each served a different timing requirement."
+      },
+      {
+        "title": "Keep existing API fields",
+        "description": "A CRM request for more vehicle data included year, make and model. I found all three in the existing contract, kept their definitions and tested the integration before release."
+      },
+      {
+        "title": "Make production faults traceable",
+        "description": "I investigated synchronisation issues in production. The wider Azure environment used Application Insights for monitoring and diagnostics."
+      }
+    ],
+    "scope": "The two counts come from one day in 2025. The same test could appear in both counts, so adding them would overstate the number of distinct inspections.",
+    "relatedProject": "integration-lab"
+  },
+  "inspection-ai": {
+    "problem": "A question about inspections could span several sites and data sources. The service needed to interpret questions in two languages, resolve the intended scope and restrict every query to approved records.",
+    "constraints": [
+      "A follow-up could depend on the location or date in an earlier question.",
+      "The model could suggest a field that the service did not offer.",
+      "Users needed clear feedback when the question was ambiguous or the data was unavailable."
+    ],
+    "architecture": [
+      {
+        "title": "Interpret the question",
+        "description": "The .NET service sends the question to an Amazon Nova 2 Lite planner on Bedrock to propose a structured query."
+      },
+      {
+        "title": "Validate the plan",
+        "description": "The query service checks requested fields and relationships against the approved catalogue before running a read-only query."
+      },
+      {
+        "title": "Review the result",
+        "description": "The service returns the result and its coverage. CloudWatch monitoring helps trace requests that need further investigation."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Separate planning from access",
+        "description": "The model proposes the query. The application determines which data it can read, so a plausible but invalid plan can be rejected before execution."
+      },
+      {
+        "title": "Ask when a site is unclear",
+        "description": "In both languages, a test question referring to ‘here’ prompted a request for the site. A clarification was more useful than a confident total for the wrong location."
+      },
+      {
+        "title": "Test the failure cases",
+        "description": "The bilingual evaluation exposed plans with missing measures and unavailable fields. A subsequent release added checks and a repair step for invalid plans."
+      }
+    ],
+    "scope": "In 2026, I evaluated 46 scenarios in English and Hebrew against live Bedrock and approved data. The run covered 96 requests, including follow-ups.",
+    "relatedProject": "workflow-lab"
   },
   "service-desk-migration": {
     "problem": "The customer wanted IT and customer support on one service desk. Agents needed to pick up open requests in Jira with the history, attachments and ownership details they relied on in Zendesk.",
@@ -65,11 +179,11 @@
       },
       {
         "title": "Test with agents",
-        "description": "Support staff checked ownership, permissions, attachments, notification rules and service level workflows before the switch."
+        "description": "Matching ticket counts alone would miss a permission error. We asked agents to check ownership, attachments, access, notifications and service level rules."
       },
       {
-        "title": "Check the live handover",
-        "description": "We monitored Jira after the move and resolved the remaining field and workflow issues while the service stayed live."
+        "title": "Limit the change freeze",
+        "description": "We moved the bulk of the records first. That left only recent changes to transfer while agents briefly paused updates."
       }
     ],
     "scope": "The move covered around 25,000 historical tickets from Zendesk Support to Jira Service Management Cloud.",
@@ -114,7 +228,7 @@
     "relatedProject": "knowledge-lab"
   },
   "cloud-discovery-to-delivery": {
-    "problem": "Staff had to pull reports together by hand because the inventory and operations systems were separate. The customer wanted a clearer view of stock and lower operating costs.",
+    "problem": "Separate inventory and operations systems left staff piecing information together by hand. The customer wanted a clearer view of stock, but the technical team needed to know how the systems could work together.",
     "constraints": [
       "The customer wanted to see benefits early in the rollout.",
       "The technical team needed to assess data consistency, security, capacity and maintenance.",
@@ -131,7 +245,7 @@
       },
       {
         "title": "Deliver in phases",
-        "description": "Once the customer approved the proposal, we connected the existing data sources through APIs and automated reports."
+        "description": "I agreed a phased plan with the customer and suppliers and stayed involved as the approved design went into production."
       }
     ],
     "decisions": [
@@ -144,8 +258,8 @@
         "description": "A working demonstration gave the customer and suppliers a concrete workflow to discuss before committing to delivery."
       },
       {
-        "title": "Phase the implementation",
-        "description": "I planned smaller releases so the team could check each integration as work progressed."
+        "title": "Check supplier dependencies",
+        "description": "I worked through integration dependencies with suppliers before committing to the rollout plan. That gave the customer a way to weigh early benefits against delivery risks."
       }
     ],
     "scope": "I worked with the customer from initial discovery and prototype demonstrations through to the production rollout.",
@@ -174,16 +288,16 @@
     ],
     "decisions": [
       {
-        "title": "Connect the existing services",
-        "description": "I designed the API contracts and planned how to secure and deploy the model integration."
+        "title": "Define the expected output",
+        "description": "Staff needed readable summaries, while the software needed structured responses. I designed the integration to support both uses."
       },
       {
-        "title": "Include review in the workflow",
-        "description": "Staff could check sensitive content as part of their normal workflow."
+        "title": "Keep sensitive results reviewable",
+        "description": "A response can fit the required format and still misrepresent a document. We combined validation with human review for sensitive content."
       },
       {
-        "title": "Carry the design through delivery",
-        "description": "I led backend developers, integration specialists and QA engineers through implementation, testing, production deployment and ongoing improvements."
+        "title": "Plan for recurring use",
+        "description": "I led backend developers, integration specialists and QA engineers through testing, deployment and support. Logging gave the team a way to investigate issues after launch."
       }
     ],
     "scope": "My team delivered and supported a production service for recurring document analysis, extraction and summarisation.",
@@ -213,15 +327,15 @@
     "decisions": [
       {
         "title": "Prioritise repeat faults",
-        "description": "I used incident history and performance reviews to decide which underlying problems to tackle first."
+        "description": "Restoring service could close a ticket and leave the underlying fault in place. I used repeat incidents and performance reviews to prioritise longer-term fixes."
       },
       {
-        "title": "Connect architecture and support",
-        "description": "I coordinated development and support so recurring service problems informed changes to the architecture."
+        "title": "Track response and resolution",
+        "description": "I tracked how soon support responded and how long a fix took. A prompt first response could still leave a user waiting for a resolution."
       },
       {
-        "title": "Escalate significant service risks",
-        "description": "I flagged wider risks to the service while the team worked on the immediate fault."
+        "title": "Treat wider risks separately",
+        "description": "I escalated risks to the wider service while developers and support staff worked on the immediate fault. One incident could expose a problem across several integrations."
       }
     ],
     "scope": "I was responsible for service levels, incident response and technical support for a live vehicle inspection platform.",
@@ -254,12 +368,12 @@
         "description": "I worked with manufacturing and quality staff to define which data to collect and what to validate."
       },
       {
-        "title": "Include traceability in the data design",
-        "description": "We combined automatic checks and audit trails with controls over access and changes."
+        "title": "Preserve the history",
+        "description": "A trend report can show a deviation without explaining what changed. We included an audit trail alongside validation checks so investigators could trace the records."
       },
       {
-        "title": "Carry the integration into production",
-        "description": "I led the development team through integration testing and production deployment."
+        "title": "Control changes to records",
+        "description": "I translated quality requirements into role-based access, change controls and validation documentation. I led the team through integration testing and deployment."
       }
     ],
     "scope": "The production system supported Continued Process Verification and quality investigations in pharmaceutical manufacturing.",
@@ -296,8 +410,8 @@
         "description": "With Ollama I could run the model on the retrieved passages without sending them to a hosted language model."
       },
       {
-        "title": "Make answers easy to check",
-        "description": "I used Streamlit to present the retrieved context and generated answer together for manual review."
+        "title": "Check retrieval and wording separately",
+        "description": "Showing the passages alongside the answer let a reviewer distinguish a poor source match from an answer that misread the right passage."
       }
     ],
     "scope": "I built this proof of concept to test retrieval, local model inference and manual checks against source documents.",

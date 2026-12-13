@@ -1,9 +1,20 @@
+import publicCV from "../src/app/data/public-cv.json" with { type: "json" };
 import { build } from "vite";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
+// Keep CV links from existing applications working after the headline change.
+await Promise.all([
+  ...publicCV.aliases.map((url) =>
+    copyFile("dist" + publicCV.pdf, "dist" + url),
+  ),
+  copyFile(
+    "dist" + publicCV.pdf.replace(/\.pdf$/, ".md"),
+    "dist" + publicCV.previousMarkdown,
+  ),
+]);
 await build({
   publicDir: false,
   build: {

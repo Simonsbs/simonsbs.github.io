@@ -1,3 +1,4 @@
+import DotNetLinks from "./DotNetLinks";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -65,6 +66,7 @@ export default function DemoExplorer() {
         <div className="demo-copy">
           <h3>{current.name}</h3>
           <p>{current.summary}</p>
+          {current.id === "integration-lab" && <DotNetLinks />}
           <div className="demo-links">
             <a href={current.live} target="_blank" rel="noopener noreferrer">
               Live demo <ArrowUpRight size={16} />

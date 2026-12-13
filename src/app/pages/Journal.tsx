@@ -27,7 +27,12 @@ export default function Journal() {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = articles.filter((article) => {
     if (topic !== "All topics" && article.category !== topic) return false;
-    const text = [article.title, article.category, article.excerpt, article.slug]
+    const text = [
+      article.title,
+      article.category,
+      article.excerpt,
+      article.slug,
+    ]
       .join(" ")
       .toLowerCase();
     return terms.every((term) => text.includes(term));
@@ -72,8 +77,9 @@ export default function Journal() {
           Engineering <span>journal</span>
         </h1>
         <p>
-          Practical notes on architecture, software engineering and the
-          decisions that take a system into production.
+          I write about design decisions, integration failures and what I would
+          change next time. The archive also includes my earlier programming and
+          leadership articles.
         </p>
       </section>
       <section
@@ -144,11 +150,7 @@ export default function Journal() {
           </div>
         ) : (
           <EmptyState
-            title={
-              matches.length
-                ? "Page not found"
-                : "No matching articles"
-            }
+            title={matches.length ? "Page not found" : "No matching articles"}
             onReset={() => navigate("/blog/", { replace: true })}
           >
             Try a different search or explore all the articles.

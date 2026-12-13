@@ -8,7 +8,7 @@ export default function CaseStudyCard({ study }: { study: CaseStudy }) {
       <Link to={`/case-studies/${study.id}/`}>
         <div className="study-art">
           <img
-            src={caseArtwork(study.id)}
+            src={caseArtwork(study)}
             width="960"
             height="540"
             alt=""
@@ -22,6 +22,9 @@ export default function CaseStudyCard({ study }: { study: CaseStudy }) {
           </div>
           <h3>{study.title}</h3>
           <p>{study.summary}</p>
+          <div className="study-tools">
+            {study.technologies.slice(0, 3).join(" · ")}
+          </div>
           <span className="study-link">
             Read case study <ArrowUpRight size={16} />
           </span>

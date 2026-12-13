@@ -1,79 +1,88 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Link, useLocation } from "react-router-dom";
 import { savedConsent, setAnalyticsConsent } from "../analytics";
 
 export default function AnalyticsConsent() {
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState<boolean | null>(null);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
   const settings = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
     const consent = savedConsent();
     setChoice(consent);
     setOpen(consent === null);
     setAnalyticsConsent(consent === true, false);
   }, []);
+  // Position the first-visit choice before Home scrolls to the requested section.
+  useLayoutEffect(() => {
+    setSlot(choice === null ? document.getElementById("analytics-slot") : null);
+  }, [pathname, choice]);
+
   function choose(granted: boolean) {
     setAnalyticsConsent(granted);
     setChoice(granted);
     setOpen(false);
-    settings.current?.focus({ preventScroll: true });
+    if (!slot) settings.current?.focus({ preventScroll: true });
   }
+  const options = (
+    <section className="analytics-consent" aria-label="Analytics cookies">
+      <div>
+        <p>
+          Allow Google Analytics cookies to measure visits, CV downloads and
+          demo clicks? <Link to="/privacy/">Privacy policy</Link>
+        </p>
+        {choice !== null && (
+          <p className="analytics-current">
+            Currently {choice ? "allowed" : "rejected"}.
+          </p>
+        )}
+      </div>
+      <div className="analytics-actions">
+        <button
+          type="button"
+          className="button button-secondary"
+          onClick={() => choose(false)}
+        >
+          Reject
+        </button>
+        <button
+          type="button"
+          className="button button-secondary"
+          onClick={() => choose(true)}
+        >
+          Allow
+        </button>
+        {choice !== null && (
+          <button
+            type="button"
+            className="analytics-settings"
+            onClick={() => setOpen(false)}
+          >
+            Close settings
+          </button>
+        )}
+      </div>
+    </section>
+  );
   return (
     <>
       <button
         ref={settings}
         type="button"
         className="analytics-settings"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        aria-expanded={open && !slot}
+        onClick={() => {
+          setSlot(null);
+          setOpen(!open || !!slot);
+        }}
       >
         Analytics settings
       </button>
-      {open && (
-        <section
-          className="analytics-consent"
-          role="dialog"
-          aria-label="Analytics cookies"
-          aria-describedby="analytics-description"
-        >
-          <div>
-            <p id="analytics-description">
-              Allow Google Analytics cookies to measure visits and clicks?{" "}
-              <Link to="/privacy/">Privacy policy</Link>
-            </p>
-            {choice !== null && (
-              <p className="analytics-current">
-                Currently {choice ? "allowed" : "rejected"}.
-              </p>
-            )}
-          </div>
-          <div className="analytics-actions">
-            <button
-              className="button button-secondary"
-              type="button"
-              onClick={() => choose(false)}
-            >
-              Reject
-            </button>
-            <button
-              className="button button-secondary"
-              type="button"
-              onClick={() => choose(true)}
-            >
-              Allow
-            </button>
-            {choice !== null && (
-              <button
-                type="button"
-                className="analytics-settings"
-                onClick={() => setOpen(false)}
-              >
-                Close settings
-              </button>
-            )}
-          </div>
-        </section>
-      )}
+      {open &&
+        (slot && choice === null ? createPortal(options, slot) : options)}
     </>
   );
 }

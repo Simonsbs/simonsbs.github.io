@@ -1,3 +1,4 @@
+import publicCV from "../src/app/data/public-cv.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -41,11 +42,7 @@ assert.equal(
   "Article slugs must be unique.",
 );
 
-const localAssets = [
-  "/favicon.svg",
-  "/media/Simon_Stirling_CV.pdf",
-  "/media/Simon_Stirling_Solutions_Engineering_Architecture_CV.pdf",
-];
+const localAssets = ["/favicon.svg", publicCV.pdf];
 for (const source of articles) {
   const generated = index.find((article) => article.id === source.id);
   assert.ok(generated, `Article ${source.id} is missing from the index.`);

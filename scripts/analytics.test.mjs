@@ -157,7 +157,7 @@ test("CV, demo and contact links emit bounded events; right clicks and rejection
   const e = await environment();
   e.analytics.setAnalyticsConsent(true);
   e.click(
-    "https://bestdev.co.il/media/Simon_Stirling_Solutions_Engineering_Architecture_CV.pdf",
+    "https://bestdev.co.il/media/Simon_Stirling_Lead_Solution_Architect_CV.pdf",
   );
   e.click("https://bestdev.co.il/media/Simon_Stirling_CV.pdf", "auxclick", 1);
   e.click("https://bestdev.co.il/media/Simon_Stirling_CV.pdf", "auxclick", 2);

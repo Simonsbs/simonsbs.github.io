@@ -1,3 +1,4 @@
+import publicCV from "../src/app/data/public-cv.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -13,19 +14,15 @@ assert.equal(
   await readFile("dist/showcase.json", "utf8"),
   await readFile("public/showcase.json", "utf8"),
 );
-await access(
-  "dist/media/Simon_Stirling_Solutions_Engineering_Architecture_CV.pdf",
-);
+const pdf = await readFile("dist" + publicCV.pdf);
 assert.equal(
-  createHash("sha256")
-    .update(
-      await readFile(
-        "dist/media/Simon_Stirling_Solutions_Engineering_Architecture_CV.pdf",
-      ),
-    )
-    .digest("hex"),
+  createHash("sha256").update(pdf).digest("hex"),
   manifest.publicCvSha256,
 );
+assert.ok(html.includes('href="' + publicCV.pdf + '"'));
+for (const url of publicCV.aliases) {
+  assert.deepEqual(await readFile("dist" + url), pdf, "Outdated CV at " + url);
+}
 assert.match(await readFile("dist/.gitattributes", "utf8"), /\*\.pdf binary/);
 for (const asset of manifest.media) {
   assert.equal(
@@ -62,13 +59,18 @@ assert.deepEqual(
   manifest.caseStudies.map((study) => study.id),
   caseStudies.map((study) => study.id),
 );
-for (const id of [
-  "inspection-platform",
-  "service-desk-migration",
-  "support-assistant",
-]) {
-  assert.ok(html.includes(`href="/case-studies/${id}/"`));
-  assert.ok(html.includes(`src="/images/${id}.webp"`));
+for (const study of caseStudies) {
+  const page = await readFile(
+    `dist/case-studies/${study.id}/index.html`,
+    "utf8",
+  );
+  const image = study.image ?? `/images/${study.id}.webp`;
+  assert.ok(page.includes(`src="${image}"`), study.id);
+  if (caseStudies.indexOf(study) < 3) {
+    assert.ok(html.includes(`href="/case-studies/${study.id}/"`));
+    assert.ok(html.includes(`src="${image}"`));
+  }
+  assert.ok(page.includes('class="production-diagram"'), study.id);
 }
 assert.ok(html.includes("Lead Solution") && html.includes("Architect"));
 assert.ok(html.includes('src="/images/simon-stirling.webp"'));

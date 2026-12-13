@@ -1,3 +1,4 @@
+import publicCV from "../src/app/data/public-cv.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -119,7 +120,7 @@ const mediaPaths = [
   "/images/simon-stirling.webp",
   "/images/simon-stirling-small.webp",
   "/images/simon-stirling-profile.jpg",
-  ...cases.map((study) => `/images/${study.id}.webp`),
+  ...cases.map((study) => study.image ?? `/images/${study.id}.webp`),
   ...new Set(
     data.flatMap((project) => [
       project.screenshot.src,
@@ -151,11 +152,7 @@ const manifest = {
   schemaVersion: 1,
   sourceFingerprint,
   publicCvSha256: createHash("sha256")
-    .update(
-      await readFile(
-        "public/media/Simon_Stirling_Solutions_Engineering_Architecture_CV.pdf",
-      ),
-    )
+    .update(await readFile("public" + publicCV.pdf))
     .digest("hex"),
   projectCount: data.length,
   diagramComponents: nodeCount,

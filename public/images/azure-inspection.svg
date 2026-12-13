@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<defs>
+  <radialGradient id="bg"><stop stop-color="#07386b"/><stop offset="1" stop-color="#060d19"/></radialGradient>
+  <linearGradient id="fill" x2="0.7" y2="1"><stop stop-color="#53dafa" stop-opacity="0.22"/><stop offset="1" stop-color="#10172c" stop-opacity="0.8"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#53dafa" opacity=".28"/></pattern>
+  <filter id="blur" x="-40%" y="-150%" width="180%" height="400%"><feGaussianBlur stdDeviation="10"/></filter>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 10 6 1 11" fill="none" stroke="#53dafa" stroke-width="2" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<rect width="960" height="540" fill="url(#grid)"/>
+<g fill="none" stroke="#53dafa" stroke-width="2" opacity=".15">
+<circle cx="480" cy="270" r="222"/><circle cx="480" cy="270" r="256" stroke-dasharray="4 13"/><circle cx="480" cy="270" r="322"/>
+</g>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="32" text-anchor="middle" fill="#eef7ff" font-weight="600">
+<g stroke="#53dafa" fill="none"><path d="M188 137H252Q287 137 287 177V194Q287 235 335 235H373" filter="url(#blur)" stroke-width="8" opacity=".42"/><path d="M188 137H252Q287 137 287 177V194Q287 235 335 235H373" stroke-width="4" marker-end="url(#arrow)" /></g>
+<g stroke="#53dafa" fill="none"><path d="M188 367H252Q287 367 287 325V304Q287 271 335 271H373" filter="url(#blur)" stroke-width="8" opacity=".42"/><path d="M188 367H252Q287 367 287 325V304Q287 271 335 271H373" stroke-width="4" marker-end="url(#arrow)" /></g>
+<g stroke="#53dafa" fill="none"><path d="M582 253H758" filter="url(#blur)" stroke-width="8" opacity=".42"/><path d="M582 253H758" stroke-width="4" marker-end="url(#arrow)" /></g>
+<g>
+<rect x="77" y="88" width="116" height="116" rx="26" fill="#080e20" stroke="#53dafa" stroke-opacity=".26" stroke-width="2"/>
+<rect x="77" y="79" width="116" height="116" rx="26" fill="url(#fill)" stroke="#53dafa" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="62.64" height="62.64" viewBox="0 0 24 24" fill="none" stroke="#53dafa" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building-complex lucide-building-2" aria-hidden="true" x="103.68" y="105.68"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg>
+<text x="135" y="250">Site A</text></g>
+<g>
+<rect x="77" y="318" width="116" height="116" rx="26" fill="#080e20" stroke="#53dafa" stroke-opacity=".26" stroke-width="2"/>
+<rect x="77" y="309" width="116" height="116" rx="26" fill="url(#fill)" stroke="#53dafa" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="62.64" height="62.64" viewBox="0 0 24 24" fill="none" stroke="#53dafa" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building-complex lucide-building-2" aria-hidden="true" x="103.68" y="335.68"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg>
+<text x="135" y="480">Site B</text></g>
+<g>
+<rect x="386.5" y="168.5" width="187" height="187" rx="94" fill="#080e20" stroke="#53dafa" stroke-opacity=".26" stroke-width="2"/>
+<rect x="386.5" y="159.5" width="187" height="187" rx="94" fill="url(#fill)" stroke="#53dafa" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="100.98" height="100.98" viewBox="0 0 24 24" fill="none" stroke="#53dafa" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud" aria-hidden="true" x="429.51" y="202.51"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+<text x="480" y="401.5">Azure</text></g>
+<g>
+<rect x="769" y="196" width="132" height="132" rx="26" fill="#080e20" stroke="#53dafa" stroke-opacity=".26" stroke-width="2"/>
+<rect x="769" y="187" width="132" height="132" rx="26" fill="url(#fill)" stroke="#53dafa" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="71.28" height="71.28" viewBox="0 0 24 24" fill="none" stroke="#53dafa" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-combined" aria-hidden="true" x="799.36" y="217.36"><path d="M12 16v5"></path><path d="M16 14.639V21"></path><path d="M20 10.656V21"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18.463V21"></path><path d="M8 14.656V21"></path></svg>
+<text x="835" y="374">Reporting</text></g>
+<text x="480" y="449" fill="#94e3ff" font-size="26" font-weight="400">SignalR &amp; REST APIs</text>
+</g>
+</svg>

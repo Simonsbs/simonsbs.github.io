@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { caseStudies, profile, caseArtwork } from "../data/portfolio";
 import details from "../data/case-study-details.json";
 import { standaloneProjects, projectPath } from "../data/standalone";
+import ProductionDiagram from "../components/ProductionDiagram";
+import DotNetLinks from "../components/DotNetLinks";
 import { Eyebrow, PageMeta } from "../components/UI";
 
 export default function CaseStudy() {
@@ -48,7 +50,7 @@ export default function CaseStudy() {
             <h1>{study.title}</h1>
             <p className="case-lede">{study.summary}</p>
           </div>
-          <img src={caseArtwork(study.id)} width="960" height="540" alt="" />
+          <img src={caseArtwork(study)} width="960" height="540" alt="" />
         </div>
         <dl className="case-facts">
           <div>
@@ -60,8 +62,10 @@ export default function CaseStudy() {
             <dd>{study.status}</dd>
           </div>
           <div>
-            <dt>Customer</dt>
-            <dd>Anonymised</dd>
+            <dt>{study.period ? "Release" : "Technologies"}</dt>
+            <dd>
+              {study.period ?? study.technologies.slice(0, 3).join(" · ")}
+            </dd>
           </div>
         </dl>
       </section>
@@ -71,9 +75,10 @@ export default function CaseStudy() {
           <p>{detail.problem}</p>
         </section>
         <section className="case-contribution">
-          <h2>My role</h2>
+          <h2>What I did</h2>
           <p>{study.contribution}</p>
         </section>
+        <ProductionDiagram id={study.id} />
         <section className="case-constraints">
           <h2>Constraints</h2>
           <ul>
@@ -115,9 +120,10 @@ export default function CaseStudy() {
           </div>
         </section>
         <aside className="case-scope">
-          <h2>Project scope</h2>
+          <h2>Delivery context</h2>
           <p>{detail.scope}</p>
         </aside>
+        {study.id === "production-webhooks" && <DotNetLinks />}
         {related && (
           <section className="case-related">
             <div>

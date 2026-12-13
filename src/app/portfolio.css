@@ -5,7 +5,7 @@
 }
 html {
   scroll-padding-top: var(--header);
-  scroll-padding-bottom: 80px;
+  scroll-padding-bottom: 16px;
 }
 .shell {
   width: min(1200px, 86%);
@@ -312,7 +312,7 @@ main [tabindex="-1"]:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 16px;
   color: var(--accent);
   border-left: 1px solid var(--line);
   padding-inline: 14px;
@@ -603,18 +603,19 @@ main [tabindex="-1"]:focus {
 }
 #about {
   position: sticky;
-  top: calc(var(--header) + 40px);
+  top: calc(var(--header) + 28px);
   align-self: start;
 }
 #about p {
-  margin-block: 22px;
+  margin-block: 16px;
+  font-size: 15px;
 }
 .degree {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 34px;
-  padding-top: 26px;
+  margin-top: 20px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
   font-weight: 600;
 }
@@ -629,7 +630,7 @@ main [tabindex="-1"]:focus {
   font-weight: 400;
 }
 #about .more-link {
-  margin-block: 16px 32px;
+  margin-block: 14px 20px;
   font-size: 14px;
 }
 #about .button {
@@ -644,7 +645,7 @@ main [tabindex="-1"]:focus {
   padding-left: 38px;
 }
 .roles article + article {
-  margin-top: 38px;
+  margin-top: 30px;
 }
 .roles article::before {
   content: "";
@@ -654,7 +655,7 @@ main [tabindex="-1"]:focus {
   top: 8px;
   left: -5.5px;
   background: #668199;
-  outline: 5px solid var(--tint);
+  outline: 5px solid var(--bg);
   border-radius: 50%;
 }
 .roles article:first-child::before {
@@ -680,7 +681,7 @@ main [tabindex="-1"]:focus {
 }
 .articles-list a {
   display: grid;
-  grid-template-columns: 135px 1fr 88px auto;
+  grid-template-columns: 150px 1fr 88px auto;
   align-items: center;
   gap: 24px;
   border-top: 1px solid var(--line);
@@ -1132,7 +1133,7 @@ main [tabindex="-1"]:focus {
     font-size: 20px;
   }
   .career {
-    gap: 46px;
+    gap: 32px;
   }
   #about {
     position: static;
@@ -1320,5 +1321,190 @@ main [tabindex="-1"]:focus {
 @media (forced-colors: active) {
   .intro-copy h1 span {
     -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Career evidence and independent code */
+#experience {
+  padding-block: clamp(50px, 5.4vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+#about .career-availability {
+  padding-left: 18px;
+  border-left: 2px solid var(--accent);
+  margin-block: 24px;
+}
+.career-availability strong {
+  color: var(--accent);
+  font-weight: 650;
+}
+#about .career-availability p {
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+.earlier-roles {
+  padding-left: 38px;
+  margin-top: 22px;
+}
+.earlier-roles summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+.earlier-roles summary:hover {
+  color: white;
+}
+.earlier-roles article {
+  padding-left: 0;
+  margin-top: 24px;
+}
+.earlier-roles article::before {
+  left: -43.5px;
+}
+.career-cloud {
+  margin: 26px 0 0 38px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.career-cloud h3 {
+  font-size: 21px;
+}
+.career-cloud p {
+  font-size: 15px;
+  margin: 10px 0 12px;
+}
+.career-cloud strong {
+  color: var(--text);
+}
+.career-cloud .more-link {
+  font-size: 14px;
+}
+.work-context {
+  max-width: 72ch;
+  margin: -17px 0 32px;
+}
+.study-tools {
+  margin-block: 0 22px;
+  font-size: 13px;
+  color: #9eb5d3;
+  line-height: 1.7;
+}
+.study-copy p {
+  margin-bottom: 16px;
+}
+.personal-link {
+  margin-top: 40px;
+}
+.dotnet-source {
+  grid-column: 1/-1;
+  padding: 22px 26px;
+  background: #0b1d2b;
+  border: 1px solid #26465d;
+  border-radius: 12px;
+}
+.dotnet-source h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.dotnet-source > p {
+  margin: 10px 0 15px;
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 78ch;
+}
+.dotnet-source > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+}
+.dotnet-source a {
+  font-size: 14px;
+}
+.demo-copy .dotnet-source,
+.project-hero-grid .dotnet-source {
+  margin: 22px 0;
+  padding: 18px 0;
+  border: 0;
+  border-block: 1px solid #31475e;
+  background: transparent;
+  border-radius: 0;
+}
+.demo-copy .dotnet-source h3 {
+  font-size: 17px;
+}
+.demo-copy .dotnet-source > p {
+  font-size: 14px;
+}
+.articles-list span:first-child {
+  color: var(--accent);
+}
+.case-toolbar select {
+  display: none;
+}
+.case-toolbar .filter-buttons > button {
+  padding-inline: 10px;
+}
+@media (max-width: 980px) {
+  .case-toolbar .filter-buttons {
+    display: none;
+  }
+  .case-toolbar {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .case-toolbar select {
+    display: block;
+    color: var(--text);
+    background: var(--surface-raised);
+    border: 1px solid #456078;
+    border-radius: 7px;
+    padding: 10px 6px;
+    font: inherit;
+    font-size: 14px;
+    min-width: 0;
+    width: min(100%, 275px);
+    text-overflow: ellipsis;
+  }
+}
+.case-facts dd {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 980px) {
+  .career {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+@media (max-width: 760px) {
+  .career {
+    grid-template-columns: 100%;
+  }
+  .career-cloud {
+    margin-left: 25px;
+  }
+  .earlier-roles {
+    padding-left: 25px;
+  }
+  .earlier-roles article::before {
+    left: -30.5px;
+  }
+  .work-context {
+    margin: -6px 0 22px;
+    font-size: 15px;
+  }
+  .dotnet-source {
+    padding: 18px;
+  }
+  .highlight-row {
+    padding-block: 21px;
+    gap: 20px 0;
+  }
+  .highlight-row a {
+    gap: 7px;
+  }
+}
+@media (max-height: 780px) {
+  #about {
+    position: static;
   }
 }

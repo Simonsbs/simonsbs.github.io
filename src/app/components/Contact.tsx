@@ -123,8 +123,8 @@ export default function Contact() {
         <h2>Get in touch</h2>
         <p>
           I’m open to full-time roles as a Lead Solution Architect, Integration
-          Architect or .NET Software Architect. I’d be glad to hear about your
-          team and the systems you’re building.
+          Architect or .NET Software Architect. Tell me about the team, the
+          systems you’re building and where the role is based.
         </p>
         <p className="contact-work-rights">
           {profile.workRights} {profile.relocation}
@@ -236,7 +236,7 @@ export default function Contact() {
           <button
             className="button button-primary"
             type="submit"
-              disabled={!ready || status === "sending"}
+            disabled={!ready || status === "sending"}
           >
             {status === "sending" ? (
               <>

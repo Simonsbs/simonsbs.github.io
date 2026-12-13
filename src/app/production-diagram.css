@@ -1,0 +1,265 @@
+.production-diagram {
+  container-type: inline-size;
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+  break-inside: avoid;
+}
+.production-diagram figcaption {
+  padding: clamp(18px, 3cqi, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.production-diagram h2 {
+  margin: 0 0 10px;
+  font-size: clamp(21px, 2.6cqi, 29px);
+}
+.production-diagram p {
+  max-width: 78ch;
+  line-height: 1.65;
+}
+.production-diagram li {
+  list-style: none;
+  line-height: 1.5;
+  color: var(--muted);
+  font-size: 14px;
+}
+.production-flow,
+.production-plot {
+  padding: clamp(18px, 3.5cqi, 42px);
+  background:
+    radial-gradient(#31496780 0.8px, transparent 1px) center / 17px 17px,
+    linear-gradient(105deg, #07101b, #0b1c2b);
+}
+.production-flow {
+  --link-size: clamp(38px, 5.5cqi, 68px);
+  display: flex;
+  gap: var(--link-size);
+}
+.production-flow li {
+  position: relative;
+  display: grid;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.production-stage,
+.production-services li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.production-stage {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  text-wrap: balance;
+  padding: 18px clamp(10px, 1.4cqi, 18px);
+  border-radius: 12px;
+  border: 1px solid #385069;
+  background: var(--surface-raised);
+  height: 100%;
+}
+.production-stage svg,
+.production-services svg {
+  flex: none;
+  color: var(--accent);
+}
+.production-diagram li strong {
+  display: block;
+  margin-bottom: 4px;
+  font: 670 clamp(15px, 1.65cqi, 19px) / 1.3 var(--heading);
+  color: var(--text);
+}
+.production-flow li:last-child .production-stage {
+  background: #0b2631;
+  border-color: #318695;
+}
+.production-pair {
+  display: grid;
+  gap: 12px;
+  grid-auto-rows: 1fr;
+}
+.production-pair .production-stage {
+  flex-direction: row;
+  text-align: left;
+  padding-block: 14px;
+}
+.production-flow:has(.production-pair) li > .production-stage {
+  height: auto;
+}
+
+/* The first two paths meet halfway between the two source databases. */
+.production-arrow {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: var(--link-size);
+  height: 100%;
+  color: var(--accent);
+}
+.production-arrow:empty {
+  background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat;
+}
+.production-arrow::after,
+.production-flow[data-exchange] .production-arrow::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  top: calc(50% - 4.5px);
+  right: 2px;
+  transform: rotate(45deg);
+}
+.production-flow[data-exchange] .production-arrow::before {
+  left: 2px;
+  right: auto;
+  transform: rotate(-135deg);
+}
+.production-arrow svg {
+  width: 100%;
+  height: calc(100% + 12px);
+  position: absolute;
+  top: -6px;
+}
+.production-arrow path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5px;
+}
+.production-arrow path:last-child {
+  display: none;
+}
+.production-services {
+  border-top: 1px solid var(--line);
+  padding-inline: clamp(18px, 3cqi, 36px);
+}
+.production-services summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  cursor: pointer;
+  padding-block: 18px;
+  font-size: 15px;
+  font-weight: 640;
+  color: var(--accent);
+}
+.production-services summary::-webkit-details-marker {
+  display: none;
+}
+.production-services[open] summary svg {
+  transform: rotate(180deg);
+}
+.production-services ul {
+  padding: 5px 0 26px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 24px;
+}
+.production-services li strong {
+  font-size: 16px;
+}
+.production-plot div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  font-size: clamp(14px, 1.7cqi, 18px);
+  font-variant-numeric: tabular-nums;
+}
+.production-plot div + div {
+  margin-top: 22px;
+}
+.production-plot span {
+  grid-column: 1 / -1;
+  height: 15px;
+  border-radius: 3px;
+  background: var(--subtle);
+}
+.production-plot div:last-child span {
+  background: var(--gradient);
+}
+@container (max-width: 760px) {
+  .production-flow {
+    flex-direction: column;
+    --link-size: 32px;
+  }
+  .production-stage {
+    flex-direction: row;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 15px;
+    text-wrap: pretty;
+  }
+  .production-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .production-pair .production-stage {
+    padding: 12px 6px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .production-arrow {
+    top: 100%;
+    left: 0;
+    height: var(--link-size);
+    width: 100%;
+  }
+  .production-arrow:empty {
+    background-size: 1.5px 100%;
+  }
+  .production-arrow::after {
+    top: auto;
+    left: calc(50% - 4.5px);
+    right: auto;
+    bottom: 2px;
+    transform: rotate(135deg);
+  }
+  .production-flow[data-exchange] .production-arrow::before {
+    left: calc(50% - 4.5px);
+    top: 2px;
+    transform: rotate(-45deg);
+  }
+  .production-arrow svg {
+    height: 100%;
+    width: calc(100% + 12px);
+    top: 0;
+    left: -6px;
+  }
+  .production-arrow path:first-child {
+    display: none;
+  }
+  .production-arrow path:last-child {
+    display: block;
+  }
+}
+@media print, (forced-colors: active) {
+  .production-diagram {
+    color-scheme: light;
+    --text: CanvasText;
+    --muted: CanvasText;
+    --line: CanvasText;
+    --accent: CanvasText;
+    --surface: Canvas;
+    --surface-raised: Canvas;
+  }
+  .production-flow,
+  .production-plot,
+  .production-flow li:last-child .production-stage {
+    background: Canvas;
+  }
+  .production-arrow:empty,
+  .production-plot span {
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+  .production-plot span,
+  .production-plot div:last-child span {
+    background: CanvasText;
+  }
+}

@@ -3,20 +3,30 @@ import { ArrowUpRight } from "lucide-react";
 import { Github } from "../components/BrandIcons";
 import { Link } from "react-router-dom";
 import { caseStudies, profile } from "../data/portfolio";
-import { Eyebrow, FilterButtons, PageMeta } from "../components/UI";
+import {
+  Eyebrow,
+  FilterButtons,
+  PageMeta,
+  useInteractive,
+} from "../components/UI";
 import CaseStudyCard from "../components/CaseStudyCard";
 import StandaloneProjects from "../components/StandaloneProjects";
-import MobileAppCards from "../components/MobileAppCards";
 
 const filters = [
   "All work",
-  ...new Set(caseStudies.map((study) => study.category)),
+  ...new Set(
+    caseStudies.flatMap((study) => [study.category, ...(study.topics ?? [])]),
+  ),
 ];
 
 export default function Work() {
+  const ready = useInteractive();
   const [filter, setFilter] = useState("All work");
   const selected = caseStudies.filter(
-    (study) => filter === "All work" || study.category === filter,
+    (study) =>
+      filter === "All work" ||
+      study.category === filter ||
+      study.topics?.includes(filter),
   );
   return (
     <>
@@ -31,11 +41,12 @@ export default function Work() {
         </h1>
         <div className="page-intro-bottom">
           <p>
-            Explore the decisions behind my customer work, or{" "}
+            These anonymised examples cover production work and a retrieval
+            prototype. You can also{" "}
             <a className="inline-link" href="#demos">
               skip to the live demos
             </a>{" "}
-            to try the software and see how it works.
+            built with synthetic data.
           </p>
           <a
             className="text-link"
@@ -53,7 +64,17 @@ export default function Work() {
         className="shell collection-section"
         aria-label="Delivery case studies"
       >
-        <div className="collection-toolbar">
+        <div className="collection-toolbar case-toolbar">
+          <select
+            aria-label="Filter case studies"
+            value={filter}
+            disabled={!ready}
+            onChange={(event) => setFilter(event.target.value)}
+          >
+            {filters.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
           <FilterButtons
             label="Filter case studies"
             options={filters}
@@ -71,20 +92,11 @@ export default function Work() {
           ))}
         </div>
         <StandaloneProjects />
-        <section
-          className="mobile-apps-section"
-          aria-labelledby="mobile-apps-heading"
-        >
-          <div className="delivery-heading">
-            <div className="section-kicker">MOBILE APPS</div>
-            <h2 id="mobile-apps-heading">Math For Maya</h2>
-            <p>
-              A maths practice app for children with offline addition and
-              subtraction exercises.
-            </p>
-          </div>
-          <MobileAppCards />
-        </section>
+        <div className="personal-link">
+          <Link to="/apps/" className="more-link">
+            Personal projects <ArrowUpRight size={16} />
+          </Link>
+        </div>
         <div className="collection-footer">
           <p>Hiring for an architecture role?</p>
           <Link to="/contact" className="button button-primary">

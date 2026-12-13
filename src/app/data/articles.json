@@ -454,5 +454,17 @@
     "content": "proof-of-concept-before-production-support.html",
     "excerpt": "A proof of concept can answer a focused question: can this data be retrieved, can these systems exchange an event, or can this workflow produce a useful draft? Moving...",
     "readingMinutes": 3
+  },
+  {
+    "id": 39,
+    "title": "Why I challenged the estimate for a device integration",
+    "category": "Solution design",
+    "featureImage": "/images/production-webhooks.svg",
+    "date": "2026-12-13",
+    "author": "Simon Stirling",
+    "slug": "estimating-a-device-integration",
+    "content": "estimating-a-device-integration.html",
+    "excerpt": "A customer wanted several devices to work with the same application. The budget assumed that once we had connected the first model, the others would be...",
+    "readingMinutes": 2
   }
 ]

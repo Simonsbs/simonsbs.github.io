@@ -1,3 +1,4 @@
+import publicCV from "./public-cv.json";
 import projectData from "./projects.json";
 import certificateData from "./certificates.json";
 import articleData from "./articles.json";
@@ -11,12 +12,14 @@ export const profile = {
   phone: "+972545841058",
   location: "Hadera, Israel",
   portrait: "/images/simon-stirling.webp",
-  cv: "/media/Simon_Stirling_Solutions_Engineering_Architecture_CV.pdf",
-  workRights: "I’m a UK citizen and don’t need sponsorship.",
-  relocation: "I’m based in Israel and planning a move to the UK.",
+  cv: publicCV.pdf,
+  workRights:
+    "I’m a UK citizen with four weeks’ notice. I don’t need sponsorship.",
+  relocation:
+    "I interview online from Israel and will move to the UK once I have a contract. I’ll cover the move myself and can work on site full-time anywhere in the UK.",
   headline: "Lead Solution Architect, Integration & .NET",
   description:
-    "Simon Stirling, Lead Solution Architect specialising in integration, .NET software architecture and application modernisation. Explore production case studies and live demos.",
+    "Simon Stirling, Lead Solution Architect with 25+ years in software. C# and .NET, systems integration, Azure and AWS. UK citizen, four weeks’ notice.",
   github: "https://github.com/Simonsbs/",
   linkedin: "https://www.linkedin.com/in/simon-stirling/",
 };
@@ -39,7 +42,8 @@ export type CaseStudy = (typeof caseStudyData)[number];
 
 export const projects = projectData.filter((project) => project.featured);
 export const caseStudies = caseStudyData;
-export const caseArtwork = (id: string) => `/images/${id}.webp`;
+export const caseArtwork = (study: CaseStudy) =>
+  study.image ?? `/images/${study.id}.webp`;
 export const featuredCases = caseStudies.slice(0, 3);
 export const certificates: Certificate[] = [
   ...developmentData,
@@ -69,35 +73,35 @@ export const articles = [...articleData].sort(
 export const expertise = [
   {
     icon: "architecture",
-    title: "Solution architecture",
+    title: "Technical leadership",
     description:
-      "I map dependencies with customers, compare options and plan how to replace live systems in stages.",
+      "I chair design reviews and can approve, reject or request changes to a solution. I check how a change will affect existing users, data and integrations.",
     path: "/case-studies/inspection-platform/",
-    example: "Platform modernisation",
+    example: "Two systems, one platform",
   },
   {
     icon: "integration",
     title: "Systems integration",
     description:
-      "I design API contracts and data models, then test the migration with the people who use the system.",
-    path: "/case-studies/service-desk-migration/",
-    example: "Service desk migration",
+      "I use SignalR when people need live updates, and batch transfers for reporting. I keep API contracts compatible with existing clients.",
+    path: "/case-studies/azure-inspection/",
+    example: "Azure synchronisation",
   },
   {
     icon: "engineering",
-    title: ".NET software architecture",
+    title: ".NET architecture",
     description:
-      "I build C# services, REST APIs and SQL Server data models. My teams use Azure DevOps to test and release changes.",
-    path: "/case-studies/enterprise-document-ai/",
-    example: "Document processing",
+      "I write C# and review the code that goes live. In ASP.NET Core I’ve built signed webhooks, handled retries and traced duplicate or late events.",
+    path: "/case-studies/production-webhooks/",
+    example: "Production webhooks",
   },
   {
     icon: "delivery",
-    title: "Cloud delivery",
+    title: "Cloud & applied AI",
     description:
-      "I connect Azure and AWS environments with on-site systems and take prototypes through customer approval into production.",
-    path: "/case-studies/cloud-discovery-to-delivery/",
-    example: "Cloud inventory platform",
+      "I took a .NET service from initial design to production on AWS Lambda. It checks the query that Bedrock proposes before reading approved data.",
+    path: "/case-studies/inspection-ai/",
+    example: "Bilingual inspection queries",
   },
 ] as const;
 
@@ -105,37 +109,39 @@ export const experience = [
   {
     period: "2005 to present",
     company: "Flame-Ware Solutions Ltd",
-    role: "Lead Solution Architect",
+    role: "Lead Solution Architect, CTO & co-owner",
     description:
-      "I lead customer discovery, solution design, development and production support. As CTO and co-owner, I helped grow the technical team to around 25 people across engineering, QA, infrastructure and support.",
+      "Flame-Ware builds enterprise software and provides technical services. I chair architecture reviews, approve designs and set integration standards. I’ve managed around 25 people directly across development, architecture, QA, infrastructure and support.",
+    detail:
+      "As the team grew, I coached senior engineers into lead roles and gave them responsibility for component design. I also manage project budgets, supplier costs and delivery capacity against contracted revenue.",
   },
   {
-    period: "2017 to present",
+    period: "2017 to present · Concurrent role",
     company: "Brama Technological Lab",
     role: "Lead IT Architect",
     description:
-      "Alongside my work at Flame-Ware, I lead technical sales and support, assess infrastructure and run customer demonstrations. I also evaluate suppliers and build prototypes.",
+      "I design infrastructure and managed IT services, lead technical sales and support, and evaluate suppliers. I grew recurring revenue on an existing account by negotiating an expansion into cloud backup, Microsoft 365, endpoint security and ongoing support.",
   },
   {
-    period: "2010 to present",
-    company: "HackerU, other training providers and independent teaching",
+    period: "2010 to present · Alongside industry roles",
+    company: "Training providers including HackerU, and independent teaching",
     role: "Lecturer & technical trainer",
     description:
-      "I teach C#, .NET, database design and APIs through practical exercises for developers and enterprise teams.",
+      "I teach developers C#, .NET, SQL and API design through practical exercises.",
   },
   {
     period: "2004 to 2005",
     company: "CoolVision",
     role: "Head of R&D",
     description:
-      "I led developers and database specialists building a social networking platform with live video streaming.",
+      "I led developers and database specialists building a social network with live video streaming.",
   },
   {
     period: "2000 to 2004",
     company: "Public sector, medical services",
     role: "Head of Development & Systems Analysis",
     description:
-      "I led delivery of secure internal applications for personnel management and trained the teams who used them.",
+      "I led the delivery of internal personnel applications and trained managers and end users.",
   },
 ];
 

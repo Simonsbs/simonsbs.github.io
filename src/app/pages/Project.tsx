@@ -1,3 +1,4 @@
+import DotNetLinks from "../components/DotNetLinks";
 import {
   ArrowDown,
   ArrowLeft,
@@ -70,6 +71,7 @@ export default function Project() {
               <span>{project.headline}</span>
             </h1>
             <p className="project-lede">{project.summary}</p>
+            {project.id === "integration-lab" && <DotNetLinks />}
             <div className="project-actions">
               <a
                 className="button button-primary"

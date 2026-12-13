@@ -9,7 +9,7 @@ export default function Apps() {
         description="Explore mobile apps by Simon Stirling, including Math For Maya: offline addition and subtraction practice for children, with no ads or accounts."
       />
       <section className="page-intro shell">
-        <Eyebrow>Independent projects</Eyebrow>
+        <Eyebrow>Personal projects</Eyebrow>
         <h1>
           Mobile <span>apps</span>
         </h1>

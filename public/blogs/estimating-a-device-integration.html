@@ -1,0 +1,13 @@
+<p>A customer wanted several devices to work with the same application. The budget assumed that once we had connected the first model, the others would be straightforward. I challenged that assumption.</p>
+<h2>One screen can hide several integrations</h2>
+<p>From an operator’s point of view the requirement made sense. Each device would feed a result into the same workflow. If you only looked at the screen, you could easily conclude that there was one piece of work to estimate.</p>
+<p>The devices spoke different protocols. We could agree on what a result should look like inside our application. That still left us with the job of reading each manufacturer’s output, interpreting it and checking the result against the device.</p>
+<h2>What the extra design work would buy</h2>
+<p>I put two options to the customer. We could support a single manufacturer directly, with less effort up front. Or we could build a common interface and give each device its own adapter. That would cost more to start with but would let us add another device without reworking the application each time.</p>
+<p>The important part of the conversation was where the saving would appear. A common interface could reduce the cost of future changes. It could not tell us how a device we had never integrated would behave.</p>
+<h2>The commitment I was prepared to make</h2>
+<p>The customer wanted three models in the initial scope. I pushed back on including all three in the available hours. I explained the work each protocol would need and offered to price a defined scope. I was comfortable estimating the shared work once. I couldn’t justify treating each remaining device as a configuration change.</p>
+<h2>How I would scope the next one</h2>
+<p>I would start with the two models that look least alike. I would ask for sample output from each, including an incomplete result, and take one example through to the application. That gives the team a concrete way to test what belongs in the common interface and what needs a device-specific decision.</p>
+<p>Then I would split the estimate into shared application work, individual adapters and acceptance testing. If the budget only covers one device, the customer can decide whether the next priority is a second model or a more reusable design.</p>
+<p>The same question comes up in software integrations. An API can make every update look the same to the receiving application, while each provider still has different delivery and retry behaviour. I describe the operational side in <a href="/case-studies/production-webhooks/">Making .NET webhooks reliable</a>.</p>

@@ -1,3 +1,4 @@
+import publicCV from "../src/app/data/public-cv.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -20,15 +21,20 @@ for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)) {
   assert.ok((await r.arrayBuffer()).byteLength > 0);
 }
 results.push("Published application and styles");
-const cv = await get(
-  origin + "/media/Simon_Stirling_Solutions_Engineering_Architecture_CV.pdf",
+await Promise.all(
+  [publicCV.pdf, ...publicCV.aliases].map(async (url) => {
+    const response = await get(origin + encodeURI(url));
+    assert.equal(
+      createHash("sha256")
+        .update(new Uint8Array(await response.arrayBuffer()))
+        .digest("hex"),
+      manifest.publicCvSha256,
+      "Outdated CV at " + url,
+    );
+  }),
 );
-results.push("Public CV preserved");
-assert.equal(
-  createHash("sha256")
-    .update(new Uint8Array(await cv.arrayBuffer()))
-    .digest("hex"),
-  manifest.publicCvSha256,
+results.push(
+  "Current CV at all " + (publicCV.aliases.length + 1) + " public PDF URLs",
 );
 for (const p of manifest.projects) {
   await get(p.live);

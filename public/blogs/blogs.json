@@ -378,5 +378,15 @@
     "author": "Simon Stirling",
     "slug": "proof-of-concept-before-production-support",
     "content": "proof-of-concept-before-production-support.html"
+  },
+  {
+    "id": 39,
+    "title": "Why I challenged the estimate for a device integration",
+    "category": "Solution design",
+    "featureImage": "/images/production-webhooks.svg",
+    "date": "13 December, 2026",
+    "author": "Simon Stirling",
+    "slug": "estimating-a-device-integration",
+    "content": "estimating-a-device-integration.html"
   }
 ]

@@ -2,15 +2,15 @@
 
 The profile leads with Lead Solution Architect, Integration Architect and .NET Software Architect roles. The homepage pairs production outcomes with the relevant case studies. Customer discovery, implementation, support and team leadership appear alongside hands-on engineering experience.
 
-The portfolio at [bestdev.co.il](https://bestdev.co.il/) uses React 19, TypeScript and Vite 8. The homepage links directly to a two-page CV and lets visitors explore all five independent demos. Projects contains eight case studies, the demos and the mobile app catalogue. GitHub Pages serves pre-rendered routes and existing hash links still resolve.
+The portfolio at [bestdev.co.il](https://bestdev.co.il/) uses React 19, TypeScript and Vite 8. The homepage links directly to a two-page CV and lets visitors explore all five independent demos. Projects contains 11 case studies, the demos and a link to the mobile app catalogue. GitHub Pages serves pre-rendered routes and existing hash links still resolve.
 
 ## Portfolio refresh, 13 December 2026
 
-The three featured production examples are distinct projects. The inspection platform consolidated two systems. The service desk migration moved around 25,000 historical tickets and preserved all open tickets. The 22% reduction in average handling time comes from a separate support assistant deployment, measured over four weeks before and after launch. Customer identities are omitted.
+The homepage features the inspection platform migration, ASP.NET Core webhooks and Azure synchronisation. The Azure volume figures come from a single 2025 log. The AWS release covers five commissioned sites. Its evaluation count includes follow-up requests. The separate 22% handling-time improvement compares two four-week windows. Customer examples are anonymised.
 
-The portrait is an AI-assisted edit of Simon's existing public portrait. Case artwork is illustrative. The demo previews are screenshots of working applications. To change the featured work, update the first three entries in `src/app/data/case-studies.json` and the homepage checks in `scripts/check-build.mjs`. Each case has a matching WebP file under `public/images/` named after its ID. The build and live checks verify the published artwork and CV against the local files.
+The portrait is an AI-assisted edit of Simon's existing public portrait. Case artwork is illustrative. The demo previews are screenshots of working applications. To change the featured work, update the first three entries in `src/app/data/case-studies.json` and re-run the build. Case covers default to WebP under `public/images/` and can specify a different path with `image`. Each case has a diagram or chart in `ProductionDiagram.tsx`. The build and live checks verify the published artwork and CV against the local files.
 
-The public CV has a Markdown source beside the PDF in `public/media/`. The optional renderer in `scripts/render-public-cv.py` documents its dependencies. Run it after updating the Markdown and inspect both pages before deployment. Normal site builds use the checked-in PDF.
+The public CV has a Markdown source beside the PDF in `public/media/`. The optional renderer in `scripts/render-public-cv.py` documents its dependencies. Run it after updating the Markdown and inspect both pages before deployment. Normal builds copy the checked-in PDF to all public CV addresses in `src/app/data/public-cv.json` to keep existing links current.
 
 ## Mobile apps
 
@@ -20,7 +20,7 @@ The public CV has a Markdown source beside the PDF in `public/media/`. The optio
 
 Each `/case-studies/:caseId` page explains the customer problem, Simon's responsibility, constraints, architecture/delivery approach, decisions, outcome and scope. Homepage cards link directly to their case rather than the collection. `src/app/data/case-study-details.json` extends the existing case records without adding unverified clients, scale, products or numerical improvements. Production and proof-of-concept stages remain explicit.
 
-Seven articles dated 11 November 2026 cover webhook retries, retrieval evaluation, constraint-led presales decisions, delivery handovers, AI tool approvals, reviewed data corrections and production readiness. They use the independent projects' implementation records and linked primary technical guidance. Hypothetical examples and demo limits remain explicit. The homepage features the three newest articles, with later IDs first when dates match. The journal contains all 38 articles; the 31 historical articles retain their titles, URLs and dates.
+Seven articles dated 11 November 2026 cover webhook retries, retrieval evaluation, constraint-led presales decisions, delivery handovers, AI tool approvals, reviewed data corrections and production readiness. They use the independent projects' implementation records and linked primary technical guidance. Hypothetical examples and demo limits remain explicit. The homepage features selected writing by topic. A December article covers estimating device integrations. The journal contains 39 articles and preserves earlier titles, URLs and dates.
 
 All five project cards and pages have real application screenshots. Integration Lab also has a 100-second narrated walkthrough with English WebVTT captions and a visible transcript. It uses actual screenshots of the public synthetic sandbox and a clearly labelled synthetic voice. Video loads on request. See [refresh sources, media workflow and verification](docs/PORTFOLIO_REFRESH.md).
 

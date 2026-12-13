@@ -6,6 +6,7 @@ The previous tag remained in an unused Create React App template, `public/index.
 
 ## Consent and environments
 
+- On first visit, the choice appears inline below the homepage highlights or in the footer on other pages. It never overlays the CV link or page content.
 - The Google tag loads only after Allow analytics. Before a choice, and after Reject analytics, the site does not start Analytics collection.
 - The preference uses `bestdev-analytics-consent-v1` in the browser's local storage. It can be changed from the footer. Revocation sets Google's property opt-out flag, updates analytics consent to denied, and clears first-party GA cookies.
 - Advertising storage, advertising user data and advertising personalisation remain denied. Google signals and ad personalisation signals are disabled in the tag configuration.
@@ -30,7 +31,7 @@ Enhanced measurement keeps scrolls, outbound clicks, video engagement and file d
 
 ## Verification
 
-`npm run test:analytics` checks consent gating, rejection and revocation, one initial view, route/back navigation, titles, referrers, query filtering, localhost exclusion, bounded engagement events and middle-click handling. It uses a fake browser and never contacts Google. The normal production build runs these tests and the existing content, asset and 60-page SEO checks.
+`npm run test:analytics` checks consent gating, rejection and revocation, one initial view, route/back navigation, titles, referrers, query filtering, localhost exclusion, bounded engagement events and middle-click handling. It uses a fake browser and never contacts Google. The normal production build runs these tests and the existing content, asset and SEO checks.
 
 For a deliberate browser test, use `?analytics_debug=1` on the public portfolio and allow analytics. The flag enables GA4 DebugView and is excluded from the page location sent to Analytics. Check actual network collection responses and DebugView, rather than treating the dashboard's historical tag-quality indicator as proof of current installation.
 

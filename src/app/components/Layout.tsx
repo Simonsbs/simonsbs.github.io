@@ -8,11 +8,10 @@ import { useInteractive } from "./UI";
 
 const navigation = [
   { to: "/", label: "Home" },
+  { to: "/resume/", label: "Experience" },
   { to: "/projects/", label: "Projects" },
   { to: "/services/", label: "Expertise" },
-  { to: "/resume/", label: "Experience" },
   { to: "/blog/", label: "Writing" },
-  { to: "/apps/", label: "Apps" },
 ];
 
 export default function Layout() {
@@ -177,7 +176,7 @@ export default function Layout() {
             © {new Date().getFullYear()} {profile.name}
           </span>
           <div>
-            <Link to="/apps/">Mobile apps</Link>
+            <Link to="/apps/">Personal projects</Link>
             <Link to="/certificates">Certificates</Link>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

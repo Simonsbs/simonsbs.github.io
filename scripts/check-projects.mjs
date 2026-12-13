@@ -131,12 +131,14 @@ const mediaPaths = [
   ),
 ];
 const media = await Promise.all(
-  mediaPaths.map(async (url) => ({
-    path: url,
-    sha256: createHash("sha256")
-      .update(await readFile("public" + url))
-      .digest("hex"),
-  })),
+  mediaPaths.map(async (url) => {
+    const bytes = await readFile("public" + url);
+    // Git publishes these text assets with LF endings. Hash the exact bytes that will ship.
+    if (/\.(svg|vtt)$/.test(url)) {
+      assert.ok(!bytes.includes(13), "Save " + url + " with LF line endings before building.");
+    }
+    return { path: url, sha256: createHash("sha256").update(bytes).digest("hex") };
+  }),
 );
 const publishedArticles = JSON.parse(
   await readFile("src/app/data/articles.json", "utf8"),

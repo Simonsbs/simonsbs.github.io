@@ -141,6 +141,54 @@ test("revoking consent blocks future events, deletes only analytics cookies and 
     e.events("page_view").at(-1)[2].page_location,
     "https://bestdev.co.il/blog/",
   );
+  assert.equal(
+    e.events("page_view").at(-1)[2].page_referrer,
+    "",
+    "a new consent period must not inherit the previous session's last route",
+  );
+});
+
+test("a successful form submission records only its method, even if extra data is supplied", async () => {
+  const e = await environment();
+  window.location.search = "";
+  e.analytics.setAnalyticsConsent(true);
+  e.analytics.trackEvent("generate_lead", {
+    method: "contact_form",
+    name: "Test contact",
+    email: "private@example.com",
+    subject: "Private subject",
+    message: "Private message",
+  });
+  assert.deepEqual(e.events("generate_lead")[0][2], { method: "contact_form" });
+});
+
+test("consent saved before hydration starts one tag and only the first completed view", async () => {
+  const e = await environment("www.bestdev.co.il");
+  e.storage.set(e.analytics.consentStorageKey, "granted");
+  e.analytics.setAnalyticsConsent(e.analytics.savedConsent(), false);
+  assert.equal(e.events("page_view").length, 0);
+  const page = { key: "initial", title: "The journal", path: "/blog/" };
+  e.analytics.recordPage(page);
+  e.analytics.recordPage(page);
+  assert.equal(e.scripts.length, 1);
+  assert.equal(e.events("page_view").length, 1);
+  assert.deepEqual(
+    window.dataLayer
+      .filter((item) => item[0] === "consent")
+      .map((item) => [item[1], item[2]]),
+    [
+      [
+        "default",
+        {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        },
+      ],
+      ["update", { analytics_storage: "granted" }],
+    ],
+  );
 });
 
 test("local previews never send to the production property, even after acceptance", async () => {

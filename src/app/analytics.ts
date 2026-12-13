@@ -114,7 +114,8 @@ export function trackEvent(
 ) {
   if (!enabled) return;
   queue("event", name, {
-    ...parameters,
+    // Never forward contact-form input, even if a caller supplies extra fields.
+    ...(name === "generate_lead" ? { method: "contact_form" } : parameters),
     ...(debug() ? { debug_mode: true } : {}),
   });
 }
@@ -177,7 +178,11 @@ export function setAnalyticsConsent(granted: boolean, persist = true) {
   if (!enabled) {
     lastNavigation = undefined;
     lastRoute = undefined;
-    if (configured) queue("consent", "update", { analytics_storage: "denied" });
+    if (configured) {
+      // A later opt-in starts fresh, without attributing it to a pre-withdrawal route.
+      previousLocation = "";
+      queue("consent", "update", { analytics_storage: "denied" });
+    }
     clearAnalyticsCookies();
     return;
   }

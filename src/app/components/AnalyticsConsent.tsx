@@ -1,7 +1,11 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
-import { savedConsent, setAnalyticsConsent } from "../analytics";
+import {
+  consentStorageKey,
+  savedConsent,
+  setAnalyticsConsent,
+} from "../analytics";
 
 export default function AnalyticsConsent() {
   const [open, setOpen] = useState(false);
@@ -11,10 +15,26 @@ export default function AnalyticsConsent() {
   const { pathname } = useLocation();
 
   useLayoutEffect(() => {
-    const consent = savedConsent();
-    setChoice(consent);
-    setOpen(consent === null);
-    setAnalyticsConsent(consent === true, false);
+    function syncConsent() {
+      const consent = savedConsent();
+      setChoice(consent);
+      setOpen(consent === null);
+      setAnalyticsConsent(consent === true, false);
+    }
+    function onStorage(event: StorageEvent) {
+      if (event.key === consentStorageKey || event.key === null) syncConsent();
+    }
+    function onPageShow(event: PageTransitionEvent) {
+      // A tab restored from the back/forward cache may have missed a withdrawal.
+      if (event.persisted) syncConsent();
+    }
+    syncConsent();
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", onPageShow);
+    };
   }, []);
   // Position the first-visit choice before Home scrolls to the requested section.
   useLayoutEffect(() => {

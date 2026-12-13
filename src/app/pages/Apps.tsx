@@ -1,6 +1,5 @@
 import { Eyebrow, PageMeta } from "../components/UI";
 import MobileAppCards from "../components/MobileAppCards";
-import "../mobile-apps.css";
 
 export default function Apps() {
   return (

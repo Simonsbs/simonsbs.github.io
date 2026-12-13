@@ -4,7 +4,6 @@ import { caseStudies, profile, caseArtwork } from "../data/portfolio";
 import details from "../data/case-study-details.json";
 import { standaloneProjects, projectPath } from "../data/standalone";
 import { Eyebrow, PageMeta } from "../components/UI";
-import "../case-studies.css";
 
 export default function CaseStudy() {
   const { caseId } = useParams();

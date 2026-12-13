@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { certificates, formatDate } from "../data/portfolio";
-import { Eyebrow, PageMeta } from "../components/UI";
+import { Eyebrow, FilterButtons, PageMeta } from "../components/UI";
 
 const categories = [
   "All learning",
@@ -52,18 +52,12 @@ export default function Certificates() {
       </section>
       <section className="shell collection-section">
         <div className="collection-toolbar">
-          <div className="filter-buttons" aria-label="Filter learning">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setFilter(category)}
-                aria-pressed={filter === category}
-                className={filter === category ? "selected" : ""}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+          <FilterButtons
+            label="Filter learning"
+            options={categories}
+            value={filter}
+            onChange={setFilter}
+          />
           <span className="result-count" role="status">
             {selected.length}{" "}
             {selected.length === 1 ? "learning record" : "learning records"}

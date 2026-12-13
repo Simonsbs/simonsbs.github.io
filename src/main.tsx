@@ -5,6 +5,8 @@ import "@fontsource-variable/manrope";
 import App from "./app/App";
 import "./app/site.css";
 import "./app/projects.css";
+import "./app/case-studies.css";
+import "./app/mobile-apps.css";
 import "./app/refresh.css";
 import "./app/portfolio.css";
 import "./app/analytics.css";

@@ -3,13 +3,13 @@ import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
+import Work from "./pages/Work";
+import Journal from "./pages/Journal";
+import Certificates from "./pages/Certificates";
 import { PageMeta } from "./components/UI";
 
-const Work = lazy(() => import("./pages/Work"));
 const Apps = lazy(() => import("./pages/Apps"));
-const Journal = lazy(() => import("./pages/Journal"));
 const Article = lazy(() => import("./pages/Article"));
-const Certificates = lazy(() => import("./pages/Certificates"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Project = lazy(() => import("./pages/Project"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy"));

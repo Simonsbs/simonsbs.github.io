@@ -3,11 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import { Github } from "../components/BrandIcons";
 import { Link } from "react-router-dom";
 import { caseStudies, profile } from "../data/portfolio";
-import { Eyebrow, PageMeta } from "../components/UI";
+import { Eyebrow, FilterButtons, PageMeta } from "../components/UI";
 import CaseStudyCard from "../components/CaseStudyCard";
 import StandaloneProjects from "../components/StandaloneProjects";
 import MobileAppCards from "../components/MobileAppCards";
-import "../mobile-apps.css";
 
 const filters = [
   "All work",
@@ -55,18 +54,12 @@ export default function Work() {
         aria-label="Delivery case studies"
       >
         <div className="collection-toolbar">
-          <div className="filter-buttons" aria-label="Filter case studies">
-            {filters.map((item) => (
-              <button
-                key={item}
-                className={filter === item ? "selected" : ""}
-                aria-pressed={filter === item}
-                onClick={() => setFilter(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
+          <FilterButtons
+            label="Filter case studies"
+            options={filters}
+            value={filter}
+            onChange={setFilter}
+          />
           <span className="result-count" role="status">
             {selected.length}{" "}
             {selected.length === 1 ? "case study" : "case studies"}

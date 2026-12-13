@@ -6,7 +6,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { canonicalPath, MetadataCollector, siteOrigin } from "../seo";
 import type { ReactNode } from "react";
 import { recordPage } from "../analytics";
@@ -52,6 +52,38 @@ export function PageMeta({
     recordPage({ key, title: document.title, path: pathname + search });
   }, [title, description, pathname, search, key, noindex]);
   return null;
+}
+
+export function FilterButtons({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: string[];
+  value: string;
+  onChange: (option: string) => void;
+}) {
+  // The static HTML can be visible before React attaches click handlers.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return (
+    <div className="filter-buttons" role="group" aria-label={label}>
+      {options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          disabled={!ready}
+          className={value === option ? "selected" : ""}
+          aria-pressed={value === option}
+          onClick={() => onChange(option)}
+        >
+          {option}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export function Eyebrow({

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<defs>
+  <radialGradient id="bg"><stop stop-color="#2a2259"/><stop offset="1" stop-color="#060d19"/></radialGradient>
+  <linearGradient id="fill" x2="0.7" y2="1"><stop stop-color="#ab98ff" stop-opacity="0.22"/><stop offset="1" stop-color="#10172c" stop-opacity="0.8"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ab98ff" opacity=".28"/></pattern>
+  <filter id="blur" x="-40%" y="-150%" width="180%" height="400%"><feGaussianBlur stdDeviation="10"/></filter>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 10 6 1 11" fill="none" stroke="#ab98ff" stroke-width="2" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<rect width="960" height="540" fill="url(#grid)"/>
+<g fill="none" stroke="#ab98ff" stroke-width="2" opacity=".15">
+<circle cx="480" cy="270" r="222"/><circle cx="480" cy="270" r="256" stroke-dasharray="4 13"/><circle cx="480" cy="270" r="322"/>
+</g>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="32" text-anchor="middle" fill="#eef7ff" font-weight="600">
+<g stroke="#ab98ff" fill="none"><path d="M190 230H371" filter="url(#blur)" stroke-width="8" opacity=".42"/><path d="M190 230H371" stroke-width="4" marker-end="url(#arrow)" /></g>
+<g stroke="#ab98ff" fill="none"><path d="M575 230H764" filter="url(#blur)" stroke-width="8" opacity=".42"/><path d="M575 230H764" stroke-width="4" marker-end="url(#arrow)" /></g>
+<g stroke="#ab98ff" fill="none"><path d="M138 167V134Q138 85 180 85H432Q480 85 480 126" filter="url(#blur)" stroke-width="8" opacity=".42"/><path d="M138 167V134Q138 85 180 85H432Q480 85 480 126" stroke-width="4" marker-end="url(#arrow)" stroke-dasharray="8 10"/></g>
+<text x="296" y="62" fill="#cec3ff" font-size="28">Retry</text>
+<g>
+<rect x="74" y="175" width="128" height="128" rx="64" fill="#080e20" stroke="#ab98ff" stroke-opacity=".26" stroke-width="2"/>
+<rect x="74" y="166" width="128" height="128" rx="64" fill="url(#fill)" stroke="#ab98ff" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="69.12" height="69.12" viewBox="0 0 24 24" fill="none" stroke="#ab98ff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-webhook" aria-hidden="true" x="103.44" y="195.44"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"></path><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"></path><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"></path></svg>
+<text x="138" y="349">Provider</text></g>
+<g>
+<rect x="387.5" y="146.5" width="185" height="185" rx="42" fill="#080e20" stroke="#ab98ff" stroke-opacity=".26" stroke-width="2"/>
+<rect x="387.5" y="137.5" width="185" height="185" rx="42" fill="url(#fill)" stroke="#ab98ff" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="99.9" height="99.9" viewBox="0 0 24 24" fill="none" stroke="#ab98ff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true" x="430.05" y="180.05"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+<text x="480" y="377.5">ASP.NET Core</text></g>
+<g>
+<rect x="773" y="175" width="128" height="128" rx="64" fill="#080e20" stroke="#ab98ff" stroke-opacity=".26" stroke-width="2"/>
+<rect x="773" y="166" width="128" height="128" rx="64" fill="url(#fill)" stroke="#ab98ff" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="69.12" height="69.12" viewBox="0 0 24 24" fill="none" stroke="#ab98ff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database" aria-hidden="true" x="802.44" y="195.44"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+<text x="837" y="349">SQL Server</text></g>
+<text x="480" y="427" fill="#cebefb" font-size="26" font-weight="400">Signature &amp; duplicate checks</text>
+</g>
+</svg>

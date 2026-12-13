@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "b9e2e379fdd57ec6ccb2fedbb95ff7b3300bc5ce7dda81988778d3d7e0dd42f6",
-  "publicCvSha256": "192aa03e34e745375524387e2d2fbb8201e41742c93c4aa85ded516df8d2195d",
+  "sourceFingerprint": "26a8af1670c9d8654a687d680c981a169f8e15eba9d6fef49939a00f2f440742",
+  "publicCvSha256": "874ab73bb410ef82fae308df76587a2861668c933ff250e9f0ca94274b3d9ec1",
   "projectCount": 5,
   "diagramComponents": 37,
   "diagramEdges": 38,
@@ -50,6 +50,18 @@
       "page": "https://bestdev.co.il/case-studies/inspection-platform/"
     },
     {
+      "id": "production-webhooks",
+      "page": "https://bestdev.co.il/case-studies/production-webhooks/"
+    },
+    {
+      "id": "azure-inspection",
+      "page": "https://bestdev.co.il/case-studies/azure-inspection/"
+    },
+    {
+      "id": "inspection-ai",
+      "page": "https://bestdev.co.il/case-studies/inspection-ai/"
+    },
+    {
       "id": "service-desk-migration",
       "page": "https://bestdev.co.il/case-studies/service-desk-migration/"
     },
@@ -80,6 +92,12 @@
   ],
   "featuredArticles": [
     {
+      "id": 39,
+      "page": "https://bestdev.co.il/blog/39/estimating-a-device-integration/",
+      "content": "/blogs/estimating-a-device-integration.html",
+      "sha256": "52dc5392c21e5d530fa9489ac2b80107265ed105d845a5d6b60aafd07f56b9c1"
+    },
+    {
       "id": 38,
       "page": "https://bestdev.co.il/blog/38/proof-of-concept-before-production-support/",
       "content": "/blogs/proof-of-concept-before-production-support.html",
@@ -90,15 +108,15 @@
       "page": "https://bestdev.co.il/blog/37/correcting-manufacturing-data-with-lineage/",
       "content": "/blogs/correcting-manufacturing-data-with-lineage.html",
       "sha256": "c7ec617b05aad991406046885b5241ce774ae91a3375bf8fb30dd2c113b1996a"
-    },
-    {
-      "id": 36,
-      "page": "https://bestdev.co.il/blog/36/ai-tool-approval-exact-action/",
-      "content": "/blogs/ai-tool-approval-exact-action.html",
-      "sha256": "0ca2a361e38f01e68884e6f958b0ffc78293c27c056dc865659d63429b57ec4d"
     }
   ],
   "articles": [
+    {
+      "id": 39,
+      "page": "https://bestdev.co.il/blog/39/estimating-a-device-integration/",
+      "content": "/blogs/estimating-a-device-integration.html",
+      "sha256": "52dc5392c21e5d530fa9489ac2b80107265ed105d845a5d6b60aafd07f56b9c1"
+    },
     {
       "id": 38,
       "page": "https://bestdev.co.il/blog/38/proof-of-concept-before-production-support/",
@@ -344,6 +362,18 @@
     {
       "path": "/images/inspection-platform.webp",
       "sha256": "29f839d9265fdce34c1ba3fdab9c7be1e804f6a8e26b2d18ff36f0f9fc4c9f08"
+    },
+    {
+      "path": "/images/production-webhooks.svg",
+      "sha256": "db96ed18c5c821b47266b2daffc6f53fea77bdfacf118d610d03692f125f30ec"
+    },
+    {
+      "path": "/images/azure-inspection.svg",
+      "sha256": "e06108db8cd894de1b142d86f23f7f05f99f863a1d8a59f1d5dd7c8e409b3a24"
+    },
+    {
+      "path": "/images/inspection-ai.svg",
+      "sha256": "0fdb46c868b82ea77daf85d62a22f0fb46f78e7476f3287be8387c4c3f55dbf5"
     },
     {
       "path": "/images/service-desk-migration.webp",

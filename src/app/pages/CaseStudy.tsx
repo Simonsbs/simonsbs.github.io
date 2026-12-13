@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { caseStudies, profile } from "../data/portfolio";
+import { caseStudies, profile, caseArtwork } from "../data/portfolio";
 import details from "../data/case-study-details.json";
 import { standaloneProjects, projectPath } from "../data/standalone";
 import { Eyebrow, PageMeta } from "../components/UI";
@@ -36,16 +36,21 @@ export default function CaseStudy() {
           <ArrowLeft size={16} />
           All projects & case studies
         </Link>
-        <div className="case-intro-meta">
-          <Eyebrow>{study.category}</Eyebrow>
-          <span
-            className={`case-status${study.status === "Production" ? " production" : ""}`}
-          >
-            {study.status}
-          </span>
+        <div className="case-illustrated">
+          <div>
+            <div className="case-intro-meta">
+              <Eyebrow>{study.category}</Eyebrow>
+              <span
+                className={`case-status${study.status === "Production" ? " production" : ""}`}
+              >
+                {study.status}
+              </span>
+            </div>
+            <h1>{study.title}</h1>
+            <p className="case-lede">{study.summary}</p>
+          </div>
+          <img src={caseArtwork(study.id)} width="960" height="540" alt="" />
         </div>
-        <h1>{study.title}</h1>
-        <p className="case-lede">{study.summary}</p>
         <dl className="case-facts">
           <div>
             <dt>My role</dt>
@@ -63,18 +68,15 @@ export default function CaseStudy() {
       </section>
       <div className="shell case-story">
         <section className="case-problem">
-          <div className="section-kicker">THE CUSTOMER PROBLEM</div>
-          <h2>What needed to change.</h2>
+          <h2>What needed to change</h2>
           <p>{detail.problem}</p>
         </section>
         <section className="case-contribution">
-          <div className="section-kicker">MY RESPONSIBILITY</div>
-          <h2>What I owned.</h2>
+          <h2>My role</h2>
           <p>{study.contribution}</p>
         </section>
         <section className="case-constraints">
-          <div className="section-kicker">CONSTRAINTS & PRIORITIES</div>
-          <h2>What shaped the approach.</h2>
+          <h2>Constraints</h2>
           <ul>
             {detail.constraints.map((item) => (
               <li key={item}>{item}</li>
@@ -82,8 +84,7 @@ export default function CaseStudy() {
           </ul>
         </section>
         <section className="case-architecture">
-          <div className="section-kicker">ARCHITECTURE & DELIVERY</div>
-          <h2>How the work fitted together.</h2>
+          <h2>Implementation</h2>
           <ol className="case-flow">
             {detail.architecture.map((item, index) => (
               <li key={item.title}>
@@ -95,8 +96,7 @@ export default function CaseStudy() {
           </ol>
         </section>
         <section className="case-decisions">
-          <div className="section-kicker">TECHNICAL JUDGEMENT</div>
-          <h2>Decisions and responsibilities.</h2>
+          <h2>Key decisions</h2>
           <div className="case-decision-grid">
             {detail.decisions.map((item) => (
               <article key={item.title}>
@@ -107,8 +107,7 @@ export default function CaseStudy() {
           </div>
         </section>
         <section className="case-result">
-          <div className="section-kicker">THE RESULT</div>
-          <h2>What was delivered.</h2>
+          <h2>Outcome</h2>
           <p>{study.outcome}</p>
           <div className="tags">
             {study.technologies.map((item) => (
@@ -117,7 +116,7 @@ export default function CaseStudy() {
           </div>
         </section>
         <aside className="case-scope">
-          <h2>Scope of this example</h2>
+          <h2>Project scope</h2>
           <p>{detail.scope}</p>
         </aside>
         {related && (
@@ -126,15 +125,15 @@ export default function CaseStudy() {
               <div className="section-kicker">A RELATED INDEPENDENT BUILD</div>
               <h2>{related.name}</h2>
               <p>
-                A separate demonstrator using synthetic data. Explore its
-                implementation, design decisions and validation.
+                Explore the architecture in a separate demo using synthetic
+                data.
               </p>
             </div>
             <Link
               className="button button-secondary"
               to={projectPath(related.id)}
             >
-              Explore the demonstrator
+              Explore project
               <ArrowUpRight size={17} />
             </Link>
           </section>

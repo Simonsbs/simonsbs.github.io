@@ -25,15 +25,13 @@ export default function Certificates() {
         description="Simon Stirling’s Computer Science degree and professional development in generative AI, cloud architecture, cybersecurity and project management."
       />
       <section className="page-intro shell">
-        <Eyebrow>EDUCATION & PROFESSIONAL DEVELOPMENT</Eyebrow>
+        <Eyebrow>Professional development</Eyebrow>
         <h1>
-          AI, cloud &<br />
-          <span>continuous learning.</span>
+          Education & <span>certificates</span>
         </h1>
         <p>
-          Selected courses and specialisations supporting my work in solution
-          architecture, customer enablement and technical delivery. Credential
-          types and available verification links are shown for each entry.
+          My qualifications and training in software architecture, cloud
+          platforms, AI and security.
         </p>
         <div className="education-summary">
           <div>

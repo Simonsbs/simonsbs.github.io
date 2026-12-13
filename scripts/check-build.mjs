@@ -55,7 +55,23 @@ for (const article of manifest.articles) {
     `Article content changed during build: ${article.content}`,
   );
 }
-assert.equal(manifest.caseStudies.length, 5);
+const caseStudies = JSON.parse(
+  await readFile("src/app/data/case-studies.json", "utf8"),
+);
+assert.deepEqual(
+  manifest.caseStudies.map((study) => study.id),
+  caseStudies.map((study) => study.id),
+);
+for (const id of [
+  "inspection-platform",
+  "service-desk-migration",
+  "support-assistant",
+]) {
+  assert.ok(html.includes(`href="/case-studies/${id}/"`));
+  assert.ok(html.includes(`src="/images/${id}.webp"`));
+}
+assert.ok(html.includes("Lead Solution") && html.includes("Architect"));
+assert.ok(html.includes('src="/images/simon-stirling.webp"'));
 console.log(
   "PASS: production entry, fingerprinted five-project manifest, CSS/JS assets, CNAME and public CV.",
 );

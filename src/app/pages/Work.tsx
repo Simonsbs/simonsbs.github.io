@@ -11,10 +11,7 @@ import "../mobile-apps.css";
 
 const filters = [
   "All work",
-  "Pre-sales",
-  "Enterprise architecture",
-  "Post-sales",
-  "Technical evaluation",
+  ...new Set(caseStudies.map((study) => study.category)),
 ];
 
 export default function Work() {
@@ -25,21 +22,21 @@ export default function Work() {
   return (
     <>
       <PageMeta
-        title="Standalone projects & delivery case studies"
-        description="Five independent engineering projects with public demos, repositories, usage guides and animated architecture boards, alongside source-grounded professional delivery case studies."
+        title="Projects & case studies"
+        description="Production case studies, live engineering demos and architecture walkthroughs by Simon Stirling."
       />
       <section className="page-intro shell">
-        <Eyebrow>INDEPENDENT BUILDS & PROFESSIONAL DELIVERY</Eyebrow>
+        <Eyebrow>Portfolio</Eyebrow>
         <h1>
-          Architecture in practice.
-          <br />
-          <span>Delivery you can explore.</span>
+          Projects & <span>case studies</span>
         </h1>
         <div className="page-intro-bottom">
           <p>
-            Professional delivery cases explain my responsibilities and results.
-            Five independent demonstrators let you inspect working applications,
-            source code and architecture decisions using synthetic data.
+            Explore the decisions behind my customer work, or{" "}
+            <a className="inline-link" href="#demos">
+              skip to the live demos
+            </a>{" "}
+            to try the software and see how it works.
           </p>
           <a
             className="text-link"
@@ -57,15 +54,6 @@ export default function Work() {
         className="shell collection-section"
         aria-label="Delivery case studies"
       >
-        <div className="delivery-heading">
-          <div className="section-kicker">PROFESSIONAL EXPERIENCE</div>
-          <h2>Delivery case studies.</h2>
-          <p>
-            Anonymised customer work and a document-retrieval proof of concept.
-            Open a case for the problem, my contribution, design decisions and
-            outcome.
-          </p>
-        </div>
         <div className="collection-toolbar">
           <div className="filter-buttons" aria-label="Filter case studies">
             {filters.map((item) => (
@@ -84,7 +72,7 @@ export default function Work() {
             {selected.length === 1 ? "case study" : "case studies"}
           </span>
         </div>
-        <div className="case-studies-grid case-studies-detailed">
+        <div className="case-gallery">
           {selected.map((study) => (
             <CaseStudyCard key={study.id} study={study} />
           ))}
@@ -96,19 +84,16 @@ export default function Work() {
         >
           <div className="delivery-heading">
             <div className="section-kicker">MOBILE APPS</div>
-            <h2 id="mobile-apps-heading">Learning on a smaller screen.</h2>
+            <h2 id="mobile-apps-heading">Math For Maya</h2>
             <p>
-              Explore Math For Maya, my maths practice app for children, with its
-              original app guide and support pages.
+              A maths practice app for children with offline addition and
+              subtraction exercises.
             </p>
           </div>
           <MobileAppCards />
         </section>
         <div className="collection-footer">
-          <p>
-            Looking for this mix of customer understanding and engineering
-            depth?
-          </p>
+          <p>Hiring for an architecture role?</p>
           <Link to="/contact" className="button button-primary">
             Discuss a role
             <ArrowUpRight size={18} />

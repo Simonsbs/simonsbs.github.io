@@ -20,7 +20,7 @@
   }
   .standalone-heading > p {
     max-width: 355px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.8;
   }
   .standalone-grid {
@@ -74,7 +74,7 @@
     display: flex;
     gap: 6px;
     align-items: center;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.4px;
     color: var(--muted);
   }
@@ -87,7 +87,7 @@
     display: block;
   }
   .standalone-focus {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--project-color);
@@ -109,7 +109,7 @@
     color: var(--project-color);
   }
   .standalone-card > p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.8;
     flex: 1;
     margin-bottom: 25px;
@@ -129,7 +129,7 @@
     gap: 16px;
     padding: 15px 0;
     border-top: 1px solid var(--line);
-    font-size: 10px;
+    font-size: 11px;
     align-items: center;
   }
   .standalone-card-links a {
@@ -139,7 +139,7 @@
   }
   .standalone-card-links > span {
     color: var(--subtle);
-    font-size: 9px;
+    font-size: 11px;
     margin-left: auto;
   }
   .standalone-card a:hover {
@@ -161,7 +161,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.1px;
     color: var(--subtle);
   }
@@ -172,7 +172,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0;
   }
   .project-hero-grid {
@@ -247,7 +247,7 @@
     margin: 15px 0 12px;
   }
   .project-brief > p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.85;
   }
   .project-brief dl {
@@ -260,7 +260,7 @@
   }
   .project-brief dt {
     color: var(--subtle);
-    font-size: 9px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.9px;
     margin-bottom: 5px;
@@ -318,7 +318,7 @@
   }
   .project-section-heading > p {
     max-width: 355px;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.8;
   }
   .project-capability-grid {
@@ -331,7 +331,7 @@
     border-top: 1px solid var(--line);
   }
   .project-capability-grid article > span {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--project-color);
     font-family: monospace;
   }
@@ -341,7 +341,7 @@
     margin: 13px 0 10px;
   }
   .project-capability-grid p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.8;
   }
   .architecture-board {
@@ -376,12 +376,12 @@
     flex-wrap: wrap;
   }
   .board-brand > strong {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.2px;
   }
   .board-brand > span:last-child {
-    font-size: 10px;
-    color: #758679;
+    font-size: 11px;
+    color: #455f56;
     border-left: 1px solid #d5dccd;
     padding-left: 12px;
     margin-left: 4px;
@@ -406,16 +406,16 @@
     gap: 5px;
     align-items: center;
     background: transparent;
-    font-size: 10px;
+    font-size: 11px;
     padding: 5px;
     color: #4d6e5a;
   }
   .board-illustration-label {
-    font-size: 9px;
+    font-size: 11px;
     border: 1px solid #d9e0cf;
     padding: 4px 8px;
     border-radius: 4px;
-    color: #7b8872;
+    color: #455f56;
   }
   .board-scenarios {
     display: flex;
@@ -430,9 +430,9 @@
     align-items: center;
     gap: 9px;
     padding: 15px 0 13px;
-    font-size: 9px;
+    font-size: 11px;
     background: none;
-    color: #7a8b77;
+    color: #455f56;
     border-bottom: 2px solid transparent;
     white-space: nowrap;
   }
@@ -465,9 +465,9 @@
     stroke-width: 1.2;
   }
   .board-zone-label {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.1px;
-    fill: #6c8263;
+    fill: #455f56;
     font-family: var(--body);
   }
   .board-edge {
@@ -480,9 +480,9 @@
     opacity: 0.7;
   }
   .board-edge-label {
-    font-size: 8px;
+    font-size: 11px;
     text-anchor: middle;
-    fill: #607f69;
+    fill: #455f56;
     paint-order: stroke;
     stroke: #f6f5ee;
     stroke-width: 5px;
@@ -549,14 +549,14 @@
   }
   .board-node-subtitle {
     font-size: 10px;
-    fill: #5f796b;
+    fill: #455f56;
     text-anchor: middle;
     font-family: var(--body);
   }
   .board-hand-note {
     font-family: "Segoe Print", "Comic Sans MS", cursive;
-    font-size: 12px;
-    fill: #7b9068;
+    font-size: 14px;
+    fill: #455f56;
     transform: rotate(-0.5deg);
     font-style: italic;
   }
@@ -578,7 +578,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 10px;
+    font-size: 11px;
     padding: 9px 12px;
     background: #edf1e6;
     border: 1px solid #d5decc;
@@ -596,8 +596,8 @@
     cursor: not-allowed;
   }
   .board-playback > span {
-    font-size: 10px;
-    color: #657e60;
+    font-size: 11px;
+    color: #455f56;
   }
   .board-explanation {
     padding: 24px;
@@ -607,16 +607,16 @@
     position: relative;
   }
   .board-step-tag {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.2px;
     font-weight: 650;
-    color: #417c6a;
+    color: #285e71;
   }
   .board-step-tag.step-denied {
     color: #a5553c;
   }
   .board-step-tag.step-write {
-    color: #3978ad;
+    color: #285e71;
   }
   .board-explanation h3 {
     font-size: 21px;
@@ -625,14 +625,14 @@
     margin: 8px 0;
   }
   .board-explanation p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.8;
     color: #62735b;
     max-width: 900px;
   }
   .board-explanation > button {
-    font-size: 10px;
-    color: #6a7f62;
+    font-size: 11px;
+    color: #455f56;
     background: none;
     display: flex;
     align-items: center;
@@ -651,7 +651,7 @@
   }
   .board-step-list > p {
     font-size: 11px;
-    color: #71846a;
+    color: #455f56;
     margin: 15px 0;
   }
   .board-step-list ol {
@@ -678,21 +678,21 @@
   }
   .board-step-list li button > span {
     font-family: monospace;
-    font-size: 10px;
+    font-size: 11px;
     padding-top: 2px;
   }
   .board-step-list strong {
     font-size: 11px;
   }
   .board-step-list p {
-    font-size: 10px;
-    color: #697e60;
+    font-size: 11px;
+    color: #455f56;
     line-height: 1.8;
     margin-top: 5px;
   }
   .architecture-board figcaption {
-    font-size: 10px;
-    color: #6e8163;
+    font-size: 11px;
+    color: #455f56;
     padding: 16px 24px;
     border-top: 1px solid #e1e5d6;
     line-height: 1.8;
@@ -716,7 +716,7 @@
   }
   .project-instructions li > span {
     font-family: monospace;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--project-color);
     padding-top: 3px;
   }
@@ -725,7 +725,7 @@
     margin-bottom: 10px;
   }
   .project-instructions p {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.85;
     max-width: 660px;
   }
@@ -744,7 +744,7 @@
     margin-bottom: 15px;
   }
   .walkthrough-note p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.85;
   }
   .walkthrough-note a {
@@ -760,7 +760,7 @@
     padding-top: 20px;
     border-top: 1px solid var(--line);
     margin-top: 23px;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.75;
     color: var(--subtle);
   }
@@ -784,7 +784,7 @@
     margin-bottom: 12px;
   }
   .decision-grid p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.85;
   }
   .project-validation {
@@ -815,11 +815,11 @@
     margin-top: 5px;
   }
   .validation-evidence li p {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.85;
   }
   .validation-evidence .text-link {
-    font-size: 12px;
+    font-size: 14px;
   }
   .project-validation > aside {
     padding: 27px;
@@ -854,7 +854,7 @@
     display: flex;
     align-items: center;
     gap: 13px;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--muted);
   }
   .project-next > a:last-child {
@@ -862,7 +862,7 @@
     color: var(--project-color);
   }
   .project-next > a:last-child span {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.3px;
     text-align: right;
   }
@@ -890,7 +890,7 @@
     font-size: 32px;
   }
   .delivery-heading p {
-    font-size: 13px;
+    font-size: 14px;
     max-width: 650px;
   }
   .project-page a:focus-visible {
@@ -970,16 +970,16 @@
       font-size: 25px;
     }
     .standalone-card > p {
-      font-size: 13px;
+      font-size: 14px;
     }
     .standalone-card-links {
       font-size: 11px;
     }
     .standalone-card-links > span {
-      font-size: 9px;
+      font-size: 11px;
     }
     .standalone-explore {
-      font-size: 12px;
+      font-size: 14px;
     }
     .project-intro {
       padding-top: 28px;
@@ -991,7 +991,7 @@
       align-items: start;
       flex-direction: column;
       gap: 12px;
-      font-size: 8px;
+      font-size: 11px;
     }
     .project-hero-grid {
       grid-template-columns: 1fr;
@@ -1010,7 +1010,7 @@
       margin-top: 15px;
     }
     .project-lede {
-      font-size: 13px;
+      font-size: 14px;
     }
     .project-actions {
       gap: 10px;
@@ -1033,7 +1033,7 @@
       scrollbar-width: thin;
     }
     .project-jump button {
-      font-size: 10px;
+      font-size: 11px;
     }
     .project-capabilities,
     .project-architecture,
@@ -1061,10 +1061,10 @@
     .project-section-heading > p {
       max-width: 100%;
       margin-top: 19px;
-      font-size: 12px;
+      font-size: 14px;
     }
     .project-section-heading .section-kicker {
-      font-size: 8px;
+      font-size: 11px;
     }
     .project-section-heading h2 {
       font-size: 30px;
@@ -1078,7 +1078,7 @@
       gap: 7px;
     }
     .board-brand > strong {
-      font-size: 8px;
+      font-size: 11px;
       letter-spacing: 0.8px;
     }
     .board-brand > span:last-child {
@@ -1086,7 +1086,7 @@
       padding: 0;
       margin: 3px 0 0 16px;
       width: 100%;
-      font-size: 9px;
+      font-size: 11px;
     }
     .board-marker {
       height: 17px;
@@ -1099,7 +1099,7 @@
       display: none;
     }
     .board-toolbar-actions button {
-      font-size: 9px;
+      font-size: 11px;
       white-space: nowrap;
     }
     .board-scenarios {
@@ -1107,12 +1107,12 @@
       padding: 0 15px;
     }
     .board-scenarios button {
-      font-size: 8px;
+      font-size: 11px;
       gap: 7px;
       padding-top: 13px;
     }
     .board-scenarios button span {
-      font-size: 10px;
+      font-size: 11px;
     }
     .board-paper:after {
       content: "Drag or scroll the board sideways. Use Fit board for an overview.";
@@ -1120,9 +1120,9 @@
       position: sticky;
       left: 0;
       width: 100%;
-      font-size: 9px;
+      font-size: 11px;
       background: #f6f6ed;
-      color: #5f7756;
+      color: #455f56;
       padding: 10px 15px;
       border-top: 1px solid #dde5d1;
     }
@@ -1135,11 +1135,11 @@
       gap: 13px;
     }
     .board-playback-buttons button {
-      font-size: 10px;
+      font-size: 11px;
       padding: 9px 11px;
     }
     .board-playback > span {
-      font-size: 9px;
+      font-size: 11px;
     }
     .board-explanation {
       padding: 20px 17px;
@@ -1149,7 +1149,7 @@
       line-height: 1.35;
     }
     .board-explanation p {
-      font-size: 12px;
+      font-size: 14px;
     }
     .board-step-list {
       padding: 15px 17px;
@@ -1159,7 +1159,7 @@
     }
     .architecture-board figcaption {
       padding: 14px 17px;
-      font-size: 9px;
+      font-size: 11px;
     }
     .walkthrough-layout,
     .project-validation {
@@ -1174,11 +1174,11 @@
       font-size: 18px;
     }
     .project-instructions p {
-      font-size: 12px;
+      font-size: 14px;
     }
     .project-walkthrough .project-section-heading > .text-link {
       margin-top: 20px;
-      font-size: 12px;
+      font-size: 14px;
     }
     .walkthrough-note {
       padding: 25px;
@@ -1197,7 +1197,7 @@
       gap: 20px;
     }
     .project-next > a {
-      font-size: 10px;
+      font-size: 11px;
       gap: 8px;
     }
     .project-next > a:last-child {

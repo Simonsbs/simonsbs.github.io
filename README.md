@@ -1,8 +1,16 @@
 # Simon Stirling’s portfolio
 
-The profile leads with pre-sales, enterprise solutions architecture and post-sales implementation/support. CTO and co-owner roles remain as secondary career-history context. Featured cases cover customer discovery, enterprise delivery and ongoing service reliability.
+The profile leads with Lead Solution Architect, Integration Architect and .NET Software Architect roles. The homepage pairs production outcomes with the relevant case studies. Customer discovery, implementation, support and team leadership appear alongside hands-on engineering experience.
 
-The portfolio at [bestdev.co.il](https://bestdev.co.il/) uses React 19, TypeScript and Vite 8. The homepage leads with professional delivery, a visible CV download and three selected demos. Projects contains all five independently deployed demonstrators, all delivery cases and the mobile app catalogue. Browser-history routes are pre-rendered for direct links on GitHub Pages; existing hash links still resolve.
+The portfolio at [bestdev.co.il](https://bestdev.co.il/) uses React 19, TypeScript and Vite 8. The homepage links directly to a two-page CV and lets visitors explore all five independent demos. Projects contains eight case studies, the demos and the mobile app catalogue. GitHub Pages serves pre-rendered routes and existing hash links still resolve.
+
+## Portfolio refresh, 13 December 2026
+
+The three featured production examples are distinct projects. The inspection platform consolidated two systems. The service desk migration moved around 25,000 historical tickets and preserved all open tickets. The 22% reduction in average handling time comes from a separate support assistant deployment, measured over four weeks before and after launch. Customer identities are omitted.
+
+The portrait is an AI-assisted edit of Simon's existing public portrait. Case artwork is illustrative. The demo previews are screenshots of working applications. To change the featured work, update the first three entries in `src/app/data/case-studies.json` and the homepage checks in `scripts/check-build.mjs`. Each case has a matching WebP file under `public/images/` named after its ID. The build and live checks verify the published artwork and CV against the local files.
+
+The public CV has a Markdown source beside the PDF in `public/media/`. The optional renderer in `scripts/render-public-cv.py` documents its dependencies. Run it after updating the Markdown and inspect both pages before deployment. Normal site builds use the checked-in PDF.
 
 ## Mobile apps
 
@@ -50,11 +58,11 @@ npm run preview  # Local preview of the production build
 ## Source and content
 
 - `src/main.tsx` is the entry point. The active application, routes, components and stylesheet live in `src/app/`.
-- `src/app/data/portfolio.ts` contains profile details, expertise, experience and the technology groups.
+- `src/app/data/portfolio.ts` contains profile details, expertise, experience and featured cases.
 - `src/app/data/projects.json` and `certificates.json` contain the migrated project and credential records.
 - `src/app/data/case-studies.json` contains source-checked professional delivery examples. Production systems and the RAG proof of concept are labelled separately.
 - `src/app/data/professional-development.json` adds AI, cloud and security learning from the CV project. Missing dates and credential links remain unset.
-- The homepage, experience, work-rights statement and downloadable public CV are aligned with the confirmed CV-project evidence. `docs/CONTENT_SOURCES.md` records claim sources and limits; `PROJECT_ROADMAP.md` records the build order and current implementation status.
+- The homepage, experience, work-rights statement and downloadable public CV are aligned with the confirmed CV-project evidence. Keep application-specific records and contact details outside the public site.
 - Mad-AI-Libs, Business Cards and C.R.U.D Connect are archived from featured content. C.R.U.D Connect failed DNS resolution during the 11 November review; its historical metadata remains locally available without a featured live link.
 - `public/blogs/blogs.json` and its existing HTML files remain the article sources. `scripts/content.mjs` generates the article index, excerpts, reading times and timezone independent dates before development, checks and builds.
 - Images, CV files and certificate PDFs remain in `public/`. Existing privacy and terms text is preserved in `src/app/data/`.

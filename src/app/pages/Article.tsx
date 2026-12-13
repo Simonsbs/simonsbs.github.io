@@ -158,11 +158,9 @@ export default function Article() {
           <span>A NOTE ON</span>
           <strong>{article.category}</strong>
           <span className="aside-rule" />
-          <p>
-            Ideas to take with you.
-            <br />
-            Questions to come back to.
-          </p>
+          <Link className="inline-link" to="/blog/">
+            More articles
+          </Link>
         </aside>
         <div className="article-body">
           <article

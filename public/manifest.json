@@ -1,6 +1,6 @@
 {
   "short_name": "Simon Stirling",
-  "name": "Simon Stirling | Pre-sales & Post-sales Solutions Architect",
+  "name": "Simon Stirling | Lead Solution Architect",
   "icons": [
     {
       "src": "/favicon.svg",
@@ -11,6 +11,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#141715",
-  "background_color": "#141715"
+  "theme_color": "#050b13",
+  "background_color": "#050b13"
 }

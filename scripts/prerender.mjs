@@ -65,7 +65,14 @@ for (const pathname of [...paths, ...aliases, "/404.html"]) {
                 "@type": "Person",
                 name: "Simon Stirling",
                 url,
-                jobTitle: "Pre-sales & Post-sales Solutions Architect",
+                jobTitle: "Lead Solution Architect",
+                image: siteOrigin + "/images/simon-stirling.webp",
+                knowsAbout: [
+                  "Systems integration",
+                  ".NET software architecture",
+                  "Application modernisation",
+                  "Cloud architecture",
+                ],
                 sameAs: [
                   "https://github.com/Simonsbs/",
                   "https://www.linkedin.com/in/simon-stirling/",
@@ -128,7 +135,11 @@ await writeFile(
 );
 await writeFile(
   "artifacts/seo/routes.json",
-  JSON.stringify({ paths: allPaths, staticPaths, aliases, articles: articles.length }, null, 2) + "\n",
+  JSON.stringify(
+    { paths: allPaths, staticPaths, aliases, articles: articles.length },
+    null,
+    2,
+  ) + "\n",
 );
 console.log(
   `Pre-rendered ${paths.length} canonical pages, retained ${staticPaths.length} static app pages, ${aliases.length} section aliases and a real 404 page.`,

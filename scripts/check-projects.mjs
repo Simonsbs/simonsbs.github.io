@@ -112,7 +112,14 @@ for (const path of paths)
 const sourceFingerprint = createHash("sha256")
   .update(JSON.stringify(hashes))
   .digest("hex");
+const cases = JSON.parse(
+  await readFile("src/app/data/case-studies.json", "utf8"),
+);
 const mediaPaths = [
+  "/images/simon-stirling.webp",
+  "/images/simon-stirling-small.webp",
+  "/images/simon-stirling-profile.jpg",
+  ...cases.map((study) => `/images/${study.id}.webp`),
   ...new Set(
     data.flatMap((project) => [
       project.screenshot.src,
@@ -129,9 +136,6 @@ const media = await Promise.all(
       .update(await readFile("public" + url))
       .digest("hex"),
   })),
-);
-const cases = JSON.parse(
-  await readFile("src/app/data/case-studies.json", "utf8"),
 );
 const publishedArticles = JSON.parse(
   await readFile("src/app/data/articles.json", "utf8"),

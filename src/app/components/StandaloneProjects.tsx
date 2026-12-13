@@ -12,54 +12,26 @@ import { Github } from "./BrandIcons";
 import { projectPath, standaloneProjects } from "../data/standalone";
 import type { CSSProperties } from "react";
 const icons = [FileSearch, GitBranch, Boxes, Factory, ShieldCheck];
-export default function StandaloneProjects({
-  featured = false,
-}: {
-  featured?: boolean;
-}) {
-  const selected = featured
-    ? ["presales-workbench", "knowledge-lab", "integration-lab"].map((id) =>
-        standaloneProjects.find((project) => project.id === id)!,
-      )
-    : standaloneProjects;
+export default function StandaloneProjects() {
   return (
     <section
       className="standalone-collection"
-      aria-label={
-        featured
-          ? "Selected live demonstrations"
-          : "Five standalone engineering projects"
-      }
+      id="demos"
+      aria-labelledby="demos-title"
     >
       <div className="standalone-heading">
         <div>
-          <div className="section-kicker">
-            INDEPENDENT BUILDS / SYNTHETIC DATA
-          </div>
-          <h2>
-            {featured ? "Selected live demos." : "Five independent projects."}
-            <br />
-            <span>Try the decisions yourself.</span>
-          </h2>
+          <div className="overline">Independent projects</div>
+          <h2 id="demos-title">Live demos</h2>
         </div>
         <p>
-          {featured
-            ? "Compare a proposal, inspect retrieval evidence or recover a failed integration. Each build has source code and an architecture walkthrough."
-            : "Each has its own live application, repository, usage guide and architecture walkthrough. These synthetic demonstrations are separate from customer delivery."}
-          {featured && (
-            <Link className="text-link standalone-view-all" to="/projects">
-              Explore all five demos
-              <ArrowRight size={16} />
-            </Link>
-          )}
+          Each demo runs on synthetic data and includes the code, a usage guide
+          and an interactive architecture diagram.
         </p>
       </div>
       <div className="standalone-grid">
-        {selected.map((project) => {
-          const Icon =
-            icons[
-              standaloneProjects.findIndex((item) => item.id === project.id)
-            ];
+        {standaloneProjects.map((project, index) => {
+          const Icon = icons[index];
           return (
             <article
               className="standalone-card"

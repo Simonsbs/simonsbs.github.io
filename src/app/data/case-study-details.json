@@ -1,192 +1,306 @@
 {
-  "cloud-discovery-to-delivery": {
-    "problem": "Disconnected inventory and operational systems made it difficult for the customer to see what was happening across the business. Manual work and operating costs were part of the business case for change.",
+  "inspection-platform": {
+    "problem": "Two systems handled vehicle inspections. Each had its own SQL Server database, business rules and interfaces. The team had to maintain overlapping features, and sites followed different processes.",
     "constraints": [
-      "Business stakeholders wanted better visibility, lower costs and early value.",
-      "Technical evaluators needed confidence in integration complexity, data consistency, security, scalability and maintainability.",
-      "Customer systems, supplier dependencies and implementation risks had to be understood before committing to a delivery approach."
+      "Inspection sites had to keep using their existing workflows during the transition.",
+      "Both systems held records that needed to fit the shared data model.",
+      "Developers and support staff had to coordinate changes with people working at different sites."
+    ],
+    "architecture": [
+      {
+        "title": "Define shared records",
+        "description": "I designed a common data model for the records held in the two SQL Server databases."
+      },
+      {
+        "title": "Agree the interfaces",
+        "description": "I defined API contracts so both sets of workflows could use the same services."
+      },
+      {
+        "title": "Move in stages",
+        "description": "We brought the data and workflows across in phases as we combined the features both systems needed."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Preserve compatibility",
+        "description": "A staged rollout let sites continue using existing processes while the team moved each part of the system."
+      },
+      {
+        "title": "Share common functionality",
+        "description": "We consolidated overlapping functions behind shared interfaces so future changes would involve less duplicate work."
+      },
+      {
+        "title": "Plan with site teams",
+        "description": "I involved operations and support staff in planning each stage to limit disruption at inspection sites."
+      }
+    ],
+    "scope": "I led the architecture, migration and production rollout for two independently developed vehicle inspection systems.",
+    "relatedProject": "integration-lab"
+  },
+  "service-desk-migration": {
+    "problem": "The customer wanted IT and customer support on one service desk. Agents needed to pick up open requests in Jira with the history, attachments and ownership details they relied on in Zendesk.",
+    "constraints": [
+      "The two platforms stored ticket fields and statuses differently.",
+      "Agents needed to trace a migrated ticket back to its original reference.",
+      "New activity on open tickets had to reach Jira before the switch."
+    ],
+    "architecture": [
+      {
+        "title": "Map the records",
+        "description": "I mapped customer details, comments, attachments and custom fields between the two REST APIs."
+      },
+      {
+        "title": "Rehearse the move",
+        "description": "We ran a bulk migration in a test environment and reconciled the results with Zendesk."
+      },
+      {
+        "title": "Transfer recent changes",
+        "description": "We briefly paused updates, moved the remaining changes and checked the live service with a rollback plan in place."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Keep the original references",
+        "description": "We preserved Zendesk ticket references and kept a read-only archive for historical details Jira could not reproduce exactly."
+      },
+      {
+        "title": "Test with agents",
+        "description": "Support staff checked ownership, permissions, attachments, notification rules and service level workflows before the switch."
+      },
+      {
+        "title": "Check the live handover",
+        "description": "We monitored Jira after the move and resolved the remaining field and workflow issues while the service stayed live."
+      }
+    ],
+    "scope": "The move covered around 25,000 historical tickets from Zendesk Support to Jira Service Management Cloud.",
+    "relatedProject": "integration-lab"
+  },
+  "support-assistant": {
+    "problem": "Support agents spent time during customer calls looking through documentation and working out which resolution applied. They needed relevant guidance while the customer was still on the line.",
+    "constraints": [
+      "Guidance had to match the request the agent was handling.",
+      "A change in the mix of enquiries could skew the comparison.",
+      "Handling time included the conversation, time on hold and administration after the call."
+    ],
+    "architecture": [
+      {
+        "title": "Find relevant guidance",
+        "description": "I designed the retrieval strategy to find useful documentation for the issue under discussion."
+      },
+      {
+        "title": "Suggest a resolution",
+        "description": "The assistant used the retrieved material to suggest a way forward during the conversation."
+      },
+      {
+        "title": "Measure the result",
+        "description": "I used contact centre logs to compare average handling time before and after launch."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Support the agent",
+        "description": "The assistant gave agents relevant documents alongside a suggested resolution so they could decide how to respond."
+      },
+      {
+        "title": "Compare similar requests",
+        "description": "I matched enquiry categories across the two periods to reduce the effect of differences in case complexity."
+      },
+      {
+        "title": "Count the whole interaction",
+        "description": "I counted time on hold and after-call work so a shorter conversation alone would not mask extra work elsewhere."
+      }
+    ],
+    "scope": "I compared four weeks before launch with four weeks afterwards, covering around 1,200 customer interactions in each period.",
+    "relatedProject": "knowledge-lab"
+  },
+  "cloud-discovery-to-delivery": {
+    "problem": "Staff had to pull reports together by hand because the inventory and operations systems were separate. The customer wanted a clearer view of stock and lower operating costs.",
+    "constraints": [
+      "The customer wanted to see benefits early in the rollout.",
+      "The technical team needed to assess data consistency, security, capacity and maintenance.",
+      "Integration depended on both customer systems and suppliers."
     ],
     "architecture": [
       {
         "title": "Understand the current systems",
-        "description": "Discovery with business and technical stakeholders established the operational problem and integration dependencies."
+        "description": "I worked with business and technical teams to map where inventory data came from and how staff used it."
       },
       {
         "title": "Evaluate the proposed solution",
-        "description": "Architecture alternatives, a technical proposal and prototype demonstrations gave stakeholders a basis for evaluating the approach."
+        "description": "I compared the cloud options and demonstrated the proposed workflows with prototypes."
       },
       {
         "title": "Deliver in phases",
-        "description": "The approved proposal progressed through a phased implementation into a production cloud platform."
+        "description": "Once the customer approved the proposal, we connected the existing data sources through APIs and automated reports."
       }
     ],
     "decisions": [
       {
-        "title": "Evaluate options against both sets of priorities",
-        "description": "The proposal brought business goals together with the technical team's concerns about integration, security and ongoing maintenance."
+        "title": "Compare long-term costs",
+        "description": "I weighed operating costs alongside the effort involved in integration, security and ongoing support."
       },
       {
         "title": "Use prototypes during evaluation",
-        "description": "Demonstrations supported the technical proposal and discussions with customer stakeholders and suppliers."
+        "description": "A working demonstration gave the customer and suppliers a concrete workflow to discuss before committing to delivery."
       },
       {
         "title": "Phase the implementation",
-        "description": "The delivery approach balanced early business value with technical validation and manageable implementation risk."
+        "description": "I planned smaller releases so the team could check each integration as work progressed."
       }
     ],
-    "scope": "This is an anonymised production delivery case. The customer, cloud provider, contract value, system scale and numerical improvements are not published. The outcome is qualitative; final contractual signing authority is not claimed.",
+    "scope": "I worked with the customer from initial discovery and prototype demonstrations through to the production rollout.",
     "relatedProject": "presales-workbench"
   },
   "enterprise-document-ai": {
-    "problem": "An enterprise customer needed a platform that could analyse structured and unstructured business documents, extract relevant information and produce contextual summaries and structured responses for operational workflows.",
+    "problem": "Staff needed to extract key information from structured and free-form documents, then turn it into summaries and standard responses.",
     "constraints": [
-      "The architecture had to connect document processing and LLM generation with the customer's operational workflows.",
+      "The summaries had to fit the way staff already used the customer’s systems.",
       "Sensitive outputs required validation, access controls, logging and human review.",
-      "The solution needed a supported production deployment and ongoing development, alongside the initial implementation."
+      "The customer needed ongoing support and improvements after launch."
     ],
     "architecture": [
       {
         "title": "Document-processing pipelines",
-        "description": "Structured and unstructured business documents were processed for analysis and information extraction."
+        "description": "We built a pipeline to extract the information staff needed from different document formats."
       },
       {
         "title": ".NET services and LLM integration",
-        "description": ".NET backend services, REST APIs, SQL Server and LLM generation supported contextual summaries and structured workflow responses."
+        "description": "We connected the language model to .NET services, REST APIs and SQL Server to generate summaries and structured responses."
       },
       {
         "title": "Validation and operational use",
-        "description": "Access controls, logging, validation and human review for sensitive outputs formed part of the delivered solution."
+        "description": "We added access controls and logging, validated results and included a review step for sensitive content."
       }
     ],
     "decisions": [
       {
-        "title": "Own the integration around the model",
-        "description": "My responsibility included API design, security and deployment strategy, as well as the LLM integration itself."
+        "title": "Connect the existing services",
+        "description": "I designed the API contracts and planned how to secure and deploy the model integration."
       },
       {
         "title": "Include review in the workflow",
-        "description": "The architecture included validation and human review for sensitive outputs. Generated content was part of an operational process with controls."
+        "description": "Staff could check sensitive content as part of their normal workflow."
       },
       {
         "title": "Carry the design through delivery",
         "description": "I led backend developers, integration specialists and QA engineers through implementation, testing, production deployment and ongoing improvements."
       }
     ],
-    "scope": "Production use is confirmed for multiple operational users and recurring document workloads. Customer identity, model/provider, hosting platform, user and document counts, performance and productivity percentages are not published. Faster workflows and less manual review were design goals; measured improvements are not claimed.",
+    "scope": "My team delivered and supported a production service for recurring document analysis, extraction and summarisation.",
     "relatedProject": "knowledge-lab"
   },
   "enterprise-service-support": {
-    "problem": "A production vehicle-inspection and regulatory-information platform required ongoing architectural oversight, incident resolution and technical support across its services and integrations.",
+    "problem": "Recurring faults on a vehicle inspection platform affected the service and kept bringing the same issues back to support staff.",
     "constraints": [
-      "Operational work had to account for availability, response and resolution times, application performance and recurring issues.",
-      "Corrective work required coordination between development and support teams.",
-      "Significant service risks needed escalation alongside technical diagnosis and remediation."
+      "The team tracked availability, application performance and how quickly staff responded to and resolved incidents.",
+      "Developers and support staff shared responsibility for resolving issues.",
+      "Significant risks to the service needed prompt escalation."
     ],
     "architecture": [
       {
         "title": "Monitor service behaviour",
-        "description": "SLAs and measures for availability, incident response, application performance and recurring issues supported service reviews."
+        "description": "I reviewed availability and incident response against the service levels we had agreed."
       },
       {
         "title": "Investigate across the platform",
-        "description": "Root-cause analysis informed technical escalations, remediation priorities and development/support coordination."
+        "description": "I led the investigation into recurring incidents and brought in the teams responsible for the affected services."
       },
       {
         "title": "Apply corrective changes",
-        "description": "Database query optimisation, exception handling, monitoring and consistent integration patterns supported improved reliability."
+        "description": "We optimised database queries, improved error handling and made the integrations more consistent."
       }
     ],
     "decisions": [
       {
-        "title": "Use recurring incidents to guide remediation",
-        "description": "Root-cause analysis and performance reviews helped set corrective-work priorities."
+        "title": "Prioritise repeat faults",
+        "description": "I used incident history and performance reviews to decide which underlying problems to tackle first."
       },
       {
         "title": "Connect architecture and support",
-        "description": "I owned operational reliability and technical support alongside architecture, coordinating the resources needed to address service issues."
+        "description": "I coordinated development and support so recurring service problems informed changes to the architecture."
       },
       {
         "title": "Escalate significant service risks",
-        "description": "Service ownership included identifying risks that needed attention beyond the immediate technical fix."
+        "description": "I flagged wider risks to the service while the team worked on the immediate fault."
       }
     ],
-    "scope": "This case concerns a production vehicle-inspection and regulatory-information platform. Customer identity, platform scale, incident volumes, SLA thresholds and historical attainment figures are not published. Reliability and support outcomes are qualitative.",
+    "scope": "I was responsible for service levels, incident response and technical support for a live vehicle inspection platform.",
     "relatedProject": "integration-lab"
   },
   "manufacturing-quality-data": {
-    "problem": "A pharmaceutical manufacturing customer needed consolidated process data to support Continued Process Verification, consistent quality reporting and traceability during quality investigations.",
+    "problem": "A pharmaceutical manufacturer needed consistent reports and a way to trace production data when the quality team investigated a deviation.",
     "constraints": [
-      "Manufacturing, QA and technical stakeholders needed a common understanding of data mapping and reporting requirements.",
-      "GxP-related requirements had to be translated into data integrity, traceability, role-based access, change control and validation documentation.",
-      "Data collection, validation and reporting needed to support process trends, deviations and investigation workflows."
+      "Manufacturing and quality teams needed to agree how to map and report the data.",
+      "The system needed role-based access, change controls and validation records to support GxP requirements.",
+      "Investigators needed both process trends and the detail behind a deviation."
     ],
     "architecture": [
       {
         "title": "Collect and integrate process data",
-        "description": "Integration interfaces and automated collection consolidated manufacturing process information."
+        "description": "I built interfaces to collect manufacturing data automatically."
       },
       {
         "title": "Model and validate the data",
-        "description": "SQL Server data models, data validation and audit trails supported integrity and traceability."
+        "description": "I designed the SQL Server data model with validation checks and an audit trail."
       },
       {
         "title": "Support quality investigations",
-        "description": "Reporting, process trend analysis and investigation workflows made the consolidated data usable by manufacturing and QA stakeholders."
+        "description": "The reports helped manufacturing and quality teams examine trends and investigate deviations."
       }
     ],
     "decisions": [
       {
         "title": "Design with manufacturing and QA",
-        "description": "I worked with operational and technical stakeholders to translate quality requirements into the architecture and implementation."
+        "description": "I worked with manufacturing and quality staff to define which data to collect and what to validate."
       },
       {
         "title": "Include traceability in the data design",
-        "description": "Automated validation, audit trails, access controls and change control were part of the solution's data-integrity approach."
+        "description": "We combined automatic checks and audit trails with controls over access and changes."
       },
       {
         "title": "Carry the integration into production",
-        "description": "My scope included technical implementation, development leadership, integration testing and production deployment."
+        "description": "I led the development team through integration testing and production deployment."
       }
     ],
-    "scope": "The solution supported pharmaceutical manufacturing and quality processes. Formal regulatory validation sign-off, compliance certification, customer identity, plant scale, named manufacturing platforms and percentage improvements are not claimed.",
+    "scope": "The production system supported Continued Process Verification and quality investigations in pharmaceutical manufacturing.",
     "relatedProject": "traceability-lab"
   },
   "document-rag-prototype": {
-    "problem": "The proof of concept explored whether a document-based assistant could retrieve useful evidence, generate an answer with local model inference and expose enough source information for manual checking.",
+    "problem": "I wanted to know whether a local language model could answer questions about documents and give readers enough information to check its answers.",
     "constraints": [
-      "Retrieved material needed source visibility and metadata so answers could be compared with the underlying documents.",
-      "Ollama supported local model inference for the evaluated document and context workflow.",
-      "The work remained a technical proof of concept with manual verification."
+      "Readers needed to see where the material came from.",
+      "The model had to run locally.",
+      "The interface needed to support manual checks against the source documents."
     ],
     "architecture": [
       {
         "title": "Ingest documents",
-        "description": "Python workflows handled document ingestion and embedding."
+        "description": "I used Python to import the documents and create embeddings for retrieval."
       },
       {
         "title": "Retrieve relevant context",
-        "description": "LangChain and ChromaDB supported the retrieval workflow, with source information exposed for inspection."
+        "description": "I used LangChain and ChromaDB to retrieve material relevant to each question."
       },
       {
         "title": "Generate and inspect an answer",
-        "description": "Ollama provided local model inference and Streamlit presented the application for manual verification."
+        "description": "Ollama ran the model locally and Streamlit displayed the result."
       }
     ],
     "decisions": [
       {
         "title": "Expose the underlying sources",
-        "description": "Source visibility and retrieval metadata let the person testing the prototype check an answer against the documents."
+        "description": "I kept the source information with the retrieved text so readers could trace the answer back to a document."
       },
       {
         "title": "Evaluate local inference",
-        "description": "Ollama allowed documents and retrieved context to be processed through a local model during the proof of concept."
+        "description": "With Ollama I could run the model on the retrieved passages without sending them to a hosted language model."
       },
       {
-        "title": "Keep the delivery stage explicit",
-        "description": "The result was a working prototype for retrieval and answer checking. Production hardening was outside the confirmed scope."
+        "title": "Make answers easy to check",
+        "description": "I used Streamlit to present the retrieved context and generated answer together for manual review."
       }
     ],
-    "scope": "This is a working proof of concept. It does not establish production deployment, comprehensive prompt-injection protection, document-level authorisation or an audit proving that every processing and telemetry path stayed local. The independent Knowledge Lab is a separate portfolio build.",
+    "scope": "I built this proof of concept to test retrieval, local model inference and manual checks against source documents.",
     "relatedProject": "knowledge-lab"
   }
 }

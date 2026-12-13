@@ -24,13 +24,14 @@ export default function Journal() {
   const query = params.get("q") || "";
   const topic = params.get("topic") || "All topics";
   const sort = params.get("sort") || "newest";
-  const matches = articles.filter(
-    (article) =>
-      (topic === "All topics" || article.category === topic) &&
-      `${article.title} ${article.category} ${article.excerpt}`
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
-  );
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = articles.filter((article) => {
+    if (topic !== "All topics" && article.category !== topic) return false;
+    const text = [article.title, article.category, article.excerpt, article.slug]
+      .join(" ")
+      .toLowerCase();
+    return terms.every((term) => text.includes(term));
+  });
   if (sort === "oldest") matches.reverse();
   const totalPages = Math.ceil(matches.length / pageSize);
   const pageValue = Number(pageNumber || 1);
@@ -66,15 +67,13 @@ export default function Journal() {
         noindex={currentPage > Math.max(1, totalPages)}
       />
       <section className="page-intro shell">
-        <Eyebrow>NOTES FROM THE INTERSECTION</Eyebrow>
+        <Eyebrow>Writing</Eyebrow>
         <h1>
-          Always building.
-          <br />
-          <span>Always thinking.</span>
+          Engineering <span>journal</span>
         </h1>
         <p>
-          Practical notes on discovery, architecture, applied AI and the work of
-          getting systems into service.
+          Practical notes on architecture, software engineering and the
+          decisions that take a system into production.
         </p>
       </section>
       <section
@@ -87,7 +86,7 @@ export default function Journal() {
             <input
               type="search"
               aria-label="Search journal articles"
-              placeholder="Find a thought, a topic, an idea..."
+              placeholder="Search articles"
               value={query}
               onChange={(event) => updateFilter("q", event.target.value)}
             />
@@ -147,8 +146,8 @@ export default function Journal() {
           <EmptyState
             title={
               matches.length
-                ? "That page is a little too far."
-                : "No thoughts on that one. Yet."
+                ? "Page not found"
+                : "No matching articles"
             }
             onReset={() => navigate("/blog/", { replace: true })}
           >

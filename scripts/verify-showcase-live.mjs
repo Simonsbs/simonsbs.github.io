@@ -51,7 +51,7 @@ for (const asset of manifest.media) {
   );
 }
 results.push(
-  "Exact application screenshots, narrated MP4 and English captions",
+  "Exact portrait, case artwork, screenshots, narrated MP4 and captions",
 );
 for (const article of manifest.articles) {
   // Buffer decoding retains legacy UTF-8 BOMs, matching readFile in the build check.
@@ -64,7 +64,9 @@ for (const article of manifest.articles) {
     `Published article mismatch: ${article.content}`,
   );
 }
-results.push(`Exact published content for all ${manifest.articles.length} articles`);
+results.push(
+  `Exact published content for all ${manifest.articles.length} articles`,
+);
 const report = {
   at: new Date().toISOString(),
   origin,

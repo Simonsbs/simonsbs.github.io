@@ -238,7 +238,7 @@ export default function ArchitectureBoard({
                 className={`board-node board-node-${n.kind}${active ? " is-active" : ""}${selectedNode?.id === n.id ? " is-selected" : ""}`}
                 role="button"
                 tabIndex={0}
-                aria-label={`Inspect ${n.title}`}
+                aria-label={`Inspect ${n.title} ${n.subtitle}`}
                 aria-pressed={selectedNode?.id === n.id}
                 onClick={() => {
                   setSelectedNode(n);
@@ -285,7 +285,7 @@ export default function ArchitectureBoard({
                 )}
                 <text x={n.x + 95} y={n.y + 39} className="board-node-title">
                   {n.title}
-                </text>
+                </text>{" "}
                 <text x={n.x + 95} y={n.y + 59} className="board-node-subtitle">
                   {n.subtitle}
                 </text>
@@ -326,7 +326,7 @@ export default function ArchitectureBoard({
             aria-label={
               playing
                 ? "Pause architecture animation"
-                : "Play architecture animation"
+                : "Play flow animation"
             }
           >
             {playing && !reduced ? <Pause size={15} /> : <Play size={15} />}{" "}

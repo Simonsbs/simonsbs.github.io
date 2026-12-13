@@ -117,18 +117,12 @@ export default function Contact() {
   return (
     <div className="contact-grid">
       <div className="contact-copy">
-        <div className="section-kicker">
-          <span>06</span>LET’S CONNECT
-        </div>
-        <h2>
-          Let’s discuss
-          <br />
-          your <span>next hire.</span>
-        </h2>
+        <div className="overline">Contact</div>
+        <h2>Get in touch</h2>
         <p>
-          I’m looking for a full-time role in solutions architecture or
-          solutions engineering, across pre-sales or post-sales. Tell me about
-          the role, your team and the customer problems you need to solve.
+          I’m open to full-time roles as a Lead Solution Architect, Integration
+          Architect or .NET Software Architect. I’d be glad to hear about your
+          team and the systems you’re building.
         </p>
         <p className="contact-work-rights">
           {profile.workRights} {profile.relocation}
@@ -208,11 +202,11 @@ export default function Contact() {
           </label>
         </div>
         <label htmlFor="contact-subject">
-          What’s on your mind?
+          Subject
           <input
             id="contact-subject"
             name="subject"
-            placeholder="Role title and company"
+            placeholder="Role or project"
             required
             maxLength={200}
             disabled={status === "sending"}
@@ -237,7 +231,6 @@ export default function Contact() {
           </label>
         </div>
         <div className="form-bottom">
-          <span>Include the role, location and working model.</span>
           <button
             className="button button-primary"
             type="submit"

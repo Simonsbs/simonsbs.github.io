@@ -6,22 +6,24 @@ import { profile } from "../data/portfolio";
 import AnalyticsConsent from "./AnalyticsConsent";
 
 const navigation = [
-  { to: "/", label: "Overview" },
-  { to: "/services", label: "Expertise" },
-  { to: "/projects", label: "Projects" },
-  { to: "/apps/", label: "Apps" },
+  { to: "/", label: "Home" },
+  { to: "/projects/", label: "Projects" },
+  { to: "/services/", label: "Expertise" },
+  { to: "/resume/", label: "Experience" },
   { to: "/blog/", label: "Writing" },
-  { to: "/about", label: "About" },
+  { to: "/apps/", label: "Apps" },
 ];
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     setMenuOpen(false);
-    if (
+    if (hash === "#demos" && pathname.startsWith("/projects")) {
+      document.getElementById("demos")?.scrollIntoView({ behavior: "instant" });
+    } else if (
       ![
         "/",
         "/about",
@@ -34,7 +36,7 @@ export default function Layout() {
     ) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-  }, [pathname]);
+  }, [pathname, hash]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -72,9 +74,7 @@ export default function Layout() {
         <div className="header-inner shell">
           <Link to="/" className="brand" aria-label="Simon Stirling home">
             <img src="/favicon.svg" alt="" width="39" height="39" />
-            <span>
-              Simon Stirling<span className="brand-dot">.</span>
-            </span>
+            <span>Simon Stirling</span>
           </Link>
           <nav
             id="main-navigation"
@@ -88,7 +88,9 @@ export default function Layout() {
                 end={to === "/"}
                 className={({ isActive }) =>
                   isActive ||
-                  (to === "/projects" && pathname.startsWith("/case-studies/"))
+                  (to === "/projects/" &&
+                    (pathname.startsWith("/case-studies/") ||
+                      pathname.startsWith("/work")))
                     ? "active"
                     : undefined
                 }
@@ -102,12 +104,8 @@ export default function Layout() {
               <Download size={16} />
             </a>
           </nav>
-          <a className="header-cv" href={profile.cv} download>
-            Download CV
-            <Download size={16} />
-          </a>
-          <Link to="/contact" className="header-contact">
-            Contact
+          <Link to="/contact/" className="header-contact">
+            Get in touch
             <ArrowUpRight size={17} />
           </Link>
           <button
@@ -133,14 +131,9 @@ export default function Layout() {
           <div>
             <Link to="/" className="brand">
               <img src="/favicon.svg" alt="" width="34" height="34" />
-              <span>
-                Simon Stirling<span className="brand-dot">.</span>
-              </span>
+              <span>Simon Stirling</span>
             </Link>
-            <p>
-              Pre-sales. Enterprise solutions architecture. Post-sales &
-              support.
-            </p>
+            <p>Lead Solution Architect · Integration & .NET</p>
           </div>
           <div className="footer-social">
             <a
@@ -187,7 +180,9 @@ export default function Layout() {
             <Link to="/terms">Terms</Link>
             <AnalyticsConsent />
           </div>
-          <span>Built with care, in Israel.</span>
+          <a href={profile.cv} download>
+            Download CV
+          </a>
         </div>
       </footer>
     </>

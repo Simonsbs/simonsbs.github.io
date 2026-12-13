@@ -37,11 +37,8 @@ export default function AnalyticsConsent() {
           aria-describedby="analytics-description"
         >
           <div>
-            <h2>Analytics cookies</h2>
             <p id="analytics-description">
-              With your permission, Google Analytics measures page visits, CV
-              downloads and demo clicks. It starts only if you allow it. You can
-              change your choice here at any time.{" "}
+              Allow Google Analytics cookies to measure visits and clicks?{" "}
               <Link to="/privacy/">Privacy policy</Link>
             </p>
             {choice !== null && (
@@ -56,14 +53,14 @@ export default function AnalyticsConsent() {
               type="button"
               onClick={() => choose(false)}
             >
-              Reject analytics
+              Reject
             </button>
             <button
               className="button button-secondary"
               type="button"
               onClick={() => choose(true)}
             >
-              Allow analytics
+              Allow
             </button>
             {choice !== null && (
               <button

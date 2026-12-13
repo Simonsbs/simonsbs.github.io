@@ -10,16 +10,13 @@ export const profile = {
   email: "simonsbs@gmail.com",
   phone: "+972545841058",
   location: "Hadera, Israel",
-  portrait:
-    "https://www.gravatar.com/avatar/61a6abf1b8f426b8632138a2b8d3c564ad28e82dcf9fbc30a4654902033af9bb?s=1024&d=404",
+  portrait: "/images/simon-stirling.webp",
   cv: "/media/Simon_Stirling_Solutions_Engineering_Architecture_CV.pdf",
-  workRights: "UK citizen. No UK sponsorship required.",
-  relocation: "Based in Israel. Planning UK relocation.",
-  seeking:
-    "Seeking full-time pre-sales, post-sales, enterprise architecture and solutions architect roles.",
-  headline: "Pre-sales & Post-sales Solutions Architect",
+  workRights: "I’m a UK citizen and don’t need sponsorship.",
+  relocation: "I’m based in Israel and planning a move to the UK.",
+  headline: "Lead Solution Architect, Integration & .NET",
   description:
-    "Simon Stirling, solutions architect across pre-sales, enterprise solution design, implementation and post-sales support. 20+ years of experience. UK citizen with full UK working rights.",
+    "Simon Stirling, Lead Solution Architect specialising in integration, .NET software architecture and application modernisation. Explore production case studies and live demos.",
   github: "https://github.com/Simonsbs/",
   linkedin: "https://www.linkedin.com/in/simon-stirling/",
 };
@@ -42,6 +39,8 @@ export type CaseStudy = (typeof caseStudyData)[number];
 
 export const projects = projectData.filter((project) => project.featured);
 export const caseStudies = caseStudyData;
+export const caseArtwork = (id: string) => `/images/${id}.webp`;
+export const featuredCases = caseStudies.slice(0, 3);
 export const certificates: Certificate[] = [
   ...developmentData,
   ...certificateData.map((item): Certificate => ({
@@ -69,44 +68,36 @@ export const articles = [...articleData].sort(
 
 export const expertise = [
   {
-    number: "01",
     icon: "architecture",
-    title: "Pre-sales & solution consulting",
+    title: "Solution architecture",
     description:
-      "Lead discovery, compare architecture options and demonstrate the proposed solution. Prepare technical proposals, estimates and the handover into delivery.",
-    tags: ["Discovery & qualification", "Demos & PoCs", "Technical proposals"],
+      "I map dependencies with customers, compare options and plan how to replace live systems in stages.",
+    path: "/case-studies/inspection-platform/",
+    example: "Platform modernisation",
   },
   {
-    number: "02",
+    icon: "integration",
+    title: "Systems integration",
+    description:
+      "I design API contracts and data models, then test the migration with the people who use the system.",
+    path: "/case-studies/service-desk-migration/",
+    example: "Service desk migration",
+  },
+  {
     icon: "engineering",
-    title: "Enterprise solution architecture",
+    title: ".NET software architecture",
     description:
-      "Assess applications, data flows and integration dependencies. Design cloud and enterprise solutions with documented trade-offs and phased implementation plans.",
-    tags: [
-      "Application & integration design",
-      "Cloud architecture",
-      "Technical roadmaps",
-    ],
+      "I build C# services, REST APIs and SQL Server data models. My teams use Azure DevOps to test and release changes.",
+    path: "/case-studies/enterprise-document-ai/",
+    example: "Document processing",
   },
   {
-    number: "03",
-    icon: "leadership",
-    title: "Post-sales & implementation",
+    icon: "delivery",
+    title: "Cloud delivery",
     description:
-      "Guide implementation and onboarding, investigate production issues, and coordinate fixes and controlled releases across development and support teams.",
-    tags: [
-      "Implementation & integration",
-      "Onboarding & support",
-      "Technical troubleshooting",
-    ],
-  },
-  {
-    number: "04",
-    icon: "mentoring",
-    title: "Customer enablement & adoption",
-    description:
-      "Run customer workshops, demonstrations and practical training. Help business and engineering audiences understand technical choices and adopt the solution.",
-    tags: ["Customer workshops", "Technical training", "Developer mentoring"],
+      "I connect Azure and AWS environments with on-site systems and take prototypes through customer approval into production.",
+    path: "/case-studies/cloud-discovery-to-delivery/",
+    example: "Cloud inventory platform",
   },
 ] as const;
 
@@ -114,79 +105,37 @@ export const experience = [
   {
     period: "2005 to present",
     company: "Flame-Ware Solutions Ltd",
-    role: "Lead solution architect",
-    background: "Additional roles: CTO and co-owner.",
+    role: "Lead Solution Architect",
     description:
-      "Lead enterprise customer engagements from discovery through proposals, architecture and production support. Coordinate delivery teams, demonstrate options and resolve technical issues after deployment.",
+      "I lead customer discovery, solution design, development and production support. As CTO and co-owner, I helped grow the technical team to around 25 people across engineering, QA, infrastructure and support.",
   },
   {
     period: "2017 to present",
     company: "Brama Technological Lab",
-    role: "Lead IT architect, head of R&D, sales & support",
+    role: "Lead IT Architect",
     description:
-      "Combine infrastructure and secure-systems architecture with R&D, customer assessments and supplier evaluation. Deliver prototypes, product evaluations, technical sales and ongoing support.",
+      "Alongside my work at Flame-Ware, I lead technical sales and support, assess infrastructure and run customer demonstrations. I also evaluate suppliers and build prototypes.",
   },
   {
     period: "2010 to present",
-    company: "Educational institutes, HackerU & independent teaching",
-    role: "Technology lecturer & technical trainer",
+    company: "HackerU, other training providers and independent teaching",
+    role: "Lecturer & technical trainer",
     description:
-      "Teach software development, databases, cloud, APIs and architecture. Build curricula and practical exercises for students and enterprise teams, and mentor learners through implementation.",
+      "I teach C#, .NET, database design and APIs through practical exercises for developers and enterprise teams.",
   },
   {
     period: "2004 to 2005",
     company: "CoolVision",
-    role: "Head of R&D / development team",
+    role: "Head of R&D",
     description:
-      "Leading developers and database specialists on a global social networking platform with live video broadcasting.",
+      "I led developers and database specialists building a social networking platform with live video streaming.",
   },
   {
     period: "2000 to 2004",
-    company: "Public-sector medical-services technology branch",
-    role: "Head of development & systems analysis",
+    company: "Public sector, medical services",
+    role: "Head of Development & Systems Analysis",
     description:
-      "Led analysis, development and support of secure client/server and intranet systems for HR, personnel management and internal operations, alongside user training and support.",
-  },
-];
-
-export const technologyGroups = [
-  {
-    title: "Software & integration",
-    items: [
-      "C# / .NET",
-      "Python",
-      "TypeScript",
-      "SQL Server",
-      "REST APIs",
-      "OAuth 2.0",
-      "Webhooks",
-    ],
-  },
-  {
-    title: "Cloud & delivery",
-    items: [
-      "Azure",
-      "AWS",
-      "GCP",
-      "Docker",
-      "Kubernetes",
-      "CI/CD",
-      "Terraform",
-      "Azure DevOps",
-    ],
-  },
-  {
-    title: "Applied AI & data",
-    items: [
-      "LLM integration",
-      "RAG prototypes",
-      "LangChain",
-      "ChromaDB",
-      "Ollama",
-      "MCP prototypes",
-      "Data integration",
-      "Power BI",
-    ],
+      "I led delivery of secure internal applications for personnel management and trained the teams who used them.",
   },
 ];
 

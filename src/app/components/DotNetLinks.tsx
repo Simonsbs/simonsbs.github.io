@@ -2,6 +2,8 @@ import { ArrowUpRight, FileCheck2 } from "lucide-react";
 import { Github } from "./BrandIcons";
 
 const repository = "https://github.com/Simonsbs/integration-reliability-lab";
+export const sampleCodeUrl =
+  repository + "/tree/main/server/IntegrationLab.Api";
 
 export default function DotNetLinks() {
   return (
@@ -19,7 +21,7 @@ export default function DotNetLinks() {
       <div>
         <a
           className="more-link"
-          href={repository + "/tree/main/server/IntegrationLab.Api"}
+          href={sampleCodeUrl}
           target="_blank"
           rel="noopener noreferrer"
         >

@@ -16,7 +16,7 @@ export const profile = {
   workRights:
     "I’m a UK citizen with four weeks’ notice. I don’t need sponsorship.",
   relocation:
-    "I interview online from Israel and will move to the UK once I have a contract. I’ll cover the move myself and can work on site full-time anywhere in the UK.",
+    "I’m based in Israel and interview online. Once I have a contract, I’ll relocate at my own expense. I can work on site full-time anywhere in the UK.",
   headline: "Lead Solution Architect, Integration & .NET",
   description:
     "Simon Stirling, Lead Solution Architect with 25+ years in software. C# and .NET, systems integration, Azure and AWS. UK citizen, four weeks’ notice.",
@@ -75,7 +75,7 @@ export const expertise = [
     icon: "architecture",
     title: "Technical leadership",
     description:
-      "I chair design reviews and can approve, reject or request changes to a solution. I check how a change will affect existing users, data and integrations.",
+      "I agree service ownership with engineering and operations leads. In design reviews, I check what a change means for users, data and existing integrations.",
     path: "/case-studies/inspection-platform/",
     example: "Two systems, one platform",
   },
@@ -91,7 +91,7 @@ export const expertise = [
     icon: "engineering",
     title: ".NET architecture",
     description:
-      "I write C# and review the code that goes live. In ASP.NET Core I’ve built signed webhooks, handled retries and traced duplicate or late events.",
+      "I’ve built signed webhooks in ASP.NET Core and automated .NET builds, tests and deployments in Azure Pipelines, with approval gates for production.",
     path: "/case-studies/production-webhooks/",
     example: "Production webhooks",
   },
@@ -99,7 +99,7 @@ export const expertise = [
     icon: "delivery",
     title: "Cloud & applied AI",
     description:
-      "I took a .NET service from initial design to production on AWS Lambda. It checks the query that Bedrock proposes before reading approved data.",
+      "In 2026 I delivered a .NET service on AWS Lambda for five inspection sites. It checks queries proposed by Amazon Bedrock before reading approved data.",
     path: "/case-studies/inspection-ai/",
     example: "Bilingual inspection queries",
   },
@@ -107,20 +107,20 @@ export const expertise = [
 
 export const experience = [
   {
-    period: "2005 to present",
+    period: "January 2005 to present",
     company: "Flame-Ware Solutions Ltd",
     role: "Lead Solution Architect, CTO & co-owner",
     description:
-      "Flame-Ware builds enterprise software and provides technical services. I chair architecture reviews, approve designs and set integration standards. I’ve managed around 25 people directly across development, architecture, QA, infrastructure and support.",
+      "I helped grow the founding technical team into a group of around 25 people. I hired engineers, introduced code reviews and coached senior developers into lead roles so we could deliver and support several enterprise projects at once.",
     detail:
-      "As the team grew, I coached senior engineers into lead roles and gave them responsibility for component design. I also manage project budgets, supplier costs and delivery capacity against contracted revenue.",
+      "I chair architecture reviews and approve technical designs. I coordinated four teams to launch a regulatory platform, resolving dependencies between developers, integration specialists, QA and operations. I also manage delivery budgets and balance staffing and supplier costs against contracted revenue.",
   },
   {
-    period: "2017 to present · Concurrent role",
+    period: "February 2017 to present · Concurrent role",
     company: "Brama Technological Lab",
     role: "Lead IT Architect",
     description:
-      "I design infrastructure and managed IT services, lead technical sales and support, and evaluate suppliers. I grew recurring revenue on an existing account by negotiating an expansion into cloud backup, Microsoft 365, endpoint security and ongoing support.",
+      "I design managed IT services and lead technical sales and support. I negotiated an expansion into Microsoft 365, cloud backup, endpoint security and infrastructure support. Monthly recurring revenue from that account grew by about 60%.",
   },
   {
     period: "2010 to present · Alongside industry roles",

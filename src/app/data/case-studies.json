@@ -5,10 +5,32 @@
     "category": "Modernisation",
     "status": "Production",
     "role": "Lead solution architect, Flame-Ware Solutions",
-    "summary": "I combined two vehicle inspection systems in stages, keeping existing workflows in use as sites moved across.",
-    "contribution": "I designed the shared data model and API contracts. I planned the migration with site teams and coordinated development, database work and production support through each release.",
-    "outcome": "Sites gained a more consistent inspection process. The team had fewer duplicate features to maintain and a simpler way to integrate other systems.",
+    "summary": "I designed a shared platform and phased the rollout so centres could keep inspecting vehicles.",
+    "contribution": "I designed the shared data model and API contracts, then planned the migration with staff across the inspection sites. I coordinated developers, database specialists and support teams through the production rollout.",
+    "outcome": "Centres followed a more consistent inspection process. Developers could maintain shared features in one place and use common interfaces for new integrations.",
     "technologies": ["SQL Server", "API design", "Data modelling", "Phased migration"]
+  },
+  {
+    "id": "service-desk-migration",
+    "title": "Moving support from Zendesk to Jira",
+    "category": "Integration",
+    "status": "Production",
+    "role": "Lead solution architect and technical delivery lead",
+    "summary": "I led the migration of around 25,000 tickets from Zendesk to Jira and preserved every open request.",
+    "contribution": "I designed the migration using both platforms’ REST APIs, mapped the ticket fields and organised a rehearsal with support staff. I led the final transfer and checked the live service before handover.",
+    "outcome": "IT and customer support moved to one service desk with every open ticket accounted for. We resolved minor workflow and field mapping issues without rolling back.",
+    "technologies": ["Zendesk", "Jira Service Management", "REST APIs", "Data migration"]
+  },
+  {
+    "id": "support-assistant",
+    "title": "Faster answers for support agents",
+    "category": "Applied AI",
+    "status": "Production",
+    "role": "AI solution architect",
+    "summary": "I designed an AI assistant for support agents that helped cut average handling time by 22%.",
+    "contribution": "I designed how the assistant found relevant documents and suggested resolutions during live calls. I also designed the evaluation and compared similar enquiries before and after launch.",
+    "outcome": "Average handling time fell from 8 minutes 20 seconds to 6 minutes 30 seconds. The biggest saving came from faster searches for relevant documents and solutions.",
+    "technologies": ["RAG", "Knowledge retrieval", "Service analytics"]
   },
   {
     "id": "production-webhooks",
@@ -18,7 +40,7 @@
     "category": "Integration",
     "status": "Production",
     "role": "Solution architect and developer, Flame-Ware Solutions",
-    "summary": "I built ASP.NET Core webhooks that reduced polling and checked for duplicates when a delivery was retried.",
+    "summary": "I built ASP.NET Core webhooks that reduced polling and detected duplicate deliveries.",
     "contribution": "I wrote the endpoints and asynchronous processing logic, then supported them in production. I investigated missed notifications, duplicates, authentication errors and events arriving out of order.",
     "outcome": "External services could notify the platform when a transaction changed or a document was ready. Automated updates reduced polling, and logs made failed deliveries easier to investigate.",
     "technologies": ["ASP.NET Core", "Webhooks", "HMAC", "SQL Server"]
@@ -47,30 +69,8 @@
     "role": "AI solution architect and developer",
     "summary": "I built a service that lets staff query inspection records across five sites in English and Hebrew.",
     "contribution": "I took the service from specifications and demonstrations into production. I built the .NET Model Context Protocol (MCP) service on AWS Lambda and integrated a query planner using Amazon Bedrock.",
-    "outcome": "The initial release covered five inspection sites. In one two-site test, the English and Hebrew versions of a question returned the same breakdown by date.",
+    "outcome": "The production service covered five inspection sites. In one two-site test, the English and Hebrew versions of a question returned the same breakdown by date.",
     "technologies": [".NET", "MCP", "AWS Lambda", "Amazon Bedrock"]
-  },
-  {
-    "id": "service-desk-migration",
-    "title": "Moving support from Zendesk to Jira",
-    "category": "Integration",
-    "status": "Production",
-    "role": "Lead solution architect and technical delivery lead",
-    "summary": "I led the move of around 25,000 tickets from Zendesk to Jira Service Management without losing a single open ticket.",
-    "contribution": "I designed the migration around both platforms’ REST APIs. I mapped the ticket fields, planned the switch and worked with support staff to verify the records and workflows.",
-    "outcome": "IT and customer support moved to one service desk with every open request accounted for. We fixed minor workflow and field mapping issues without rolling back.",
-    "technologies": ["Zendesk", "Jira Service Management", "REST APIs", "Data migration"]
-  },
-  {
-    "id": "support-assistant",
-    "title": "Faster answers for support agents",
-    "category": "Applied AI",
-    "status": "Production",
-    "role": "AI solution architect",
-    "summary": "Average handling time fell by 22% after we introduced an AI assistant that found relevant guidance during live calls.",
-    "contribution": "I designed the retrieval strategy and the integration with the support team’s workflow. I also defined how to measure the change in handling time.",
-    "outcome": "Average handling time fell from 8 minutes 20 seconds to 6 minutes 30 seconds. The biggest saving came from helping agents find the right guidance sooner.",
-    "technologies": ["Retrieval-augmented generation", "Knowledge retrieval", "Service analytics"]
   },
   {
     "id": "cloud-discovery-to-delivery",
@@ -80,8 +80,8 @@
     "status": "Production",
     "role": "Lead solution architect, Flame-Ware Solutions",
     "summary": "I used prototypes to secure approval for a cloud platform that connected inventory systems and reduced manual work.",
-    "contribution": "I led discovery, compared cloud options and built prototypes to demonstrate the workflows. I worked with the customer and suppliers to plan the integration and phased rollout.",
-    "outcome": "The customer approved a phased rollout. Once live, the platform gave staff a clearer view of inventory and reduced the work of bringing information together by hand.",
+    "contribution": "I mapped the customer’s integration dependencies, compared cloud options and demonstrated the proposed workflows. I wrote the technical proposal and worked with suppliers to plan the rollout.",
+    "outcome": "The customer approved a phased rollout. The live platform gave staff a clearer view of stock, reduced manual work and helped lower operating costs.",
     "technologies": [
       "Technical discovery",
       "Solution design",

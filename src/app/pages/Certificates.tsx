@@ -38,7 +38,7 @@ export default function Certificates() {
             <GraduationCap size={23} />
             <div>
               <strong>BSc Computer Science</strong>
-              <span>University of the People</span>
+              <span>University of the People · 2026</span>
             </div>
           </div>
           <div>
@@ -112,9 +112,8 @@ export default function Certificates() {
           ))}
         </div>
         <p className="credential-note">
-          The AWS entry is a Coursera specialisation. The Anthropic entries
-          record completed Academy modules. Course completions and historical
-          credentials are described by the type awarded.
+          I completed the IBM and AWS Professional Certificates through
+          Coursera. The Anthropic entries are individual Academy modules.
         </p>
       </section>
     </>

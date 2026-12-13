@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "26a8af1670c9d8654a687d680c981a169f8e15eba9d6fef49939a00f2f440742",
-  "publicCvSha256": "874ab73bb410ef82fae308df76587a2861668c933ff250e9f0ca94274b3d9ec1",
+  "sourceFingerprint": "9c4e830c5d447938d1c06ac65b382304c58e358560e0a64f705b45fc7df148dd",
+  "publicCvSha256": "dd3155420873bac9aecc1ce3c37b08c63e71f8185bfba7c6b5c2f2b9278e9adb",
   "projectCount": 5,
   "diagramComponents": 37,
   "diagramEdges": 38,
@@ -50,6 +50,14 @@
       "page": "https://bestdev.co.il/case-studies/inspection-platform/"
     },
     {
+      "id": "service-desk-migration",
+      "page": "https://bestdev.co.il/case-studies/service-desk-migration/"
+    },
+    {
+      "id": "support-assistant",
+      "page": "https://bestdev.co.il/case-studies/support-assistant/"
+    },
+    {
       "id": "production-webhooks",
       "page": "https://bestdev.co.il/case-studies/production-webhooks/"
     },
@@ -60,14 +68,6 @@
     {
       "id": "inspection-ai",
       "page": "https://bestdev.co.il/case-studies/inspection-ai/"
-    },
-    {
-      "id": "service-desk-migration",
-      "page": "https://bestdev.co.il/case-studies/service-desk-migration/"
-    },
-    {
-      "id": "support-assistant",
-      "page": "https://bestdev.co.il/case-studies/support-assistant/"
     },
     {
       "id": "cloud-discovery-to-delivery",
@@ -349,19 +349,27 @@
   "media": [
     {
       "path": "/images/simon-stirling.webp",
-      "sha256": "56e9cc778fe1b4d29318388f007e9b7d4856860884d4227838d9af25251612ee"
+      "sha256": "0a1edb4712a20fd58b2f634e531f155fe2a59d20c9b0440073064a326a809238"
     },
     {
       "path": "/images/simon-stirling-small.webp",
-      "sha256": "96d38d4876592830fc9075a332d2391091e4cca7f527054875c2329e02c4400b"
+      "sha256": "460f0f4073c6dd504c116c7525536271c9b09c024c7269fd7d66341a76e7a31c"
     },
     {
       "path": "/images/simon-stirling-profile.jpg",
-      "sha256": "951353d673b87002e69f079445a659c97aef9d663a28f71df919b5c7de1856b7"
+      "sha256": "2448a6d498eccad1ffdf9824f2cc7c2686cae47bdd17ff70f81e3e1648e942f1"
     },
     {
       "path": "/images/inspection-platform.webp",
       "sha256": "29f839d9265fdce34c1ba3fdab9c7be1e804f6a8e26b2d18ff36f0f9fc4c9f08"
+    },
+    {
+      "path": "/images/service-desk-migration.webp",
+      "sha256": "065e0de9b8bf2e5dd2e632d16d1f4cf04c0c8e491fc216d655865995a2c86985"
+    },
+    {
+      "path": "/images/support-assistant.webp",
+      "sha256": "c01906dda0ce60f861870d41e61a54149638f0a9b8372af6040f793293ed99f6"
     },
     {
       "path": "/images/production-webhooks.svg",
@@ -374,14 +382,6 @@
     {
       "path": "/images/inspection-ai.svg",
       "sha256": "0fdb46c868b82ea77daf85d62a22f0fb46f78e7476f3287be8387c4c3f55dbf5"
-    },
-    {
-      "path": "/images/service-desk-migration.webp",
-      "sha256": "065e0de9b8bf2e5dd2e632d16d1f4cf04c0c8e491fc216d655865995a2c86985"
-    },
-    {
-      "path": "/images/support-assistant.webp",
-      "sha256": "c01906dda0ce60f861870d41e61a54149638f0a9b8372af6040f793293ed99f6"
     },
     {
       "path": "/images/cloud-discovery-to-delivery.webp",

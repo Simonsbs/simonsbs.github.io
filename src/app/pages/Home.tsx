@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BriefcaseBusiness,
   CodeXml,
+  Tickets,
   Download,
   GraduationCap,
   Layers,
@@ -27,6 +28,7 @@ import {
 import { PageMeta } from "../components/UI";
 import Contact from "../components/Contact";
 import CaseStudyCard from "../components/CaseStudyCard";
+import { sampleCodeUrl } from "../components/DotNetLinks";
 import DemoExplorer from "../components/DemoExplorer";
 
 const expertiseIcons = {
@@ -95,12 +97,13 @@ function Introduction() {
               <Linkedin size={20} />
             </a>
             <a
-              href={profile.github}
+              className="sample-source"
+              href={sampleCodeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Simon on GitHub"
+              aria-label="C# sample from Integration Lab on GitHub (opens in a new tab)"
             >
-              <Github size={20} />
+              <Github size={18} /> C# sample
             </a>
           </div>
         </div>
@@ -119,20 +122,20 @@ const highlights = [
   {
     icon: Users,
     value: "~25",
-    label: "People managed directly",
+    label: "Direct reports",
     to: "/resume/",
+  },
+  {
+    icon: Tickets,
+    value: "~25,000",
+    label: "Support tickets migrated",
+    to: "/case-studies/service-desk-migration/",
   },
   {
     icon: Timer,
     value: "22%",
     label: "Lower average handling time",
     to: "/case-studies/support-assistant/",
-  },
-  {
-    icon: CodeXml,
-    value: "5 sites",
-    label: ".NET service on AWS",
-    to: "/case-studies/inspection-ai/",
   },
 ];
 
@@ -183,33 +186,10 @@ export default function Home() {
           <div className="overline">Career</div>
           <h2>Experience</h2>
           <p>
-            I started as a developer and systems analyst, went on to lead R&D
-            and helped build a software company. I’m looking for a full-time
-            architecture role where I can lead design decisions and still write
-            code.
+            After helping build a software company, I want to join a UK team
+            full-time, guide its technical decisions and write code alongside
+            the engineers I mentor.
           </p>
-          <p>
-            I’ll leave my roles at Flame-Ware and Brama and finish teaching when
-            I join, so I can focus fully on my new team.
-          </p>
-          <div className="career-availability">
-            <strong>UK availability</strong>
-            <p>
-              {profile.workRights} {profile.relocation}
-            </p>
-          </div>
-          <div className="degree">
-            <GraduationCap size={23} />
-            <span>
-              BSc Computer Science<small>University of the People, 2026</small>
-            </span>
-          </div>
-          <Link to="/certificates/" className="more-link">
-            Courses & certificates <ArrowUpRight size={16} />
-          </Link>
-          <a className="button button-secondary" href={profile.cv} download>
-            Download CV <Download size={17} />
-          </a>
         </div>
         <div className="roles">
           {experience
@@ -236,18 +216,37 @@ export default function Home() {
                 </article>
               ))}
           </details>
+        </div>
+        <div className="career-details">
+          <div className="career-availability">
+            <strong>UK availability</strong>
+            <p>
+              {profile.workRights} {profile.relocation}
+            </p>
+          </div>
           <div className="career-cloud">
             <h3>Cloud delivery</h3>
             <p>
-              I’ve worked with <strong>Azure since 2019</strong> and{" "}
-              <strong>AWS since 2022</strong>, building applications, managing
-              infrastructure and supporting live services.
+              I’ve built and supported applications on{" "}
+              <strong>Azure since 2019</strong> and{" "}
+              <strong>AWS since 2022</strong>.
             </p>
             <Link to="/case-studies/inspection-ai/" className="more-link">
-              How I built a .NET service on AWS in 2026{" "}
-              <ArrowUpRight size={16} />
+              Inside my 2026 .NET service on AWS <ArrowUpRight size={16} />
             </Link>
           </div>
+          <div className="degree">
+            <GraduationCap size={23} />
+            <span>
+              BSc Computer Science<small>University of the People, 2026</small>
+            </span>
+          </div>
+          <Link to="/certificates/" className="more-link">
+            Courses & certificates <ArrowUpRight size={16} />
+          </Link>
+          <a className="button button-secondary" href={profile.cv} download>
+            Download CV <Download size={17} />
+          </a>
         </div>
       </section>
 

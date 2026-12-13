@@ -2,9 +2,9 @@
   "inspection-platform": {
     "problem": "Two independently developed systems handled vehicle inspections. Both used SQL Server, but each had its own business rules, interfaces and workflows. Staff followed different processes and developers maintained overlapping features.",
     "constraints": [
-      "Inspection sites had to keep using their existing workflows during the transition.",
-      "Moving records alone would leave the two sets of business rules and interfaces in place.",
-      "Developers and support staff had to coordinate changes with people working at different sites."
+      "Staff needed to keep using existing workflows while the migration was under way.",
+      "The two systems stored inspection records separately and applied their own business rules.",
+      "Each change needed coordination between the delivery team and staff across the inspection sites."
     ],
     "architecture": [
       {
@@ -23,11 +23,11 @@
     "decisions": [
       {
         "title": "Keep each stage usable",
-        "description": "A phased migration meant supporting existing workflows during the transition. That extra compatibility work let us move the sites in manageable steps."
+        "description": "Moving in phases meant keeping the existing interfaces compatible for longer. In return, staff could carry on working while we moved each workflow."
       },
       {
         "title": "Consolidate the rules too",
-        "description": "A shared database alone would still leave two versions of the same feature. I used common service interfaces to bring overlapping functions together."
+        "description": "Moving the data alone would have left two versions of the same feature to maintain. I brought overlapping functions together behind shared service interfaces."
       },
       {
         "title": "Plan around site operations",
@@ -36,6 +36,82 @@
     ],
     "scope": "The migration covered the data, business logic, interfaces and operational workflows of both live systems.",
     "relatedProject": "integration-lab"
+  },
+  "service-desk-migration": {
+    "problem": "The customer wanted IT and customer support on one service desk. Agents needed to pick up open requests in Jira with the history, attachments and ownership details they relied on in Zendesk.",
+    "constraints": [
+      "The two platforms stored ticket fields and statuses differently.",
+      "Agents needed to trace a migrated ticket back to its original reference.",
+      "New activity on open tickets had to reach Jira before the switch."
+    ],
+    "architecture": [
+      {
+        "title": "Map the records",
+        "description": "I defined how to transfer customer details, comments and attachments and translate priorities, statuses and custom fields into Jira."
+      },
+      {
+        "title": "Rehearse the move",
+        "description": "We ran a bulk transfer into a test environment, reconciled the records with Zendesk and asked agents to test their workflows."
+      },
+      {
+        "title": "Transfer recent changes",
+        "description": "We briefly paused updates, moved the remaining changes and checked the live service with a rollback plan in place."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Keep the original references",
+        "description": "Jira could not reproduce every historical detail exactly. We retained the original ticket references so agents could look up those details in a read-only Zendesk archive."
+      },
+      {
+        "title": "Test with agents",
+        "description": "A ticket could transfer correctly and still be invisible to its owner. Agents checked permissions, ownership, attachments, notifications and service level rules."
+      },
+      {
+        "title": "Limit the change freeze",
+        "description": "We moved the bulk of the records first. That left only recent changes to transfer while agents briefly paused updates."
+      }
+    ],
+    "scope": "The move covered around 25,000 historical tickets from Zendesk Support to Jira Service Management Cloud.",
+    "relatedProject": "integration-lab"
+  },
+  "support-assistant": {
+    "problem": "Support agents spent time during customer calls looking through documentation and working out which resolution applied. They needed relevant guidance while the customer was still on the line.",
+    "constraints": [
+      "Guidance had to match the request the agent was handling.",
+      "A change in the mix of enquiries could skew the comparison.",
+      "Handling time included the conversation, time on hold and administration after the call."
+    ],
+    "architecture": [
+      {
+        "title": "Find relevant guidance",
+        "description": "I designed the retrieval step to select documentation relevant to the customer’s enquiry during the call."
+      },
+      {
+        "title": "Suggest a resolution",
+        "description": "The assistant used retrieval-augmented generation (RAG) to suggest a resolution based on those documents."
+      },
+      {
+        "title": "Measure the result",
+        "description": "I used contact centre logs to compare around 1,200 interactions in each of two four-week periods."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Support the agent",
+        "description": "The assistant gave agents relevant documents alongside a suggested resolution so they could decide how to respond."
+      },
+      {
+        "title": "Compare similar requests",
+        "description": "I matched enquiry categories across the two periods to reduce the effect of differences in case complexity."
+      },
+      {
+        "title": "Count the whole interaction",
+        "description": "I counted time on hold and after-call work so a shorter conversation alone would not mask extra work elsewhere."
+      }
+    ],
+    "scope": "The comparison covered similar types of support request in the four weeks before launch and the four weeks afterwards. It included conversation time, time on hold and work after the call.",
+    "relatedProject": "knowledge-lab"
   },
   "production-webhooks": {
     "problem": "An inspection platform repeatedly checked external services for updates. Webhooks could cut those checks, but deliveries sometimes failed, arrived twice or reached the platform in the wrong order.",
@@ -89,7 +165,7 @@
       },
       {
         "title": "Synchronise records",
-        "description": "I used SQL Server and batch processing to synchronise operational records. Batches let the reporting service receive groups of records together."
+        "description": "I used SQL Server and batch processing to synchronise inspection results, certificates and reports with central services."
       },
       {
         "title": "Support central reporting",
@@ -103,14 +179,14 @@
       },
       {
         "title": "Keep existing API fields",
-        "description": "A CRM request for more vehicle data included year, make and model. I found all three in the existing contract, kept their definitions and tested the integration before release."
+        "description": "The customer requested vehicle year, make and model for the CRM integration. I found all three fields in the API contract and reused them to preserve compatibility. The integration shipped in the standard release."
       },
       {
         "title": "Make production faults traceable",
         "description": "I investigated synchronisation issues in production. The wider Azure environment used Application Insights for monitoring and diagnostics."
       }
     ],
-    "scope": "The two counts come from one day in 2025. The same test could appear in both counts, so adding them would overstate the number of distinct inspections.",
+    "scope": "The figures cover one day in 2025. A test that started and finished that day could appear in both counts, so I report them separately.",
     "relatedProject": "integration-lab"
   },
   "inspection-ai": {
@@ -151,82 +227,6 @@
     "scope": "In 2026, I evaluated 46 scenarios in English and Hebrew against live Bedrock and approved data. The run covered 96 requests, including follow-ups.",
     "relatedProject": "workflow-lab"
   },
-  "service-desk-migration": {
-    "problem": "The customer wanted IT and customer support on one service desk. Agents needed to pick up open requests in Jira with the history, attachments and ownership details they relied on in Zendesk.",
-    "constraints": [
-      "The two platforms stored ticket fields and statuses differently.",
-      "Agents needed to trace a migrated ticket back to its original reference.",
-      "New activity on open tickets had to reach Jira before the switch."
-    ],
-    "architecture": [
-      {
-        "title": "Map the records",
-        "description": "I mapped customer details, comments, attachments and custom fields between the two REST APIs."
-      },
-      {
-        "title": "Rehearse the move",
-        "description": "We ran a bulk migration in a test environment and reconciled the results with Zendesk."
-      },
-      {
-        "title": "Transfer recent changes",
-        "description": "We briefly paused updates, moved the remaining changes and checked the live service with a rollback plan in place."
-      }
-    ],
-    "decisions": [
-      {
-        "title": "Keep the original references",
-        "description": "We preserved Zendesk ticket references and kept a read-only archive for historical details Jira could not reproduce exactly."
-      },
-      {
-        "title": "Test with agents",
-        "description": "Matching ticket counts alone would miss a permission error. We asked agents to check ownership, attachments, access, notifications and service level rules."
-      },
-      {
-        "title": "Limit the change freeze",
-        "description": "We moved the bulk of the records first. That left only recent changes to transfer while agents briefly paused updates."
-      }
-    ],
-    "scope": "The move covered around 25,000 historical tickets from Zendesk Support to Jira Service Management Cloud.",
-    "relatedProject": "integration-lab"
-  },
-  "support-assistant": {
-    "problem": "Support agents spent time during customer calls looking through documentation and working out which resolution applied. They needed relevant guidance while the customer was still on the line.",
-    "constraints": [
-      "Guidance had to match the request the agent was handling.",
-      "A change in the mix of enquiries could skew the comparison.",
-      "Handling time included the conversation, time on hold and administration after the call."
-    ],
-    "architecture": [
-      {
-        "title": "Find relevant guidance",
-        "description": "I designed the retrieval strategy to find useful documentation for the issue under discussion."
-      },
-      {
-        "title": "Suggest a resolution",
-        "description": "The assistant used the retrieved material to suggest a way forward during the conversation."
-      },
-      {
-        "title": "Measure the result",
-        "description": "I used contact centre logs to compare average handling time before and after launch."
-      }
-    ],
-    "decisions": [
-      {
-        "title": "Support the agent",
-        "description": "The assistant gave agents relevant documents alongside a suggested resolution so they could decide how to respond."
-      },
-      {
-        "title": "Compare similar requests",
-        "description": "I matched enquiry categories across the two periods to reduce the effect of differences in case complexity."
-      },
-      {
-        "title": "Count the whole interaction",
-        "description": "I counted time on hold and after-call work so a shorter conversation alone would not mask extra work elsewhere."
-      }
-    ],
-    "scope": "I compared four weeks before launch with four weeks afterwards, covering around 1,200 customer interactions in each period.",
-    "relatedProject": "knowledge-lab"
-  },
   "cloud-discovery-to-delivery": {
     "problem": "Separate inventory and operations systems left staff piecing information together by hand. The customer wanted a clearer view of stock, but the technical team needed to know how the systems could work together.",
     "constraints": [
@@ -255,7 +255,7 @@
       },
       {
         "title": "Use prototypes during evaluation",
-        "description": "A working demonstration gave the customer and suppliers a concrete workflow to discuss before committing to delivery."
+        "description": "I demonstrated how staff would see stock information and which manual steps the platform could automate. That gave business and technical teams a common basis for the investment decision."
       },
       {
         "title": "Check supplier dependencies",

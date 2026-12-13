@@ -191,9 +191,10 @@ main [tabindex="-1"]:focus {
   transform: translateX(-44%);
   mask-image: linear-gradient(
     90deg,
-    transparent,
-    #000 30%,
-    #000 92%,
+    transparent 4%,
+    #0003 16%,
+    #000 33%,
+    #000 93%,
     transparent
   );
 }
@@ -206,7 +207,7 @@ main [tabindex="-1"]:focus {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #050b1380, transparent 20%);
+  background: linear-gradient(0deg, #050b1355, transparent 20%);
 }
 .intro-copy {
   position: relative;
@@ -293,6 +294,15 @@ main [tabindex="-1"]:focus {
   width: 32px;
   height: 34px;
   color: #c7d5e7;
+}
+.intro-details .sample-source {
+  display: inline-flex;
+  gap: 7px;
+  padding-inline: 4px;
+  width: auto;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
 }
 .intro-details a:hover {
   color: var(--accent);
@@ -432,7 +442,7 @@ main [tabindex="-1"]:focus {
   margin: 14px 0 25px;
 }
 .study-link {
-  margin-top: auto;
+  margin-top: 0;
   font-size: 14px;
 }
 .case-illustrated {
@@ -598,13 +608,14 @@ main [tabindex="-1"]:focus {
 /* Career and journal */
 .career {
   display: grid;
-  grid-template-columns: 0.72fr 1.28fr;
-  gap: 10%;
+  grid-template-columns: 0.82fr 1.18fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 8%;
+  align-items: start;
 }
-#about {
-  position: sticky;
-  top: calc(var(--header) + 28px);
-  align-self: start;
+.career .roles {
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 #about p {
   margin-block: 16px;
@@ -629,11 +640,11 @@ main [tabindex="-1"]:focus {
   font-size: 14px;
   font-weight: 400;
 }
-#about .more-link {
+.career-details > .more-link {
   margin-block: 14px 20px;
   font-size: 14px;
 }
-#about .button {
+.career-details .button {
   display: flex;
   width: fit-content;
 }
@@ -828,7 +839,7 @@ main [tabindex="-1"]:focus {
   }
   .career,
   .demos {
-    gap: 6%;
+    column-gap: 6%;
   }
   .main-navigation {
     gap: 18px;
@@ -1011,7 +1022,7 @@ main [tabindex="-1"]:focus {
     aspect-ratio: 1.52;
     left: auto;
     transform: none;
-    mask-image: linear-gradient(180deg, #000 63%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 64%, transparent 100%);
   }
   .intro-art img {
     object-position: 50% 15%;
@@ -1133,10 +1144,11 @@ main [tabindex="-1"]:focus {
     font-size: 20px;
   }
   .career {
-    gap: 32px;
+    gap: 20px;
   }
-  #about {
-    position: static;
+  .career .roles {
+    grid-column: auto;
+    grid-row: auto;
   }
   .roles {
     margin-left: 6px;
@@ -1329,16 +1341,17 @@ main [tabindex="-1"]:focus {
   padding-block: clamp(50px, 5.4vw, 80px);
   border-bottom: 1px solid var(--line);
 }
-#about .career-availability {
+.career-details .career-availability {
   padding-left: 18px;
   border-left: 2px solid var(--accent);
-  margin-block: 24px;
+  margin-block: 8px 22px;
 }
 .career-availability strong {
   color: var(--accent);
   font-weight: 650;
 }
-#about .career-availability p {
+.career-details .career-availability p {
+  font-size: 15px;
   margin: 6px 0 0;
   line-height: 1.6;
 }
@@ -1363,7 +1376,7 @@ main [tabindex="-1"]:focus {
   left: -43.5px;
 }
 .career-cloud {
-  margin: 26px 0 0 38px;
+  margin: 18px 0 0;
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }
@@ -1378,6 +1391,7 @@ main [tabindex="-1"]:focus {
   color: var(--text);
 }
 .career-cloud .more-link {
+  margin: 0;
   font-size: 14px;
 }
 .work-context {
@@ -1385,7 +1399,7 @@ main [tabindex="-1"]:focus {
   margin: -17px 0 32px;
 }
 .study-tools {
-  margin-block: 0 22px;
+  margin-block: auto 22px;
   font-size: 13px;
   color: #9eb5d3;
   line-height: 1.7;
@@ -1480,7 +1494,8 @@ main [tabindex="-1"]:focus {
     grid-template-columns: 100%;
   }
   .career-cloud {
-    margin-left: 25px;
+    margin-top: 12px;
+    padding-top: 18px;
   }
   .earlier-roles {
     padding-left: 25px;
@@ -1503,8 +1518,139 @@ main [tabindex="-1"]:focus {
     gap: 7px;
   }
 }
-@media (max-height: 780px) {
-  #about {
-    position: static;
+@media (max-width: 760px) {
+  .intro-details .sample-source {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #experience {
+    padding-block: 35px;
+  }
+  #about p {
+    margin: 12px 0 0;
+    line-height: 1.55;
+  }
+  .roles p {
+    line-height: 1.58;
+  }
+  .career-details .degree {
+    margin-top: 15px;
+    padding-top: 15px;
+  }
+  .career-details > .more-link {
+    margin-bottom: 8px;
+  }
+  .career-details .button {
+    display: none;
+  }
+  .career-details .career-availability {
+    margin-bottom: 12px;
+  }
+  .portfolio-section {
+    padding-block: 38px;
+  }
+  .section-top {
+    margin-bottom: 20px;
+  }
+  .highlight-row {
+    gap: 14px 0;
+    padding-block: 18px;
+  }
+  .highlight-row a {
+    gap: 0;
+  }
+  .highlight-row svg {
+    display: none;
+  }
+  .highlight-row strong {
+    font-size: 26px;
+  }
+  .highlight-row span {
+    font-size: 13px;
+  }
+  .disciplines p {
+    margin: 8px 0 10px;
+    line-height: 1.55;
+  }
+  .disciplines h3 {
+    min-height: 0;
+  }
+  .disciplines article {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0 12px;
+  }
+  .disciplines article > svg {
+    margin: 0;
+    width: 24px;
+    height: 24px;
+  }
+  .disciplines article p,
+  .disciplines article a {
+    grid-column: 1/-1;
+  }
+  .disciplines article + article {
+    padding-top: 20px;
+  }
+  .disciplines {
+    gap: 20px;
+  }
+  #work .study-copy {
+    padding: 18px;
+  }
+  #work .study-copy h3 {
+    min-height: 0;
+  }
+  #work .study-copy p {
+    line-height: 1.55;
+    margin: 10px 0 12px;
+  }
+  #work .study-label {
+    margin-bottom: 10px;
+  }
+  #work .study-tools {
+    display: none;
+  }
+  #work .study-art {
+    aspect-ratio: 2.5;
+  }
+  #work .study-art img {
+    object-position: center 43%;
+  }
+  .intro-details > span {
+    padding-right: 10px;
+  }
+}
+@media (min-width: 761px) and (max-width: 880px) {
+  .intro-details {
+    gap: 5px;
+  }
+  .intro-details > svg {
+    display: none;
+  }
+  .intro-details > span {
+    margin-right: 0;
+    padding-right: 10px;
+  }
+}
+@media (max-width: 420px) {
+  .intro-details > svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .intro-details .sample-source {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 0;
+  }
+  .intro-details .sample-source svg {
+    display: none;
+  }
+  .intro-details > span {
+    padding-right: 6px;
+  }
+  .intro-details b {
+    padding: 0;
   }
 }

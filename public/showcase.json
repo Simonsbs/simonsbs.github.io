@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "9c4e830c5d447938d1c06ac65b382304c58e358560e0a64f705b45fc7df148dd",
-  "publicCvSha256": "dd3155420873bac9aecc1ce3c37b08c63e71f8185bfba7c6b5c2f2b9278e9adb",
+  "sourceFingerprint": "33708fb593b9eee90e88cae7ba01b4353fb311721d06841b727f0582defdb73d",
+  "publicCvSha256": "29f10fd17deed94ee17a78ac7a3dcf1a03e1786fb387213e67a49a130c7fc495",
   "projectCount": 5,
   "diagramComponents": 37,
   "diagramEdges": 38,
@@ -381,7 +381,7 @@
     },
     {
       "path": "/images/inspection-ai.svg",
-      "sha256": "0fdb46c868b82ea77daf85d62a22f0fb46f78e7476f3287be8387c4c3f55dbf5"
+      "sha256": "6e2360c1b86d29ff56b879f34dca2ed46be1ff475bddae82e9eeb34d32b6d055"
     },
     {
       "path": "/images/cloud-discovery-to-delivery.webp",

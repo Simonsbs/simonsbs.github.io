@@ -83,6 +83,8 @@ for (const pathname of [...paths, ...aliases, "/404.html"]) {
                   ".NET software architecture",
                   "Application modernisation",
                   "Cloud architecture",
+                  "Enterprise data platforms",
+                  "Generative AI",
                 ],
                 sameAs: [
                   "https://github.com/Simonsbs/",

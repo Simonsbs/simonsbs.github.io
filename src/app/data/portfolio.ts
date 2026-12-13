@@ -19,7 +19,7 @@ export const profile = {
     "I’m based in Israel and interview online. Once I have a contract, I’ll relocate at my own expense. I can work on site full-time anywhere in the UK.",
   headline: "Lead Solution Architect, Integration & .NET",
   description:
-    "Simon Stirling, Lead Solution Architect with 25+ years in software. C# and .NET, systems integration, Azure and AWS. UK citizen, four weeks’ notice.",
+    "Simon Stirling, Lead Solution Architect with 25+ years in software. Enterprise data platforms, generative AI, .NET and integration on AWS and Azure. UK citizen.",
   github: "https://github.com/Simonsbs/",
   linkedin: "https://www.linkedin.com/in/simon-stirling/",
 };
@@ -41,10 +41,14 @@ export type Article = (typeof articleData)[number];
 export type CaseStudy = (typeof caseStudyData)[number];
 
 export const projects = projectData.filter((project) => project.featured);
-export const caseStudies = caseStudyData;
+export const platformStudy = caseStudyData.find(
+  (study) => study.id === "inspection-ai",
+)!;
+const remainingCases = caseStudyData.filter((study) => study !== platformStudy);
+export const caseStudies = [platformStudy, ...remainingCases];
 export const caseArtwork = (study: CaseStudy) =>
   study.image ?? `/images/${study.id}.webp`;
-export const featuredCases = caseStudies.slice(0, 3);
+export const featuredCases = remainingCases.slice(0, 3);
 export const certificates: Certificate[] = [
   ...developmentData,
   ...certificateData.map((item): Certificate => ({
@@ -97,11 +101,11 @@ export const expertise = [
   },
   {
     icon: "delivery",
-    title: "Cloud & applied AI",
+    title: "Data platforms & AI",
     description:
-      "In 2026 I delivered a .NET service on AWS Lambda for five inspection sites. It checks queries proposed by Amazon Bedrock before reading approved data.",
+      "I built an AWS data platform for reporting and AI. My .NET service checks the fields and joins in Amazon Bedrock’s query plans before reading data through Athena.",
     path: "/case-studies/inspection-ai/",
-    example: "Bilingual inspection queries",
+    example: "Explore the AWS platform",
   },
 ] as const;
 

@@ -190,41 +190,41 @@
     "relatedProject": "integration-lab"
   },
   "inspection-ai": {
-    "problem": "A question about inspections could span several sites and data sources. The service needed to interpret questions in two languages, resolve the intended scope and restrict every query to approved records.",
+    "problem": "A manager comparing sites needs to know whether a low total reflects a quiet day or a missing upload. Inspection, sales and finance systems use different identifiers, and some records arrive later than others. Staff also need a way to ask follow-up questions without access to raw customer data.",
     "constraints": [
-      "A follow-up could depend on the location or date in an earlier question.",
-      "The model could suggest a field that the service did not offer.",
-      "Users needed clear feedback when the question was ambiguous or the data was unavailable."
+      "Keep collection read-only so reporting cannot change records in operational databases.",
+      "Match sites across systems and count each invoice once, even when it has several line items.",
+      "Show the dates and sources covered by an answer so a gap in the data is visible."
     ],
     "architecture": [
       {
-        "title": "Interpret the question",
-        "description": "The .NET service sends the question to an Amazon Nova 2 Lite planner on Bedrock to propose a structured query."
+        "title": "Publish verified records",
+        "description": "Two scheduled jobs sometimes overlapped and stalled publication. I used the completion of the Silver workflow in AWS Step Functions to trigger Gold, with a fallback schedule and alerts for late data."
       },
       {
-        "title": "Validate the plan",
-        "description": "The query service checks requested fields and relationships against the approved catalogue before running a read-only query."
+        "title": "Support operational decisions",
+        "description": "I built business intelligence dashboards to compare inspections and sales by site and date. Operators can check the last successful upload for each feed and trace gaps through the pipeline."
       },
       {
-        "title": "Review the result",
-        "description": "The service returns the result and its coverage. CloudWatch monitoring helps trace requests that need further investigation."
+        "title": "Deploy and trace changes",
+        "description": "I automated infrastructure deployment with AWS CloudFormation. I used CloudWatch to trace requests across the model, validation and Athena, and built a dashboard showing response times by command."
       }
     ],
     "decisions": [
       {
-        "title": "Separate planning from access",
-        "description": "The model proposes the query. The application determines which data it can read, so a plausible but invalid plan can be rejected before execution."
+        "title": "Keep history separate",
+        "description": "I kept the original files in restricted storage for replay. I published approved fields separately so staff could analyse trends without seeing private customer identities."
       },
       {
-        "title": "Ask when a site is unclear",
-        "description": "In both languages, a test question referring to ‘here’ prompted a request for the site. A clarification was more useful than a confident total for the wrong location."
+        "title": "Check every query plan",
+        "description": "I used Bedrock to propose a structured plan. The service checks the fields, filters and joins before executing it. If a question leaves the site unclear, the service asks for clarification."
       },
       {
-        "title": "Test the failure cases",
-        "description": "The bilingual evaluation exposed plans with missing measures and unavailable fields. A subsequent release added checks and a repair step for invalid plans."
+        "title": "Test the answer in both languages",
+        "description": "In a controlled comparison, an English question, its Hebrew equivalent and a structured query returned the same inspection count from the same snapshot."
       }
     ],
-    "scope": "In 2026, I evaluated 46 scenarios in English and Hebrew against live Bedrock and approved data. The run covered 96 requests, including follow-ups.",
+    "scope": "I evaluated 46 scenarios in English and Hebrew against live Bedrock and approved data. The 96 requests include follow-up questions. The evaluation included missing fields, ambiguous locations and questions that needed more context.",
     "relatedProject": "workflow-lab"
   },
   "cloud-discovery-to-delivery": {

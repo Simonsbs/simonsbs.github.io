@@ -60,17 +60,33 @@
   },
   {
     "id": "inspection-ai",
-    "topics": [".NET", "Cloud"],
+    "topics": [
+      ".NET",
+      "Cloud",
+      "Data platforms"
+    ],
     "image": "/images/inspection-ai.svg",
-    "title": "Querying inspection records in two languages",
+    "title": "Enterprise Data Platform & Generative AI Architecture",
     "category": "Applied AI",
     "status": "Production",
     "period": "2026",
-    "role": "AI solution architect and developer",
-    "summary": "I built a service that lets staff query inspection records across five sites in English and Hebrew.",
-    "contribution": "I took the service from specifications and demonstrations into production. I built the .NET Model Context Protocol (MCP) service on AWS Lambda and integrated a query planner using Amazon Bedrock.",
-    "outcome": "The production service covered five inspection sites. In one two-site test, the English and Hebrew versions of a question returned the same breakdown by date.",
-    "technologies": [".NET", "MCP", "AWS Lambda", "Amazon Bedrock"]
+    "role": "Solution architect and .NET developer",
+    "summary": "Staff can compare inspections and sales across five sites using dashboards or questions in English and Hebrew. Both use approved data from the same AWS platform.",
+    "contribution": "I designed and implemented the platform end to end. I built the data pipeline, access controls, dashboards and monitoring. I also took the bilingual .NET Model Context Protocol (MCP) service on AWS Lambda from initial demonstrations to production.",
+    "outcome": "I changed the inspection report to reuse intermediate results. In a like-for-like check, the Athena query scanned 98 MiB instead of 206 MiB. The original and revised queries returned identical results across three test ranges.",
+    "technologies": [
+      "Amazon S3",
+      "Apache Iceberg",
+      "Amazon Bedrock",
+      ".NET",
+      "MCP",
+      "AWS Lambda",
+      "AWS Glue",
+      "Amazon Athena",
+      "AWS Step Functions",
+      "AWS CloudFormation",
+      "Amazon CloudWatch"
+    ]
   },
   {
     "id": "cloud-discovery-to-delivery",

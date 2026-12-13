@@ -1,3 +1,4 @@
+import PlatformDiagram from "./PlatformDiagram";
 import {
   Activity,
   ArrowLeftRight,
@@ -139,33 +140,6 @@ const diagrams: Record<string, Diagram> = {
         icon: Activity,
         title: "Application Insights",
         label: "Monitoring and diagnostics",
-      },
-    ],
-  },
-  "inspection-ai": {
-    title: "From a question to a read-only query",
-    caption:
-      "The language model plans the query. The service checks that plan before running a read-only query against approved inspection data.",
-    stages: [
-      {
-        icon: Braces,
-        title: ".NET MCP service",
-        label: "Receives a question on AWS Lambda",
-      },
-      {
-        icon: BrainCircuit,
-        title: "Amazon Bedrock",
-        label: "Nova 2 Lite proposes a query",
-      },
-      {
-        icon: ListChecks,
-        title: "Validation",
-        label: "Checks the query for read-only access",
-      },
-      {
-        icon: Database,
-        title: "Approved data",
-        label: "Read-only inspection records",
       },
     ],
   },
@@ -383,6 +357,7 @@ function HandlingTime() {
 }
 
 export default function ProductionDiagram({ id }: { id: string }) {
+  if (id === "inspection-ai") return <PlatformDiagram />;
   if (id === "support-assistant") return <HandlingTime />;
   if (!Object.hasOwn(diagrams, id)) return null;
   const { title, caption, stages, exchange, services } = diagrams[id];

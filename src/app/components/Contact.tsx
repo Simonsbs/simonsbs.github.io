@@ -123,8 +123,9 @@ export default function Contact() {
         <h2>Get in touch</h2>
         <p>
           I’m open to full-time roles as a Lead Solution Architect, Integration
-          Architect or .NET Software Architect. Tell me about the team, the
-          systems you’re building and where the role is based.
+          Architect or .NET Software Architect. I’m especially interested in
+          cloud data platforms and applied AI. Tell me about your team and where
+          the role is based.
         </p>
         <p className="contact-work-rights">
           {profile.workRights} {profile.relocation}

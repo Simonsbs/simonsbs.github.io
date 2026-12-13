@@ -1,6 +1,11 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { caseStudies, profile, caseArtwork } from "../data/portfolio";
+import {
+  caseStudies,
+  profile,
+  caseArtwork,
+  platformStudy,
+} from "../data/portfolio";
 import details from "../data/case-study-details.json";
 import { standaloneProjects, projectPath } from "../data/standalone";
 import ProductionDiagram from "../components/ProductionDiagram";
@@ -26,6 +31,7 @@ export default function CaseStudy() {
         </Link>
       </section>
     );
+  const isPlatform = study.id === platformStudy.id;
   const related = standaloneProjects.find(
     (project) => project.id === detail.relatedProject,
   );
@@ -80,7 +86,9 @@ export default function CaseStudy() {
         </section>
         <ProductionDiagram id={study.id} />
         <section className="case-constraints">
-          <h2>Constraints</h2>
+          <h2>
+            {isPlatform ? "Data quality and access controls" : "Constraints"}
+          </h2>
           <ul>
             {detail.constraints.map((item) => (
               <li key={item}>{item}</li>
@@ -88,7 +96,7 @@ export default function CaseStudy() {
           </ul>
         </section>
         <section className="case-architecture">
-          <h2>Implementation</h2>
+          <h2>{isPlatform ? "Running the platform" : "Implementation"}</h2>
           <ol className="case-flow">
             {detail.architecture.map((item, index) => (
               <li key={item.title}>
@@ -111,7 +119,11 @@ export default function CaseStudy() {
           </div>
         </section>
         <section className="case-result">
-          <h2>Outcome</h2>
+          <h2>
+            {isPlatform
+              ? "52% less data scanned for one report query"
+              : "Outcome"}
+          </h2>
           <p>{study.outcome}</p>
           <div className="tags">
             {study.technologies.map((item) => (
@@ -120,7 +132,7 @@ export default function CaseStudy() {
           </div>
         </section>
         <aside className="case-scope">
-          <h2>Delivery context</h2>
+          <h2>{isPlatform ? "Bilingual evaluation" : "Delivery context"}</h2>
           <p>{detail.scope}</p>
         </aside>
         {study.id === "production-webhooks" && <DotNetLinks />}

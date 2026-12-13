@@ -66,11 +66,33 @@ for (const study of caseStudies) {
   );
   const image = study.image ?? `/images/${study.id}.webp`;
   assert.ok(page.includes(`src="${image}"`), study.id);
-  if (caseStudies.indexOf(study) < 3) {
+  if (caseStudies.indexOf(study) < 3 || study.id === "inspection-ai") {
     assert.ok(html.includes(`href="/case-studies/${study.id}/"`));
     assert.ok(html.includes(`src="${image}"`));
   }
-  assert.ok(page.includes('class="production-diagram"'), study.id);
+  assert.match(page, /class="production-diagram(?: [^"]*)?"/, study.id);
+  if (study.id === "inspection-ai") {
+    assert.ok(
+      html.includes('class="platform-feature"') &&
+        html.includes("Enterprise Data Platform"),
+    );
+    assert.equal((page.match(/class="platform-node"/g) ?? []).length, 8);
+    for (const term of [
+      "Bronze",
+      "Silver",
+      "Gold",
+      "Amazon Athena",
+      "Amazon Bedrock",
+      "AWS Glue",
+      "Apache Iceberg",
+      "Amazon S3",
+    ]) {
+      assert.ok(
+        page.includes(term),
+        "Missing platform stage or technology: " + term,
+      );
+    }
+  }
 }
 assert.ok(html.includes("Lead Solution") && html.includes("Architect"));
 assert.ok(html.includes('src="/images/simon-stirling.webp"'));

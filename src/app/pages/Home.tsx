@@ -23,6 +23,8 @@ import {
   experience,
   expertise,
   featuredCases,
+  caseArtwork,
+  platformStudy,
   profile,
 } from "../data/portfolio";
 import { PageMeta } from "../components/UI";
@@ -72,8 +74,8 @@ function Introduction() {
             <span>Architect</span>
           </h1>
           <p>
-            I lead architecture reviews, modernise .NET systems and write C# for
-            production integrations on Azure and AWS.
+            I design .NET systems on Azure and AWS. My latest data platform
+            helps teams compare five inspection sites using dashboards and AI.
           </p>
           <div className="intro-actions">
             <Link to="/work/" className="button button-primary">
@@ -232,7 +234,7 @@ export default function Home() {
               <strong>AWS since 2022</strong>.
             </p>
             <Link to="/case-studies/inspection-ai/" className="more-link">
-              Inside my 2026 .NET service on AWS <ArrowUpRight size={16} />
+              How the AWS data platform works <ArrowUpRight size={16} />
             </Link>
           </div>
           <div className="degree">
@@ -261,9 +263,35 @@ export default function Home() {
           </Link>
         </div>
         <p className="work-context">
-          I’ve anonymised the customer work and redrawn the architecture to
-          protect confidential details.
+          I’ve anonymised these projects and redrawn the architecture to protect
+          customer details.
         </p>
+        <Link
+          className="platform-feature"
+          to={`/case-studies/${platformStudy.id}/`}
+        >
+          <div className="platform-feature-copy">
+            <div className="overline">
+              Featured project · AWS · {platformStudy.period}
+            </div>
+            <h3>{platformStudy.title}</h3>
+            <p>
+              I designed and built the platform end to end, from SQL Server
+              ingestion to reporting and monitoring. Staff can compare sites in
+              dashboards or ask questions in English and Hebrew.
+            </p>
+            <span className="more-link">
+              Explore the architecture <ArrowRight size={18} />
+            </span>
+          </div>
+          <img
+            src={caseArtwork(platformStudy)}
+            width="960"
+            height="540"
+            loading="lazy"
+            alt=""
+          />
+        </Link>
         <div className="case-gallery">
           {featuredCases.map((study) => (
             <CaseStudyCard key={study.id} study={study} />

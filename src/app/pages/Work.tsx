@@ -32,7 +32,7 @@ export default function Work() {
     <>
       <PageMeta
         title="Projects & case studies"
-        description="Production case studies, live engineering demos and architecture walkthroughs by Simon Stirling."
+        description="Explore Simon Stirling’s production work in data platforms, generative AI, .NET and systems integration, plus five live engineering demos."
       />
       <section className="page-intro shell">
         <Eyebrow>Portfolio</Eyebrow>

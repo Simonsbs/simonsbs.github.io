@@ -1,4 +1,4 @@
-import{m as e}from"./index-vaZo2sN0.js";import{E as t,a as n,b as r}from"./UI-wgt-eA-c.js";var i=`<h1 class="mb-4">Privacy Policy</h1>
+import{O as e,b as t,j as n,l as r}from"./index-D-FbqRef.js";var i=`<h1 class="mb-4">Privacy Policy</h1>
 <p><strong>Last Updated:</strong> 12 November 2026</p>
 <p>
   <strong>1. Introduction</strong>
@@ -210,5 +210,5 @@ import{m as e}from"./index-vaZo2sN0.js";import{E as t,a as n,b as r}from"./UI-wg
   For any concerns or queries related to these terms, contact us at
   info@bestdev.co.il.
 </p>
-`,o=r();function s({kind:r}){return(0,o.jsxs)(`section`,{className:`shell legal-section`,children:[(0,o.jsx)(n,{title:r===`privacy`?`Privacy policy`:`Terms of usage`,description:`The existing ${r===`privacy`?`privacy policy`:`terms of usage`} for bestdev.co.il.`}),(0,o.jsxs)(t,{className:`text-link`,to:`/`,children:[(0,o.jsx)(e,{size:16}),`Back to the overview`]}),(0,o.jsx)(`div`,{className:`prose legal-prose`,dangerouslySetInnerHTML:{__html:r===`privacy`?i:a}})]})}export{s as default};
-//# sourceMappingURL=Legal-o8ZE3t3V.js.map
+`,o=t();function s({kind:t}){return(0,o.jsxs)(`section`,{className:`shell legal-section`,children:[(0,o.jsx)(r,{title:t===`privacy`?`Privacy policy`:`Terms of usage`,description:`The existing ${t===`privacy`?`privacy policy`:`terms of usage`} for bestdev.co.il.`}),(0,o.jsxs)(n,{className:`text-link`,to:`/`,children:[(0,o.jsx)(e,{size:16}),`Back to the overview`]}),(0,o.jsx)(`div`,{className:`prose legal-prose`,dangerouslySetInnerHTML:{__html:t===`privacy`?i:a}})]})}export{s as default};
+//# sourceMappingURL=Legal-DzKbxitk.js.map

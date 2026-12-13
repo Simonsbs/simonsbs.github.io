@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "060252381b800bdba08e98503cacdc8858543ca837d51a6274761b21fb2eb116",
-  "publicCvSha256": "af39757692f3b017bbb9e59d2270598049620d55a8081261dd9134b8cabe1468",
+  "sourceFingerprint": "634653ef72ea5cdb8707b3cf7afdd82ff7f69e0040b296c0d20166d741a96a91",
+  "publicCvSha256": "192aa03e34e745375524387e2d2fbb8201e41742c93c4aa85ded516df8d2195d",
   "projectCount": 5,
   "diagramComponents": 37,
   "diagramEdges": 38,
@@ -45,6 +45,18 @@
     }
   ],
   "caseStudies": [
+    {
+      "id": "inspection-platform",
+      "page": "https://bestdev.co.il/case-studies/inspection-platform/"
+    },
+    {
+      "id": "service-desk-migration",
+      "page": "https://bestdev.co.il/case-studies/service-desk-migration/"
+    },
+    {
+      "id": "support-assistant",
+      "page": "https://bestdev.co.il/case-studies/support-assistant/"
+    },
     {
       "id": "cloud-discovery-to-delivery",
       "page": "https://bestdev.co.il/case-studies/cloud-discovery-to-delivery/"
@@ -317,6 +329,50 @@
     }
   ],
   "media": [
+    {
+      "path": "/images/simon-stirling.webp",
+      "sha256": "56e9cc778fe1b4d29318388f007e9b7d4856860884d4227838d9af25251612ee"
+    },
+    {
+      "path": "/images/simon-stirling-small.webp",
+      "sha256": "96d38d4876592830fc9075a332d2391091e4cca7f527054875c2329e02c4400b"
+    },
+    {
+      "path": "/images/simon-stirling-profile.jpg",
+      "sha256": "951353d673b87002e69f079445a659c97aef9d663a28f71df919b5c7de1856b7"
+    },
+    {
+      "path": "/images/inspection-platform.webp",
+      "sha256": "29f839d9265fdce34c1ba3fdab9c7be1e804f6a8e26b2d18ff36f0f9fc4c9f08"
+    },
+    {
+      "path": "/images/service-desk-migration.webp",
+      "sha256": "065e0de9b8bf2e5dd2e632d16d1f4cf04c0c8e491fc216d655865995a2c86985"
+    },
+    {
+      "path": "/images/support-assistant.webp",
+      "sha256": "c01906dda0ce60f861870d41e61a54149638f0a9b8372af6040f793293ed99f6"
+    },
+    {
+      "path": "/images/cloud-discovery-to-delivery.webp",
+      "sha256": "f2190d667b3b911666341728bde9572bb8ed1ef50874b6551f16653dc7bec1e7"
+    },
+    {
+      "path": "/images/enterprise-document-ai.webp",
+      "sha256": "4b7b121af3ace0047c01706e9a7b4f2b2ccc6f1582feb6ad56c8ee71ef4dafca"
+    },
+    {
+      "path": "/images/enterprise-service-support.webp",
+      "sha256": "51f593e6104afc54deaa30a4a23fb2d1e0ed9951131e4762c38dc7975cb12656"
+    },
+    {
+      "path": "/images/manufacturing-quality-data.webp",
+      "sha256": "be10daa3a598bebeebcd58407d764f60bd04541fbf43e5c56b82b12f1fe039ed"
+    },
+    {
+      "path": "/images/document-rag-prototype.webp",
+      "sha256": "86f30ebb4bf10819fab4516f9ea1078f627d3b2ca40d25eddc689b98e08a66a3"
+    },
     {
       "path": "/images/projects/knowledge-lab.webp",
       "sha256": "9d879be3666b7667b82443a9c07b540c46c2fa1b4e55376619d74802715b66e6"

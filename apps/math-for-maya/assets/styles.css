@@ -620,6 +620,11 @@ h3 {
     order: -1;
   }
 
+  .hero-art::before,
+  .hero-art::after {
+    right: 0;
+  }
+
   .phone-shot {
     width: min(285px, 75vw);
   }

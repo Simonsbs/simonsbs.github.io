@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
   ArrowUpRight,
@@ -14,95 +14,120 @@ import { Github, Linkedin } from "./BrandIcons";
 import { profile } from "../data/portfolio";
 import { trackEvent } from "../analytics";
 import { useInteractive } from "./UI";
+import { contactEndpoint } from "../data/contact";
+import Turnstile, { isLoopback } from "./Turnstile";
 
-type Recaptcha = {
-  ready: (callback: () => void) => void;
-  execute: (key: string, options: { action: string }) => Promise<string>;
+const errors = {
+  validation: "Please check your name, email, subject and message.",
+  verification:
+    "Verification failed. Complete the new security check and try again.",
+  rate_limited:
+    "Too many messages. Please wait a few minutes before trying again.",
+  unavailable: "We couldn’t confirm delivery. Please try again.",
 };
-declare global {
-  interface Window {
-    grecaptcha?: Recaptcha;
-  }
-}
 
-let recaptchaPromise: Promise<Recaptcha> | undefined;
-function loadRecaptcha(key: string) {
-  if (window.grecaptcha) return Promise.resolve(window.grecaptcha);
-  if (recaptchaPromise) return recaptchaPromise;
-  recaptchaPromise = new Promise<Recaptcha>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(key)}`;
-    script.async = true;
-    const timeout = window.setTimeout(() => {
-      script.remove();
-      recaptchaPromise = undefined;
-      reject(new Error("Verification timed out."));
-    }, 15000);
-    script.onload = () => {
-      window.clearTimeout(timeout);
-      if (window.grecaptcha) resolve(window.grecaptcha);
-      else {
-        script.remove();
-        recaptchaPromise = undefined;
-        reject(new Error("Verification could not load."));
-      }
-    };
-    script.onerror = () => {
-      window.clearTimeout(timeout);
-      script.remove();
-      recaptchaPromise = undefined;
-      reject(new Error("Verification is unavailable."));
-    };
-    document.head.appendChild(script);
-  });
-  return recaptchaPromise;
-}
+type Status = "idle" | "sending" | "success" | keyof typeof errors;
 
 export default function Contact() {
   const ready = useInteractive();
-  const [status, setStatus] = useState<
-    "idle" | "sending" | "success" | "error"
-  >("idle");
+  const formRef = useRef<HTMLFormElement>(null);
+  const request = useRef<AbortController | null>(null);
+  const submission = useRef<{ body: string; id: string } | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [active, setActive] = useState(false);
+  const [token, setToken] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
 
+  useEffect(() => {
+    if (active || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setActive(true);
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(formRef.current!);
+    return () => observer.disconnect();
+  }, [active]);
+
+  useEffect(() => () => request.current?.abort(), []);
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!ready || !token || request.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (data.get("website")) return;
-    if (status === "sending") return;
+    const fields = {
+      name: String(data.get("name")).trim(),
+      email: String(data.get("email")).trim(),
+      subject: String(data.get("subject")).trim(),
+      message: String(data.get("message")).trim(),
+      website: String(data.get("website")),
+    };
+    if (fields.website) return;
+    if (!fields.name || !fields.email || !fields.subject || !fields.message) {
+      setStatus("validation");
+      return;
+    }
+
+    const controller = new AbortController();
+    request.current = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 25000);
     setStatus("sending");
+    setToken("");
     try {
-      const key =
-        import.meta.env.VITE_RECAPTCHA_SITE_KEY ||
-        "6LeuFo4nAAAAAB2ILmBF5dmQMr2vgm6QAv4nqdiZ";
-      const recaptcha = await loadRecaptcha(key);
-      await new Promise<void>((resolve) => recaptcha.ready(resolve));
-      const token = await recaptcha.execute(key, { action: "contact_form" });
-      if (!token) throw new Error("Verification failed.");
-      const emailjs = await import("@emailjs/browser");
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_lf0ynhs",
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_lpolee3",
+      const body = JSON.stringify(fields);
+      if (submission.current?.body !== body) {
+        submission.current = { body, id: crypto.randomUUID() };
+      }
+      // A local preview can only reach a same-origin mock with its test token.
+      const response = await fetch(
+        isLoopback() ? "/contact" : contactEndpoint,
         {
-          name: String(data.get("name")).trim(),
-          email: String(data.get("email")).trim(),
-          subject: String(data.get("subject")).trim(),
-          message: String(data.get("message")).trim(),
-          "g-recaptcha-response": token,
-        },
-        {
-          publicKey:
-            import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "us0gunYAFcwPMgsWj",
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "omit",
+          redirect: "error",
+          referrerPolicy: "no-referrer",
+          signal: controller.signal,
+          body: JSON.stringify({
+            ...fields,
+            token,
+            submissionId: submission.current.id,
+          }),
         },
       );
-      form.reset();
-      setStatus("success");
-      trackEvent("generate_lead", { method: "contact_form" });
+      const result: { ok?: unknown; error?: unknown } | null =
+        await response.json();
+      if (response.status !== 200 || result?.ok !== true) {
+        const code = result?.error;
+        setStatus(
+          !response.ok &&
+            result?.ok === false &&
+            (code === "validation" ||
+              code === "verification" ||
+              code === "rate_limited")
+            ? code
+            : "unavailable",
+        );
+        return;
+      }
     } catch {
-      setStatus("error");
+      setStatus("unavailable");
+      return;
+    } finally {
+      window.clearTimeout(timeout);
+      request.current = null;
+      // Tokens are single use, including when a response is lost.
+      setAttempt((previous) => previous + 1);
     }
+
+    submission.current = null;
+    form.reset();
+    setStatus("success");
+    if (!isLoopback()) trackEvent("generate_lead", { method: "contact_form" });
   }
 
   async function copyEmail() {
@@ -172,7 +197,17 @@ export default function Contact() {
           </a>
         </div>
       </div>
-      <form className="contact-form" onSubmit={onSubmit}>
+      <form
+        className="contact-form"
+        method="post"
+        ref={formRef}
+        onFocus={() => setActive(true)}
+        onInput={() => {
+          submission.current = null;
+          setStatus("idle");
+        }}
+        onSubmit={onSubmit}
+      >
         <div className="form-heading">
           <Mail size={18} />
           <span>Tell me about the opportunity</span>
@@ -187,7 +222,7 @@ export default function Contact() {
               placeholder="Alex Smith"
               required
               maxLength={120}
-              disabled={status === "sending"}
+              disabled={!ready || status === "sending"}
             />
           </label>
           <label htmlFor="contact-email">
@@ -200,7 +235,7 @@ export default function Contact() {
               placeholder="alex@company.com"
               required
               maxLength={254}
-              disabled={status === "sending"}
+              disabled={!ready || status === "sending"}
             />
           </label>
         </div>
@@ -212,7 +247,7 @@ export default function Contact() {
             placeholder="Role or project"
             required
             maxLength={200}
-            disabled={status === "sending"}
+            disabled={!ready || status === "sending"}
           />
         </label>
         <label htmlFor="contact-message">
@@ -224,20 +259,34 @@ export default function Contact() {
             required
             rows={4}
             maxLength={5000}
-            disabled={status === "sending"}
+            disabled={!ready || status === "sending"}
           />
         </label>
         <div className="honeypot" aria-hidden="true">
           <label>
             Leave this empty
-            <input name="website" tabIndex={-1} autoComplete="off" />
+            <input
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              disabled={!ready || status === "sending"}
+            />
           </label>
         </div>
+        {!ready && (
+          <p className="captcha-note">
+            This form needs JavaScript. You can also{" "}
+            <a href={`mailto:${profile.email}`}>email me directly</a>.
+          </p>
+        )}
+        {active && status !== "success" && (
+          <Turnstile key={attempt} onToken={setToken} />
+        )}
         <div className="form-bottom">
           <button
             className="button button-primary"
             type="submit"
-            disabled={!ready || status === "sending"}
+            disabled={!ready || !token || status === "sending"}
           >
             {status === "sending" ? (
               <>
@@ -259,32 +308,24 @@ export default function Contact() {
               Your message has been sent. Thank you for getting in touch.
             </p>
           )}
-          {status === "error" && (
-            <p className="form-status form-error">
-              Your message couldn’t be sent. Your text is still here. Please try
-              again or <a href={`mailto:${profile.email}`}>email me directly</a>
-              .
-            </p>
-          )}
+          {status !== "idle" &&
+            status !== "sending" &&
+            status !== "success" && (
+              <p className="form-status form-error">
+                {errors[status]} Your message is still here. You can also{" "}
+                <a href={`mailto:${profile.email}`}>email me directly</a>.
+              </p>
+            )}
         </div>
         <p className="captcha-note">
-          Protected by reCAPTCHA. Google’s{" "}
+          Cloudflare Turnstile protects this form.{" "}
           <a
-            href="https://policies.google.com/privacy"
+            href="https://www.cloudflare.com/privacypolicy/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Privacy Policy
-          </a>{" "}
-          and{" "}
-          <a
-            href="https://policies.google.com/terms"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Terms
-          </a>{" "}
-          apply.
+            Cloudflare privacy policy
+          </a>
         </p>
       </form>
     </div>

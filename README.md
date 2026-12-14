@@ -76,18 +76,13 @@ The public lab uses exact source quotations in browser evidence mode. Local Olla
 
 ## Contact form
 
-The form retains the existing EmailJS service, template and public key, plus the existing reCAPTCHA site key. reCAPTCHA loads only when a visitor submits the form. Failed submissions preserve the message; success appears only after EmailJS accepts it.
+The [contact form](https://bestdev.co.il/contact/) uses a managed Cloudflare Turnstile widget and a separate [Cloudflare Worker](contact-worker/) at `https://contact.bestdev.co.il/contact`. The Worker validates the fields, limits repeated submissions, and checks the token, hostname and action with Siteverify before calling Resend. The recipient and sender are fixed. Reply goes to the visitor. Failed submissions preserve the form, and unchanged retries reuse the same Resend idempotency key. Success requires a Resend message ID.
 
-Optional `.env.local` overrides:
+The public site key and API address live in `src/app/data/contact.ts`. Never put private keys in Vite variables, Git, or Pages. The Worker expects encrypted `TURNSTILE_SECRET_KEY` and `RESEND_API_KEY` bindings. Use a sending-only key scoped to the verified sender domain. The DNS-only CNAME records at `rsend` and `send` and the DKIM TXT record at `resend._domainkey` handle sending separately from incoming email.
 
-```dotenv
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-VITE_RECAPTCHA_SITE_KEY=your_site_key
-```
-
-These are public browser configuration values. Never put server secrets in `VITE_` variables. Real delivery depends on the existing EmailJS account, template and reCAPTCHA domain configuration. The direct email and phone links remain available.
+- Run `npm run test:contact` at the repository root for the Worker type check and mocked provider tests. Run `npm test` inside `contact-worker` after `npm ci` to exercise the compiled Worker with intercepted outbound requests in Cloudflare’s local runtime. Localhost previews use Cloudflare’s test widget and post to a local mock at `/contact`. They cannot send production email.
+- To update the Worker, run `npm ci` in `contact-worker`, select the Cloudflare account owning bestdev.co.il, then run `npm run deploy -- --dry-run`. For first deployment or rotation, provide both bindings using `npm run deploy -- --secrets-file <private-json-path>` from private storage outside the checkout. For code updates with existing secrets, use `npm run deploy` in that directory.
+- Verify that the live endpoint rejects missing and invalid tokens. Publish the site separately from the repository root. For a delivery test, submit one labelled message with approval and confirm delivery in Resend. A successful response means Resend accepted the message.
 
 Article discussions still use the existing Utterances repository and article slug, and load when the visitor chooses “Load discussion”. Fonts are served locally.
 

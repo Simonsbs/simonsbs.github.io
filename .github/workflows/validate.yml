@@ -23,3 +23,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm audit --audit-level=moderate
+      - run: npm ci --prefix contact-worker
+      - run: npm test --prefix contact-worker
+      - run: npm audit --prefix contact-worker --audit-level=moderate

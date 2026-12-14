@@ -1,7 +1,12 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
+/contact-worker/dist/
+.cloudflare/
+.dev.vars*
+.env*
+!.env.example
 /yarn.lock
 /.pnp
 .pnp.js

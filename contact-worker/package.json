@@ -1,0 +1,16 @@
+{
+  "name": "bestdev-contact",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cf build",
+    "test": "npm run build && node --test test/runtime.test.mjs",
+    "deploy": "cf deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "cf": "1.0.0-rc.9",
+    "miniflare": "5.20261208.1",
+    "vite": "^8.3.8"
+  }
+}

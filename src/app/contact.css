@@ -1,0 +1,32 @@
+.contact-form {
+  min-width: 0;
+}
+.contact-verification {
+  container-type: inline-size;
+  margin-block: 4px 18px;
+  font-size: 14px;
+}
+.contact-widget {
+  line-height: 0;
+}
+.contact-widget:not(:empty, [inert]) {
+  min-height: 65px;
+}
+.contact-widget[inert] {
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+.contact-verification a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent);
+}
+.contact-verification button {
+  margin-top: 10px;
+}
+@container (max-width: 299px) {
+  .contact-widget:not(:empty, [inert]) {
+    min-height: 140px;
+  }
+}

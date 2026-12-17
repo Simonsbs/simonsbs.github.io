@@ -1,5 +1,5 @@
-import{O as e,j as t,s as n,v as r}from"./index-nkMU1YXH.js";var i=`<h1 class="mb-4">Privacy policy</h1>
-<p>Last updated 14 December 2026</p>
+import{M as e,k as t,s as n,y as r}from"./index-x-jy-4MG.js";var i=`<h1 class="mb-4">Privacy policy</h1>
+<p>Last updated 17 December 2026</p>
 <p>
   I’m Simon Stirling. This policy covers my portfolio at bestdev.co.il.
   You can read my work, download my CV and contact me without creating an
@@ -23,8 +23,10 @@ import{O as e,j as t,s as n,v as r}from"./index-nkMU1YXH.js";var i=`<h1 class="m
 <h2>Optional analytics</h2>
 <p>
   If you choose Allow, Google Analytics uses cookies to measure page visits,
-  CV downloads, demo clicks, email and phone link clicks, and successful form
-  submissions. The form reports a successful submission only after Resend
+  clicks on the CV and demos, email and phone link clicks, use of the Copy
+  email button, and successful form submissions. The copy event records
+  only the action, without the email address or clipboard contents.
+  The form reports a successful submission only after Resend
   accepts the email. I don’t include your name, email address, subject or
   message in analytics events.
 </p>
@@ -147,5 +149,5 @@ import{O as e,j as t,s as n,v as r}from"./index-nkMU1YXH.js";var i=`<h1 class="m
   For any concerns or queries related to these terms, contact us at
   info@bestdev.co.il.
 </p>
-`,o=r();function s({kind:r}){return(0,o.jsxs)(`section`,{className:`shell legal-section`,children:[(0,o.jsx)(n,{title:r===`privacy`?`Privacy policy`:`Terms of usage`,description:`The existing ${r===`privacy`?`privacy policy`:`terms of usage`} for bestdev.co.il.`}),(0,o.jsxs)(t,{className:`text-link`,to:`/`,children:[(0,o.jsx)(e,{size:16}),`Back to the overview`]}),(0,o.jsx)(`div`,{className:`prose legal-prose`,dangerouslySetInnerHTML:{__html:r===`privacy`?i:a}})]})}export{s as default};
-//# sourceMappingURL=Legal-cQZYdem1.js.map
+`,o=r();function s({kind:r}){return(0,o.jsxs)(`section`,{className:`shell legal-section`,children:[(0,o.jsx)(n,{title:r===`privacy`?`Privacy policy`:`Terms of usage`,description:`The existing ${r===`privacy`?`privacy policy`:`terms of usage`} for bestdev.co.il.`}),(0,o.jsxs)(e,{className:`text-link`,to:`/`,children:[(0,o.jsx)(t,{size:16}),`Back to the overview`]}),(0,o.jsx)(`div`,{className:`prose legal-prose`,dangerouslySetInnerHTML:{__html:r===`privacy`?i:a}})]})}export{s as default};
+//# sourceMappingURL=Legal-Bno3ETmv.js.map

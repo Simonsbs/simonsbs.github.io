@@ -1,4 +1,4 @@
-import{M as e,k as t,s as n,y as r}from"./index-x-jy-4MG.js";var i=`<h1 class="mb-4">Privacy policy</h1>
+import{M as e,k as t,s as n,y as r}from"./index-CGQibwZU.js";var i=`<h1 class="mb-4">Privacy policy</h1>
 <p>Last updated 17 December 2026</p>
 <p>
   I’m Simon Stirling. This policy covers my portfolio at bestdev.co.il.
@@ -38,8 +38,8 @@ import{M as e,k as t,s as n,y as r}from"./index-x-jy-4MG.js";var i=`<h1 class="m
 </p>
 <h2>Hosting and other services</h2>
 <p>
-  GitHub Pages hosts the portfolio. Hosting and delivery providers process
-  technical information such as IP addresses to serve and protect the site.
+  GitHub Pages hosts the portfolio. Cloudflare delivers and protects it.
+  Both providers process technical information such as IP addresses.
   The Worker has no message database. Enquiries may remain in my mailbox
   and in email delivery records. For more information, see the privacy
   policies of <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>,
@@ -150,4 +150,4 @@ import{M as e,k as t,s as n,y as r}from"./index-x-jy-4MG.js";var i=`<h1 class="m
   info@bestdev.co.il.
 </p>
 `,o=r();function s({kind:r}){return(0,o.jsxs)(`section`,{className:`shell legal-section`,children:[(0,o.jsx)(n,{title:r===`privacy`?`Privacy policy`:`Terms of usage`,description:`The existing ${r===`privacy`?`privacy policy`:`terms of usage`} for bestdev.co.il.`}),(0,o.jsxs)(e,{className:`text-link`,to:`/`,children:[(0,o.jsx)(t,{size:16}),`Back to the overview`]}),(0,o.jsx)(`div`,{className:`prose legal-prose`,dangerouslySetInnerHTML:{__html:r===`privacy`?i:a}})]})}export{s as default};
-//# sourceMappingURL=Legal-Bno3ETmv.js.map
+//# sourceMappingURL=Legal-D96v0EXH.js.map

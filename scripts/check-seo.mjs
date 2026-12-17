@@ -22,6 +22,15 @@ for (const url of listed) {
     "utf8",
   );
   pages.set(url.pathname, html);
+  if (!url.pathname.startsWith("/apps/math-for-maya/")) {
+    assert.match(
+      html,
+      /<\/header><div id="analytics-slot"><\/div><main/,
+      url.href,
+    );
+    assert.equal(html.match(/id="analytics-slot"/g)?.length, 1, url.href);
+    assert.ok(!html.includes("googletagmanager.com/gtag/js"), url.href);
+  }
   assert.ok(
     html.includes(`<link rel="canonical" href="${url.href}"`),
     `Wrong canonical: ${url}`,
@@ -30,7 +39,10 @@ for (const url of listed) {
   assert.match(html, /<main[\s>]/);
   assert.match(html, /<h1[\s>]/);
   if (url.pathname.startsWith("/projects/") && url.pathname !== "/projects/") {
-    assert.ok(!html.includes("<title></title>"), `Empty SVG title breaks hydration: ${url}`);
+    assert.ok(
+      !html.includes("<title></title>"),
+      `Empty SVG title breaks hydration: ${url}`,
+    );
   }
   assert.ok(html.includes('type="application/ld+json"'));
   assert.ok(
@@ -68,7 +80,32 @@ const articlePages = [...pages].filter(([route]) =>
   /^\/blog\/\d+\//.test(route),
 );
 assert.equal(articlePages.length, articleCount);
+const journal = pages.get("/blog/");
+const topicIndex = journal
+  .slice(journal.indexOf('class="journal-index"'))
+  .split("</section>")[0];
+assert.equal(topicIndex.match(/href="\/blog\/\d+\//g)?.length, articleCount);
+const journalDescriptions = new Set();
+for (const [route, html] of pages) {
+  if (!/^\/blog\/(page\/\d+\/)?$/.test(route)) continue;
+  const description = html.match(
+    /<meta\s+name="description"\s+content="([^"]+)"/,
+  )?.[1];
+  assert.ok(description && !journalDescriptions.has(description), route);
+  journalDescriptions.add(description);
+}
+for (const target of ["", "docs/install.html"]) {
+  assert.ok(
+    pages
+      .get("/projects/")
+      .includes(`href="https://keylore.bestdev.co.il/${target}"`),
+  );
+}
 for (const [route, html] of articlePages) {
+  assert.ok(
+    topicIndex.includes(`href="${route}"`),
+    `Missing subject index link: ${route}`,
+  );
   assert.match(
     html,
     /<article class="prose">[\s\S]{500}/,

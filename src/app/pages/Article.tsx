@@ -8,7 +8,14 @@ import {
 } from "lucide-react";
 import { Linkedin } from "../components/BrandIcons";
 import { Link, useParams } from "react-router-dom";
-import { articlePath, articles, formatDate, profile } from "../data/portfolio";
+import {
+  articlePath,
+  articles,
+  formatDate,
+  journalPageSize,
+  journalPath,
+  profile,
+} from "../data/portfolio";
 import { ArticleCard, CopyLink, PageMeta } from "../components/UI";
 import { siteOrigin } from "../seo";
 
@@ -121,6 +128,7 @@ export default function Article() {
     )
     .slice(0, 3);
   const articleIndex = articles.findIndex((item) => item.id === article.id);
+  const archivePage = Math.floor(articleIndex / journalPageSize) + 1;
   const previous = articles[articleIndex - 1];
   const next = articles[articleIndex + 1];
 
@@ -128,9 +136,9 @@ export default function Article() {
     <>
       <PageMeta title={article.title} description={article.excerpt} />
       <section className="article-header shell">
-        <Link className="text-link" to="/blog/">
+        <Link className="text-link" to={journalPath(archivePage)}>
           <ArrowLeft size={16} />
-          Back to the journal
+          Back to the journal{archivePage > 1 && ` · Page ${archivePage}`}
         </Link>
         <div className="article-heading-meta">
           <span>{article.category}</span>
@@ -172,6 +180,18 @@ export default function Article() {
               ),
             }}
           />
+          {article.id === 36 && (
+            <p className="keylore-link">
+              For a practical example of limiting what a tool can access, read{" "}
+              <a
+                className="inline-link"
+                href="https://keylore.bestdev.co.il/security/mcp-risks.html"
+              >
+                KeyLore’s guide to MCP credential risks
+              </a>
+              .
+            </p>
+          )}
           <div className="article-share">
             <div>
               <span>Worth sharing?</span>

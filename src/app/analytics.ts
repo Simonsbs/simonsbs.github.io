@@ -113,6 +113,13 @@ export function trackEvent(
   parameters: Parameters = {},
 ) {
   if (!enabled) return;
+  // Never send a destination address, clipboard value or form field to Analytics.
+  if (name === "contact_click") {
+    const { method } = parameters;
+    if (method !== "email" && method !== "phone" && method !== "copy_email")
+      return;
+    parameters = { method };
+  }
   queue("event", name, {
     // Never forward contact-form input, even if a caller supplies extra fields.
     ...(name === "generate_lead" ? { method: "contact_form" } : parameters),
@@ -153,7 +160,7 @@ function trackLink(event: MouseEvent) {
 function clearAnalyticsCookies() {
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.split("=")[0].trim();
-    if (!/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name)) continue;
+    if (name !== "_ga" && name !== "_ga_" + measurementId.slice(2)) continue;
     for (const domain of ["", window.location.hostname, ".bestdev.co.il"]) {
       document.cookie = `${name}=; Max-Age=0; Path=/;${domain ? ` Domain=${domain};` : ""} SameSite=Lax; Secure`;
     }

@@ -178,7 +178,6 @@ export default function Home() {
         </div>
       </div>
 
-      <div id="analytics-slot" />
       <section
         id="experience"
         tabIndex={-1}
@@ -340,7 +339,7 @@ export default function Home() {
         </div>
         <div className="articles-list">
           {articles
-            .filter((article) => [39, 37, 32].includes(article.id))
+            .filter((article) => [39, 38, 37, 32].includes(article.id))
             .map((article) => (
               <Link key={article.id} to={articlePath(article)}>
                 <span>{article.category}</span>

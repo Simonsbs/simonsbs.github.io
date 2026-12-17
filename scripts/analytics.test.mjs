@@ -31,7 +31,7 @@ async function environment(host = "bestdev.co.il") {
     createElement: () => ({}),
     addEventListener: (type, listener) => listeners.set(type, listener),
     get cookie() {
-      return "_ga=existing; _ga_F7P8P9HM2R=existing; site_preference=keep";
+      return "_ga=existing; _ga_F7P8P9HM2R=existing; _ga_BE06JE93C8=keep; site_preference=keep";
     },
     set cookie(value) {
       cookieWrites.push(value);
@@ -135,6 +135,12 @@ test("revoking consent blocks future events, deletes only analytics cookies and 
   assert.ok(
     !e.cookieWrites.some((value) => value.startsWith("site_preference=")),
   );
+  assert.ok(
+    e.cookieWrites.some((value) => value.startsWith("_ga_F7P8P9HM2R=;")),
+  );
+  assert.ok(
+    !e.cookieWrites.some((value) => value.startsWith("_ga_BE06JE93C8=")),
+  );
   e.analytics.setAnalyticsConsent(true);
   assert.equal(e.scripts.length, 1);
   assert.equal(
@@ -160,6 +166,28 @@ test("a successful form submission records only its method, even if extra data i
     message: "Private message",
   });
   assert.deepEqual(e.events("generate_lead")[0][2], { method: "contact_form" });
+});
+
+test("only a consented, successful contact method is reported without clipboard data", async () => {
+  const e = await environment();
+  window.location.search = "";
+  const copy = () =>
+    e.analytics.trackEvent("contact_click", {
+      method: "copy_email",
+      email: "private@example.test",
+      text: "clipboard",
+    });
+  copy();
+  assert.equal(e.events("contact_click").length, 0);
+  e.analytics.setAnalyticsConsent(true);
+  copy();
+  e.analytics.trackEvent("contact_click", { method: "private@example.test" });
+  e.analytics.setAnalyticsConsent(false);
+  copy();
+  assert.deepEqual(
+    e.events("contact_click").map((event) => event[2]),
+    [{ method: "copy_email" }],
+  );
 });
 
 test("consent saved before hydration starts one tag and only the first completed view", async () => {

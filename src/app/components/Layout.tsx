@@ -125,6 +125,7 @@ export default function Layout() {
           </button>
         </div>
       </header>
+      <div id="analytics-slot" />
       <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>

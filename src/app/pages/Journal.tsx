@@ -11,11 +11,73 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
-import { articles } from "../data/portfolio";
+import {
+  articlePath,
+  articles,
+  journalPageSize as pageSize,
+  journalPath,
+} from "../data/portfolio";
 import { ArticleCard, EmptyState, Eyebrow, PageMeta } from "../components/UI";
 
 const topics = [...new Set(articles.map((article) => article.category))].sort();
-const pageSize = 6;
+const archiveSections = [
+  {
+    heading: "Architecture and delivery",
+    categories: [
+      "Integration",
+      "Solution design",
+      "Implementation",
+      "Pre-sales",
+      "Data quality",
+      "Applied AI",
+      "Innovation",
+    ],
+  },
+  {
+    heading: "Leading teams",
+    categories: [
+      "Leadership",
+      "Management",
+      "Project Management",
+      "Organizational Development",
+    ],
+  },
+  {
+    heading: "JavaScript and TypeScript",
+    categories: ["JavaScript Development", "Tutorial"],
+  },
+  {
+    heading: "Software fundamentals",
+    categories: ["Technology", "Programming", "Development"],
+  },
+];
+
+function JournalIndex() {
+  return (
+    <section className="journal-index" aria-labelledby="journal-index-heading">
+      <h2 id="journal-index-heading">Browse all articles by subject</h2>
+      {archiveSections.map(({ heading, categories }) => {
+        const group = articles.filter((item) =>
+          categories.includes(item.category),
+        );
+        return (
+          <details key={heading}>
+            <summary>
+              {heading} <span>({group.length})</span>
+            </summary>
+            <ul>
+              {group.map((item) => (
+                <li key={item.id}>
+                  <Link to={articlePath(item)}>{item.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        );
+      })}
+    </section>
+  );
+}
 
 export default function Journal() {
   const [params] = useSearchParams();
@@ -59,7 +121,7 @@ export default function Journal() {
   }
   function pageHref(value: number) {
     const page = Math.max(1, Math.min(totalPages, value));
-    return `${page === 1 ? "/blog/" : `/blog/page/${page}/`}${params.toString() ? `?${params}` : ""}`;
+    return journalPath(page) + (params.toString() ? `?${params}` : "");
   }
 
   return (
@@ -68,13 +130,18 @@ export default function Journal() {
         title={
           currentPage > 1 ? `The journal, page ${currentPage}` : "The journal"
         }
-        description="Articles by Simon Stirling on pre-sales, solution architecture, applied AI, data quality and implementation support."
+        description={
+          currentPage > 1 && page.length
+            ? `Page ${currentPage} of Simon Stirling’s engineering journal. Read “${page[0].title}” and other articles from the archive.`
+            : "Articles by Simon Stirling on pre-sales, solution architecture, applied AI, data quality and implementation support."
+        }
         noindex={currentPage > Math.max(1, totalPages)}
       />
       <section className="page-intro shell">
         <Eyebrow>Writing</Eyebrow>
         <h1>
           Engineering <span>journal</span>
+          {currentPage > 1 && ` · Page ${currentPage}`}
         </h1>
         <p>
           I write about design decisions, integration failures and what I would
@@ -188,6 +255,9 @@ export default function Journal() {
               <ArrowRight size={16} />
             </Link>
           </nav>
+        )}
+        {currentPage === 1 && !query && topic === "All topics" && (
+          <JournalIndex />
         )}
       </section>
     </>

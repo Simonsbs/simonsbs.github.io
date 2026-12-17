@@ -133,6 +133,7 @@ export default function Contact() {
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(profile.email);
+      trackEvent("contact_click", { method: "copy_email" });
       setCopied(true);
       setCopyError(false);
       window.setTimeout(() => setCopied(false), 2500);

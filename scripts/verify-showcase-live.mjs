@@ -23,7 +23,23 @@ for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)) {
 results.push("Published application and styles");
 await Promise.all(
   [publicCV.pdf, ...publicCV.aliases].map(async (url) => {
-    const response = await get(origin + encodeURI(url));
+    let target = origin + encodeURI(url);
+    if (url !== publicCV.pdf && origin === "https://bestdev.co.il") {
+      const redirect = await fetch(target, { redirect: "manual" });
+      assert.equal(
+        redirect.status,
+        301,
+        "Expected a permanent redirect at " + url,
+      );
+      assert.equal(redirect.headers.get("location"), origin + publicCV.pdf);
+      await redirect.body?.cancel();
+      target = origin + publicCV.pdf;
+    }
+    const response = await get(target);
+    assert.match(
+      response.headers.get("content-type") ?? "",
+      /^application\/pdf\b/i,
+    );
     assert.equal(
       createHash("sha256")
         .update(new Uint8Array(await response.arrayBuffer()))
@@ -34,7 +50,7 @@ await Promise.all(
   }),
 );
 results.push(
-  "Current CV at all " + (publicCV.aliases.length + 1) + " public PDF URLs",
+  "Current CV and " + publicCV.aliases.length + " verified historic links",
 );
 for (const p of manifest.projects) {
   await get(p.live);

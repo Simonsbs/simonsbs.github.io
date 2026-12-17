@@ -73,6 +73,10 @@ export const certificates: Certificate[] = [
 export const articles = [...articleData].sort(
   (a, b) => Date.parse(b.date) - Date.parse(a.date) || b.id - a.id,
 );
+export const journalPageSize = 6;
+export function journalPath(page: number) {
+  return page <= 1 ? "/blog/" : `/blog/page/${page}/`;
+}
 
 export const expertise = [
   {

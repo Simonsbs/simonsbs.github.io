@@ -1486,6 +1486,49 @@ main [tabindex="-1"]:focus {
 .personal-link {
   margin-top: 40px;
 }
+.journal-index,
+.keylore-link {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.journal-index h2,
+.keylore-link h2 {
+  font-size: clamp(23px, 3vw, 32px);
+  margin: 0 0 16px;
+}
+.keylore-link p,
+p.keylore-link {
+  max-width: 67ch;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.journal-index details {
+  border-bottom: 1px solid var(--line);
+}
+.journal-index summary {
+  padding: 17px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.journal-index summary span,
+.journal-index a {
+  color: var(--accent);
+}
+.journal-index ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+.journal-index a {
+  display: inline-block;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.journal-index a:hover,
+.journal-index summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .dotnet-source {
   grid-column: 1/-1;
   padding: 22px 26px;

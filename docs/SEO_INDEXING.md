@@ -1,4 +1,14 @@
-# Search indexing, 12 November 2026
+# Search indexing
+
+## 17 December 2026
+
+The current inventory contains 73 main-site URLs (68 portfolio routes and five static app pages) and 25 URLs across seven other sitemaps. The journal has 39 articles. Its first page links to every article by subject and every article links back to its own numbered archive page. The project listing links to KeyLore and its installation guide.
+
+The apex uses Cloudflare with the existing hostname-specific Strict HTTPS rule and email rewriting disabled for the prerendered HTML. The zone redirect rule `portfolio_cv_aliases` sends each of the three exact historical paths in `src/app/data/public-cv.json` to the current PDF with HTTP 301. Keep the underlying copies as a fallback for direct GitHub Pages requests. When changing the CV filename, update the rule and verify every old URL using `npm run verify:live`. Preserve the existing A and AAAA targets. DNS records for mail and other hosts are independent.
+
+Google's URL Inspection API reports the stored index. Use a live inspection for access and rendering. A successful fetch or an indexing request cannot establish that the page is indexed. The authenticated Workflow Lab API stays outside the sitemaps.
+
+## 12 November 2026
 
 The portfolio uses real browser-history routes. The production build includes all 66 canonical pages: the overview, project collection, five project guides, five delivery cases, seven journal collection pages, 38 complete articles, certificates, privacy, terms, the mobile app catalogue and five restored Math For Maya pages. The 61 portfolio pages are pre-rendered; the app's five original static pages are preserved directly. Each URL has its own HTML file, title, description, canonical and structured data. The sitemap is generated from the same route inventory.
 

@@ -6,7 +6,7 @@ The Vite application uses `src/app/analytics.ts`. The consent controls live in `
 
 ## Consent and environments
 
-- On first visit, the choice appears inline below the homepage highlights or in the footer on other pages. It never overlays the CV link or page content.
+- On first visit, the choice appears inline below the navigation on every portfolio route. It never overlays the CV link or page content. The five static Math For Maya pages contain no portfolio tag.
 - The Google tag loads only after a visitor chooses **Allow**. A visit without a choice or with **Reject** produces no Analytics events. A crawler that ignores the consent prompt may report a missing tag.
 - The browser saves the preference in local storage under `bestdev-analytics-consent-v1`. Visitors can change it in **Analytics settings** in the footer. Tabs on the same origin listen for changes and recheck the choice when restored from the browser's back/forward cache.
 - Withdrawal sets Google's property opt-out flag, denies analytics storage and clears first-party GA cookies. A subsequent opt-in starts with the current page and drops the previous session's referrer.
@@ -27,10 +27,14 @@ Enhanced measurement keeps scrolls, outbound clicks, video engagement and file d
 | `page_view` | Initial accepted page or completed route change | Actual page title and sanitised location/referrer. |
 | `cv_download` | Primary or middle click on a public CV link | Records intent. The browser may still cancel the download. |
 | `demo_open` | Link to one of the five current demo hosts | Project name and host, without query values or session credentials. |
-| `contact_click` | Email or telephone link | Method only, without the destination email address or phone number. |
+| `contact_click` | Email or telephone link, or a successful email copy | Only the method (`email`, `phone` or `copy_email`) is recorded. No contact details or clipboard contents are sent. |
 | `generate_lead` | The contact service accepts the form submission | Only the method `contact_form` describes the submission. Acceptance does not establish inbox delivery. |
 
 ## Verification
+
+On 17 December 2026 Search Console and GA4 both confirmed the association between `sc-domain:bestdev.co.il` and stream `5982180699`. The previous link covered SignalWeave only. The domain includes other hosts, so filter the landing-page report by hostname for portfolio analysis. KeyLore keeps its own property, measurement ID and consent choice.
+
+GA4 exposes the built-in Method dimension and the event-scoped Demo project dimension (`customEvent:project`). Both `cv_download` and `generate_lead` count once per event. The lead event has no default monetary value. Automatic `file_download` can refer to the very same PDF click. Count only `cv_download` for CV intent. Direct PDF landings and visits without opt-in generate no portfolio page view.
 
 `npm run test:analytics` checks consent defaults, saved choices, rejection and revocation, clean re-entry, one initial view, route/back navigation, titles, referrers, query filtering, localhost exclusion, contact-form privacy and middle-click handling. It uses a fake browser and never contacts Google. The production build runs these tests alongside the content, asset and SEO checks.
 

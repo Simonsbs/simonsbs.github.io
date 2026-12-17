@@ -92,6 +92,25 @@ export default function Work() {
           ))}
         </div>
         <StandaloneProjects />
+        <section aria-label="Open-source tools" className="keylore-link">
+          <div className="overline">Open source</div>
+          <h2>KeyLore</h2>
+          <p>
+            KeyLore lets AI coding tools request access to credentials without
+            putting the secret values in a prompt. Read the{" "}
+            <a className="inline-link" href="https://keylore.bestdev.co.il/">
+              project overview
+            </a>{" "}
+            or follow the{" "}
+            <a
+              className="inline-link"
+              href="https://keylore.bestdev.co.il/docs/install.html"
+            >
+              installation guide
+            </a>
+            .
+          </p>
+        </section>
         <div className="personal-link">
           <Link to="/apps/" className="more-link">
             Personal projects <ArrowUpRight size={16} />

@@ -36,7 +36,7 @@ export default function AnalyticsConsent() {
       window.removeEventListener("pageshow", onPageShow);
     };
   }, []);
-  // Position the first-visit choice before Home scrolls to the requested section.
+  // The shared slot stays in the document flow. Reopen settings beside the footer button.
   useLayoutEffect(() => {
     setSlot(choice === null ? document.getElementById("analytics-slot") : null);
   }, [pathname, choice]);
@@ -51,8 +51,8 @@ export default function AnalyticsConsent() {
     <section className="analytics-consent" aria-label="Analytics cookies">
       <div>
         <p>
-          Allow Google Analytics cookies to measure visits, CV downloads and
-          demo clicks? <Link to="/privacy/">Privacy policy</Link>
+          Allow Google Analytics cookies to measure visits, CV clicks and
+          contact actions? <Link to="/privacy/">Privacy policy</Link>
         </p>
         {choice !== null && (
           <p className="analytics-current">

@@ -45,6 +45,7 @@
   gap: 10px;
 }
 .analytics-actions .button {
+  min-height: 44px;
   padding: 8px 18px;
   font-size: 13px;
   border-radius: 7px;
@@ -65,11 +66,10 @@
 }
 @media (max-width: 700px) {
   .analytics-consent {
-    padding: 9px 12px max(9px, env(safe-area-inset-bottom));
+    padding: 9px 12px;
     text-align: center;
     flex-direction: column;
-    gap: 10px;
-
+    gap: 7px;
     justify-content: flex-start;
   }
   .analytics-actions {

@@ -245,9 +245,13 @@ test("CV, demo and contact links emit bounded events; right clicks and rejection
     debug_mode: true,
   });
   e.click("mailto:person@example.com");
-  assert.equal(e.events("contact_click")[0][2].method, "email");
-  assert.ok(
-    !JSON.stringify(e.events("contact_click")).includes("person@example.com"),
+  e.click("tel:+12025550123");
+  assert.deepEqual(
+    e.events("contact_click").map((event) => event[2]),
+    [
+      { method: "email", debug_mode: true },
+      { method: "phone", debug_mode: true },
+    ],
   );
   e.analytics.setAnalyticsConsent(false);
   e.click("https://knowledge.bestdev.co.il/");

@@ -1,6 +1,7 @@
 import publicCV from "../src/app/data/public-cv.json" with { type: "json" };
+import apps from "../src/app/data/mobile-apps.json" with { type: "json" };
 import assert from "node:assert/strict";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const origin = new URL(process.argv[2] ?? "https://bestdev.co.il").origin;
 const expected = JSON.parse(await readFile("public/showcase.json", "utf8")),
@@ -21,6 +22,29 @@ for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)) {
   assert.ok((await r.arrayBuffer()).byteLength > 0);
 }
 results.push("Published application and styles");
+// A legacy Worker can return HTTP 200 with outdated pages instead of the published files.
+for (const app of apps) {
+  const assets = await readdir("public" + app.path + "assets");
+  const files = [
+    ...app.pages,
+    ...assets.map((name) => app.path + "assets/" + name),
+  ];
+  for (const path of files) {
+    const file = path.endsWith("/") ? path + "index.html" : path;
+    const local = await readFile("public" + file);
+    const live = Buffer.from(await (await get(origin + path)).arrayBuffer());
+    const digest = (bytes) =>
+      createHash("sha256")
+        .update(
+          /\.(html|css)$/.test(file)
+            ? bytes.toString("utf8").replace(/\r\n/g, "\n")
+            : bytes,
+        )
+        .digest("hex");
+    assert.equal(digest(live), digest(local), "Outdated app file at " + path);
+  }
+  results.push(`${app.name} matches all ${files.length} published files`);
+}
 await Promise.all(
   [publicCV.pdf, ...publicCV.aliases].map(async (url) => {
     let target = origin + encodeURI(url);

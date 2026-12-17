@@ -179,8 +179,8 @@ export default function Layout() {
           <div>
             <Link to="/apps/">Personal projects</Link>
             <Link to="/certificates">Certificates</Link>
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
+            <Link to="/privacy/">Privacy</Link>
+            <Link to="/terms/">Terms</Link>
             <AnalyticsConsent />
           </div>
           <a href={profile.cv} download>

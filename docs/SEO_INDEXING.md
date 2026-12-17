@@ -6,6 +6,10 @@ The current inventory contains 73 main-site URLs (68 portfolio routes and five s
 
 The apex uses Cloudflare with the existing hostname-specific Strict HTTPS rule and email rewriting disabled for the prerendered HTML. The zone redirect rule `portfolio_cv_aliases` sends each of the three exact historical paths in `src/app/data/public-cv.json` to the current PDF with HTTP 301. Keep the underlying copies as a fallback for direct GitHub Pages requests. When changing the CV filename, update the rule and verify every old URL using `npm run verify:live`. Preserve the existing A and AAAA targets. DNS records for mail and other hosts are independent.
 
+Both `bestdev.co.il/apps/math-for-maya` and `bestdev.co.il/apps/math-for-maya/*` pass through to GitHub Pages with no Worker script. Reattaching the old `math-for-maya-site` Worker would serve outdated documents in place of the portfolio release. The live check compares the five pages and six assets with the published source.
+
+Google processed the portfolio and KeyLore sitemaps on 17 December with 73 and 14 URLs respectively. Live inspection succeeded for the journal, journal page 2, article 38, Projects, the KeyLore homepage and its installation guide. Google accepted all six requests for a priority crawl.
+
 Google's URL Inspection API reports the stored index. Use a live inspection for access and rendering. A successful fetch or an indexing request cannot establish that the page is indexed. The authenticated Workflow Lab API stays outside the sitemaps.
 
 ## 12 November 2026
